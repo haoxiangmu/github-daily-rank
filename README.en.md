@@ -1,17 +1,17 @@
 <div align="center">
 
-![GitHub Daily Trending Rank](assets/banner.svg)
+<img src="assets/banner.svg" alt="GitHub Daily Trending Rank banner" width="100%">
 
 # GitHub Daily Trending Rank · GitHub 每日飙升榜
 
 **Overall Daily Top 20 + AI & Agent + Crypto & Web3, auto-updated daily at 08:00 Beijing time**
 
 [![Daily Update](https://github.com/haoxiangmu/github-daily-rank/actions/workflows/daily.yml/badge.svg)](https://github.com/haoxiangmu/github-daily-rank/actions/workflows/daily.yml)
-[![Site](https://img.shields.io/badge/Site-GitHub%20Pages-blue)](https://haoxiangmu.github.io/github-daily-rank/)
-[![Stars](https://img.shields.io/github/stars/haoxiangmu/github-daily-rank?style=social)](https://github.com/haoxiangmu/github-daily-rank/stargazers)
-[![License](https://img.shields.io/github/license/haoxiangmu/github-daily-rank)](LICENSE)
+[![Site](https://img.shields.io/badge/Site-GitHub%20Pages-11151d?style=flat-square)](https://haoxiangmu.github.io/github-daily-rank/)
+[![Stars](https://img.shields.io/github/stars/haoxiangmu/github-daily-rank?style=flat-square&color=f5b301)](https://github.com/haoxiangmu/github-daily-rank/stargazers)
+[![License](https://img.shields.io/github/license/haoxiangmu/github-daily-rank?style=flat-square)](LICENSE)
 
-[🌐 简体中文](README.md) · **English**
+<sub>[简体中文](README.md) · <b>English</b></sub>
 
 [🌐 Live Rankings](https://haoxiangmu.github.io/github-daily-rank/) · [📅 Archive](https://haoxiangmu.github.io/github-daily-rank/archive.html) · [📡 RSS](https://haoxiangmu.github.io/github-daily-rank/feed.xml) · [📮 Recommend a Project](https://github.com/haoxiangmu/github-daily-rank/issues/new?template=recommend.yml)
 
@@ -20,6 +20,14 @@
 ---
 
 A daily leaderboard of trending GitHub projects and open-source repositories: we track surging projects on GitHub Trending and rank them by 24-hour star growth across three boards — Overall Daily Top 20, AI & Agent, and Crypto & Web3 — updated automatically every day at 08:00 Beijing time.
+
+<div align="center">
+
+<img src="assets/share-card.svg" alt="Today's Overall Daily Top 5 share card" width="720">
+
+<sub>Today's Overall Daily Top 5 · full boards on the [live site](https://haoxiangmu.github.io/github-daily-rank/)</sub>
+
+</div>
 
 **📍 Quick links:** [📈 Overall Daily Top 10](#-overall-daily-top-10) · [🤖 AI & Agent Top 5](#-ai--agent-top-5) · [⛓️ Crypto & Web3 Top 5](#-crypto--web3-top-5) · [🏅 Featured Badge](#-featured-badge) · [📚 Archive](#-archive) · [🔍 Methodology](#-methodology)
 
@@ -97,10 +105,26 @@ Ranked projects can embed this badge in their README to link back to the leaderb
 
 ## 🔍 Methodology
 
+```mermaid
+flowchart LR
+    A[GitHub Trending + Search API] --> B[Daily star snapshots]
+    B --> C[24h / 7d growth + rank changes]
+    C --> D[Chinese translation layer]
+    D --> E[Three boards]
+    E --> F[README zh/en]
+    E --> G[Pages site]
+    E --> H[RSS / sitemap]
+```
+
+<details>
+<summary>Methodology details (sources, growth math, descriptions)</summary>
+
 - **Sources:** GitHub Trending daily/weekly/monthly charts + GitHub Search API topic pools (AI & Agent / Crypto & Web3). Daily star snapshots compute real 24h / 7d growth and rank changes (NEW / ↑ / ↓).
 - **No snapshot yet:** first-day or newly pooled projects use Trending period gains converted to a daily average, marked †; a board's first issue is seeded by total stars and switches to growth ranking the next day.
 - **Descriptions** are the projects' original text; the Chinese edition shows machine translations of them (see README.md).
 - **Weekly board:** an extra weekly ranking is generated every Monday. The generator is open source: [scripts/update_rank.py](scripts/update_rank.py), run daily by GitHub Actions.
+
+</details>
 
 ---
 
