@@ -422,14 +422,14 @@ def render_readme(main, ai, web3, modes, snap, prev, lang="zh"):
     badges = (
         f"[![Daily Update](https://github.com/{OWNER}/{REPO}/actions/workflows/daily.yml/badge.svg)]"
         f"({GH}/actions/workflows/daily.yml)\n"
-        f"[![Site](https://img.shields.io/badge/Site-GitHub%20Pages-blue)]({SITE})\n"
-        f"[![Stars](https://img.shields.io/github/stars/{OWNER}/{REPO}?style=social)]"
+        f"[![Site](https://img.shields.io/badge/Site-GitHub%20Pages-11151d?style=flat-square)]({SITE})\n"
+        f"[![Stars](https://img.shields.io/github/stars/{OWNER}/{REPO}?style=flat-square&color=f5b301)]"
         f"({GH}/stargazers)\n"
-        f"[![License](https://img.shields.io/github/license/{OWNER}/{REPO})](LICENSE)")
+        f"[![License](https://img.shields.io/github/license/{OWNER}/{REPO}?style=flat-square)](LICENSE)")
     if lang == "en":
         return f"""<div align="center">
 
-![GitHub Daily Trending Rank](assets/banner.svg)
+<img src="assets/banner.svg" alt="GitHub Daily Trending Rank banner" width="100%">
 
 # GitHub Daily Trending Rank · GitHub 每日飙升榜
 
@@ -437,7 +437,7 @@ def render_readme(main, ai, web3, modes, snap, prev, lang="zh"):
 
 {badges}
 
-[🌐 简体中文](README.md) · **English**
+<sub>[简体中文](README.md) · <b>English</b></sub>
 
 [🌐 Live Rankings]({SITE}) · [📅 Archive]({SITE}archive.html) · [📡 RSS]({SITE}feed.xml) · [📮 Recommend a Project]({GH}/issues/new?template=recommend.yml)
 
@@ -446,6 +446,14 @@ def render_readme(main, ai, web3, modes, snap, prev, lang="zh"):
 ---
 
 A daily leaderboard of trending GitHub projects and open-source repositories: we track surging projects on GitHub Trending and rank them by 24-hour star growth across three boards — Overall Daily Top 20, AI & Agent, and Crypto & Web3 — updated automatically every day at 08:00 Beijing time.
+
+<div align="center">
+
+<img src="assets/share-card.svg" alt="Today's Overall Daily Top 5 share card" width="720">
+
+<sub>Today's Overall Daily Top 5 · full boards on the [live site]({SITE})</sub>
+
+</div>
 
 **📍 Quick links:** [📈 Overall Daily Top 10](#-overall-daily-top-10) · [🤖 AI & Agent Top 5](#-ai--agent-top-5) · [⛓️ Crypto & Web3 Top 5](#-crypto--web3-top-5) · [🏅 Featured Badge](#-featured-badge) · [📚 Archive](#-archive) · [🔍 Methodology](#-methodology)
 
@@ -496,10 +504,26 @@ Ranked projects can embed this badge in their README to link back to the leaderb
 
 ## 🔍 Methodology
 
+```mermaid
+flowchart LR
+    A[GitHub Trending + Search API] --> B[Daily star snapshots]
+    B --> C[24h / 7d growth + rank changes]
+    C --> D[Chinese translation layer]
+    D --> E[Three boards]
+    E --> F[README zh/en]
+    E --> G[Pages site]
+    E --> H[RSS / sitemap]
+```
+
+<details>
+<summary>Methodology details (sources, growth math, descriptions)</summary>
+
 - **Sources:** GitHub Trending daily/weekly/monthly charts + GitHub Search API topic pools (AI & Agent / Crypto & Web3). Daily star snapshots compute real 24h / 7d growth and rank changes (NEW / ↑ / ↓).
 - **No snapshot yet:** first-day or newly pooled projects use Trending period gains converted to a daily average, marked †; a board's first issue is seeded by total stars and switches to growth ranking the next day.
 - **Descriptions** are the projects\' original text; the Chinese edition shows machine translations of them (see README.md).
 - **Weekly board:** an extra weekly ranking is generated every Monday. The generator is open source: [scripts/update_rank.py](scripts/update_rank.py), run daily by GitHub Actions.
+
+</details>
 
 ---
 
@@ -525,7 +549,7 @@ Updated daily at 08:00 Beijing time · If this is useful, please leave a ⭐ Sta
 """
     return f"""<div align="center">
 
-![GitHub 每日飙升榜](assets/banner.svg)
+<img src="assets/banner.svg" alt="GitHub 每日飙升榜横幅" width="100%">
 
 # GitHub 每日飙升榜 · Daily Trending Rank
 
@@ -533,7 +557,7 @@ Updated daily at 08:00 Beijing time · If this is useful, please leave a ⭐ Sta
 
 {badges}
 
-**简体中文** · [🌐 English](README.en.md)
+<sub><b>简体中文</b> · [English](README.en.md)</sub>
 
 [🌐 在线榜单站点]({SITE}) · [📅 历史归档]({SITE}archive.html) · [📡 RSS 订阅]({SITE}feed.xml) · [📮 投稿推荐项目]({GH}/issues/new?template=recommend.yml)
 
@@ -542,6 +566,14 @@ Updated daily at 08:00 Beijing time · If this is useful, please leave a ⭐ Sta
 ---
 
 GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙升项目，按 24 小时 Star 涨幅排名，分全品类日榜、AI & Agent 专区与币圈 & Web3 专区三榜，每天北京时间 08:00 自动更新。
+
+<div align="center">
+
+<img src="assets/share-card.svg" alt="今日全品类日榜 Top 5 分享卡" width="720">
+
+<sub>今日全品类日榜 Top 5 · 完整三榜见[在线站点]({SITE})</sub>
+
+</div>
 
 **📍 快速入口：** [📈 全品类日榜 Top 10](#-全品类日榜-top-10) · [🤖 AI & Agent 专区 Top 5](#-ai--agent-专区-top-5) · [⛓️ 币圈 & Web3 专区 Top 5](#-币圈--web3-专区-top-5) · [🏅 上榜徽章](#-上榜徽章) · [📚 历史归档](#-历史归档) · [🔍 数据口径与方法](#-数据口径与方法)
 
@@ -592,10 +624,26 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 
 ## 🔍 数据口径与方法
 
+```mermaid
+flowchart LR
+    A[GitHub Trending + Search API] --> B[每日 Star 快照]
+    B --> C[24h / 7d 涨幅与排名变化]
+    C --> D[中文翻译层]
+    D --> E[三榜生成]
+    E --> F[中英 README]
+    E --> G[Pages 站点]
+    E --> H[RSS / sitemap]
+```
+
+<details>
+<summary>口径详情（数据源、涨幅算法、描述翻译）</summary>
+
 - **数据源：** GitHub Trending 日/周/月榜 + GitHub Search API 主题候选池（AI & Agent / 币圈 & Web3），每日存 Star 快照算真实 24h / 7d 涨幅与排名变化（NEW / ↑ / ↓）。
 - **无快照时：** 首期或新入池项目用 Trending 周期涨星折算日均并以 † 标注；专区首期按总 Star 播种排序，次日起按涨幅排名。
 - **项目描述** 中文版为机器翻译中文（英文原述见 [README.en.md](README.en.md)，译文缓存于 data/translations.json，翻译失败时回落英文原述）。
 - **每周一** 额外生成周榜。脚本开源：[scripts/update_rank.py](scripts/update_rank.py)，GitHub Actions 每日自动运行。
+
+</details>
 
 ---
 
@@ -653,18 +701,18 @@ def svg_escape(t):
 def render_banner(top1):
     date = TODAY.isoformat()
     sub = f"今日第 1 名：{top1['full_name']}" if top1 else ""
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#0d1117"/><stop offset="0.55" stop-color="#1f3a5f"/><stop offset="1" stop-color="#6e40c9"/>
-</linearGradient></defs>
-<rect width="1200" height="300" fill="url(#g)"/>
-<text x="60" y="90" font-family="sans-serif" font-size="30" fill="#8b949e" letter-spacing="6">GITHUB DAILY RANK</text>
-<text x="60" y="165" font-family="sans-serif" font-size="64" font-weight="bold" fill="#ffffff">GitHub 每日飙升榜</text>
-<text x="60" y="220" font-family="sans-serif" font-size="28" fill="#c9d1d9">全品类日榜 Top 20 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区 · 每日 08:00 更新</text>
-<text x="60" y="265" font-family="sans-serif" font-size="24" fill="#f5b301">{date} · {svg_escape(sub)}</text>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#0b0e14"/><stop offset="0.7" stop-color="#11151d"/>
+<stop offset="1" stop-color="#1a2130"/></linearGradient></defs>
+<rect width="1200" height="240" fill="url(#g)"/>
+<rect width="1200" height="3" fill="#f5b301"/>
+<text x="60" y="62" font-family="sans-serif" font-size="24" fill="#f5b301" letter-spacing="8">GITHUB DAILY RANK</text>
+<text x="60" y="130" font-family="sans-serif" font-size="56" font-weight="bold" fill="#ffffff">GitHub 每日飙升榜</text>
+<text x="60" y="176" font-family="sans-serif" font-size="26" fill="#c9d1d9">全品类日榜 Top 20 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区 · 每日 08:00 更新</text>
+<text x="60" y="214" font-family="sans-serif" font-size="22" fill="#94a3b8">{date} · {svg_escape(sub)}</text>
 </svg>
 """
-
 
 def render_share_card(main):
     date = TODAY.isoformat()
@@ -679,7 +727,8 @@ def render_share_card(main):
                  f'<text x="1140" y="{y}" text-anchor="end" font-family="sans-serif" font-size="32" '
                  f'fill="#3fb950">{growth}</text>')
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#0d1117"/>
+<rect width="1200" height="630" fill="#0b0e14"/>
+<rect width="1200" height="3" fill="#f5b301"/>
 <text x="60" y="90" font-family="sans-serif" font-size="52" font-weight="bold" fill="#ffffff">GitHub 每日飙升榜</text>
 <text x="60" y="140" font-family="sans-serif" font-size="28" fill="#8b949e">{date} · 全品类日榜 Top 5 · {OWNER}.github.io/{REPO}</text>
 {rows}
@@ -698,63 +747,216 @@ BADGE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="260" height="40" v
 
 
 CSS = """
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#0d1117;color:#e6edf3}
-a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
-header{background:linear-gradient(135deg,#0d1117,#1f3a5f 55%,#6e40c9);padding:48px 20px 36px;text-align:center}
-header .kicker{letter-spacing:6px;color:#8b949e;font-size:13px}
-header h1{margin:10px 0 6px;font-size:40px}
-header p{color:#c9d1d9;margin:4px 0}
-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-nav button{background:rgba(255,255,255,.08);color:#e6edf3;border:1px solid rgba(255,255,255,.25);padding:8px 20px;border-radius:999px;cursor:pointer;font-size:15px}
-nav button.active{background:#f5b301;color:#111;border-color:#f5b301;font-weight:700}
-main{max-width:920px;margin:0 auto;padding:24px 16px 60px}
-.note{color:#8b949e;font-size:13px;margin:0 0 14px}
-.card{display:flex;gap:14px;align-items:center;background:#161b22;border:1px solid #30363d;border-radius:14px;padding:14px 16px;margin-bottom:10px}
-.rank{width:38px;height:38px;border-radius:50%;background:#21262d;color:#8b949e;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
-.rank.r1{background:#f5b301;color:#111}.rank.r2{background:#c0c6ce;color:#111}.rank.r3{background:#d97706;color:#fff}
-.body{flex:1;min-width:0}.name{font-weight:700;font-size:17px;word-break:break-all}
-.desc{color:#8b949e;font-size:13px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.meta{color:#8b949e;font-size:12px;margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}
-.tag{border:1px solid #6e40c9;color:#bc8cff;border-radius:4px;padding:0 5px}
-.tag.web3{border-color:#1f6feb;color:#58a6ff}
-.num{text-align:right;flex:none}.growth{color:#3fb950;font-weight:800;font-size:17px}
-.stars{color:#8b949e;font-size:12px}.chg{font-size:12px;color:#8b949e}
-.chg.new{color:#f5b301;font-weight:700}
-footer{text-align:center;color:#8b949e;font-size:13px;padding:30px 16px;border-top:1px solid #21262d}
-.archive a{display:block;padding:10px 4px;border-bottom:1px solid #21262d}
-@media(max-width:560px){header h1{font-size:30px}.growth{font-size:15px}}
+:root{
+--bg:#0b0e14;--surface:#11151d;--surface-2:#161c26;--surface-3:#1c2431;
+--border:#232b38;--border-strong:#2e394a;--text:#e8edf5;--muted:#94a3b8;
+--faint:#64748b;--accent:#f5b301;--accent-ink:#161200;--green:#34d399;
+--red:#f87171;--link:#7cc4ff;--star:#fbbf24;
+--ai:#c4b5fd;--agent:#93c5fd;--web3:#67e8f9;--oss:#cbd5e1;
+--shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px -16px rgba(0,0,0,.6);
+--radius:16px;--maxw:1040px;
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+@media(prefers-color-scheme:light){:root{
+--bg:#f6f7f9;--surface:#ffffff;--surface-2:#f1f4f8;--surface-3:#e7ecf2;
+--border:#e2e8f0;--border-strong:#cbd5e1;--text:#0f172a;--muted:#526179;
+--faint:#8494ab;--accent:#d97706;--accent-ink:#ffffff;--green:#059669;
+--red:#dc2626;--link:#0969da;--star:#d97706;
+--ai:#7c3aed;--agent:#2563eb;--web3:#0891b2;--oss:#64748b;
+--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px -18px rgba(15,23,42,.25)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+font-variant-numeric:tabular-nums}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+/* ---------- Hero ---------- */
+header.hero{position:relative;overflow:hidden;text-align:center;
+padding:56px 20px 40px;border-bottom:1px solid var(--border);
+background:
+ radial-gradient(720px 300px at 50% -120px,rgba(245,179,1,.14),transparent 65%),
+ radial-gradient(560px 260px at 85% -80px,rgba(96,140,255,.10),transparent 65%),
+ linear-gradient(180deg,var(--surface-2),var(--bg))}
+header.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+background-image:linear-gradient(var(--border) 1px,transparent 1px),
+linear-gradient(90deg,var(--border) 1px,transparent 1px);
+background-size:44px 44px;opacity:.16;
+-webkit-mask-image:radial-gradient(640px 300px at 50% 0,#000 30%,transparent 75%);
+mask-image:radial-gradient(640px 300px at 50% 0,#000 30%,transparent 75%)}
+header.hero>*{position:relative}
+.kicker{font-family:var(--mono);letter-spacing:.42em;text-indent:.42em;
+color:var(--accent);font-size:12px;font-weight:700}
+header.hero h1{margin:14px 0 8px;font-size:clamp(30px,5.4vw,46px);
+line-height:1.15;letter-spacing:-.01em;font-weight:800}
+header.hero .sub{color:var(--muted);margin:4px 0;font-size:15px}
+header.hero .sub.en{color:var(--faint);font-size:13px}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:24px auto 0;max-width:760px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+padding:8px 16px;min-width:118px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:var(--mono);font-size:18px;line-height:1.3}
+.stat span{color:var(--muted);font-size:12px}
+.stat b.gold{color:var(--accent)}.stat b.green{color:var(--green)}
+/* ---------- Sticky segmented nav ---------- */
+nav.tabs{position:sticky;top:12px;z-index:20;display:flex;gap:4px;
+justify-content:center;flex-wrap:wrap;width:fit-content;max-width:calc(100vw - 24px);
+margin:-22px auto 0;padding:5px;border-radius:999px;
+background:color-mix(in srgb,var(--surface) 78%,transparent);
+border:1px solid var(--border-strong);box-shadow:var(--shadow);
+backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+nav.tabs button{appearance:none;border:0;background:transparent;color:var(--muted);
+font:inherit;font-size:14px;font-weight:600;padding:8px 18px;border-radius:999px;
+cursor:pointer;white-space:nowrap;transition:background .18s ease,color .18s ease}
+nav.tabs button:hover{color:var(--text);background:var(--surface-3)}
+nav.tabs button.active{background:var(--accent);color:var(--accent-ink)}
+/* ---------- Board ---------- */
+main{max-width:var(--maxw);margin:0 auto;padding:32px 16px 64px}
+section.board h2{font-size:21px;margin:0 0 6px;letter-spacing:-.01em}
+.note{color:var(--muted);font-size:13px;margin:0 0 18px;max-width:860px}
+.card{position:relative;display:flex;gap:16px;align-items:center;
+background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+padding:16px 20px;margin-bottom:10px;box-shadow:var(--shadow);
+transition:transform .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-2px);border-color:var(--border-strong)}
+.card.top1,.card.top2,.card.top3{padding:20px;background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+.card.top1{border-color:rgba(245,179,1,.55)}
+.card.top1::before,.card.top2::before,.card.top3::before{content:"";position:absolute;
+left:0;top:14px;bottom:14px;width:3px;border-radius:3px}
+.card.top1::before{background:linear-gradient(180deg,#ffd34d,#f5b301)}
+.card.top2::before{background:linear-gradient(180deg,#e2e8f0,#94a3b8)}
+.card.top3::before{background:linear-gradient(180deg,#f0a35e,#b45309)}
+.rank{width:40px;height:40px;border-radius:12px;flex:none;display:flex;
+align-items:center;justify-content:center;font-family:var(--mono);
+font-weight:800;font-size:16px;background:var(--surface-3);color:var(--muted);
+border:1px solid var(--border)}
+.top1 .rank,.top2 .rank,.top3 .rank{width:48px;height:48px;font-size:20px;border:0}
+.top1 .rank{background:linear-gradient(145deg,#ffd34d,#f5b301);color:#231a00}
+.top2 .rank{background:linear-gradient(145deg,#e8eef6,#aeb9c6);color:#1e293b}
+.top3 .rank{background:linear-gradient(145deg,#f0a35e,#c26a1b);color:#fff7ed}
+.body{flex:1;min-width:0}
+.name{font-weight:700;font-size:16.5px;line-height:1.35;word-break:break-all;
+display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.name a{color:var(--text)}
+.name a:hover{color:var(--link)}
+.top1 .name,.top2 .name,.top3 .name{font-size:18px}
+.chg{font-family:var(--mono);font-size:11px;font-weight:700;line-height:1;
+padding:3px 7px;border-radius:999px;background:var(--surface-3);color:var(--muted)}
+.chg.new{background:var(--accent);color:var(--accent-ink)}
+.chg.up{color:var(--green)}.chg.down{color:var(--red)}
+.desc{color:var(--muted);font-size:13.5px;margin-top:4px;
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+color:var(--faint);font-size:12.5px}
+.tag{font-size:11.5px;font-weight:700;line-height:1;padding:4px 9px;border-radius:999px;
+border:1px solid currentColor;background:color-mix(in srgb,currentColor 10%,transparent)}
+.tag.ai{color:var(--ai)}.tag.agent{color:var(--agent)}
+.tag.web3{color:var(--web3)}.tag.oss{color:var(--oss)}
+.lang{display:inline-flex;align-items:center;gap:6px}
+.lang i{width:10px;height:10px;border-radius:50%;flex:none;
+box-shadow:inset 0 0 0 1px rgba(127,140,160,.35)}
+.num{text-align:right;flex:none;min-width:104px}
+.growth{font-family:var(--mono);color:var(--green);font-weight:800;font-size:18px;line-height:1.25}
+.top1 .growth{font-size:21px}
+.growth.seed{color:var(--faint)}
+.bar{height:4px;border-radius:4px;background:var(--surface-3);margin:6px 0 6px auto;width:96px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,var(--green),color-mix(in srgb,var(--green) 55%,var(--accent)))}
+.stars{color:var(--muted);font-size:12.5px;font-family:var(--mono)}
+.stars b{color:var(--star);font-weight:700}
+/* ---------- Archive / footer ---------- */
+.archive{display:flex;flex-direction:column;gap:8px}
+.archive a{display:flex;justify-content:space-between;align-items:center;gap:12px;
+background:var(--surface);border:1px solid var(--border);border-radius:12px;
+padding:14px 18px;color:var(--text);box-shadow:var(--shadow);
+transition:transform .18s ease,border-color .18s ease}
+.archive a:hover{transform:translateY(-1px);border-color:var(--border-strong);text-decoration:none}
+.archive .d{font-family:var(--mono);font-weight:700}
+.archive .arr{color:var(--faint)}
+footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.9;
+padding:34px 16px 44px;border-top:1px solid var(--border)}
+/* ---------- Responsive ---------- */
+@media(max-width:640px){
+ header.hero{padding:40px 16px 34px}
+ .stat{min-width:calc(50% - 8px);flex:1}
+ nav.tabs{top:8px;border-radius:20px;padding:5px}
+ nav.tabs button{padding:8px 12px;font-size:13px}
+ main{padding:26px 12px 52px}
+ .card{gap:12px;padding:14px 14px 14px 16px;align-items:flex-start}
+ .card.top1,.card.top2,.card.top3{padding:16px 14px 16px 16px}
+ .rank{width:34px;height:34px;font-size:14px;border-radius:10px}
+ .top1 .rank,.top2 .rank,.top3 .rank{width:40px;height:40px;font-size:17px}
+ .name{font-size:15px}.top1 .name,.top2 .name,.top3 .name{font-size:16px}
+ .num{min-width:82px}.growth{font-size:16px}.top1 .growth{font-size:18px}
+ .bar{width:76px}}
+@media(max-width:380px){
+ .desc{-webkit-line-clamp:3}
+ .num{min-width:72px}.stars{font-size:11.5px}
+ nav.tabs button{padding:7px 9px;font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+ .card:hover,.archive a:hover{transform:none}}
 """
 
 JS = """
-function show(id,btn){document.querySelectorAll('section.board').forEach(s=>s.style.display='none');
-document.getElementById(id).style.display='block';
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+function show(id,btn){document.querySelectorAll('section.board').forEach(function(s){
+s.style.display=(s.id===id)?'block':'none';});
+document.querySelectorAll('nav.tabs button[data-board]').forEach(function(b){
+var on=b.dataset.board===id;b.classList.toggle('active',on);
+b.setAttribute('aria-selected',on?'true':'false');});
+if(history.replaceState)history.replaceState(null,'','#'+id);}
 window.addEventListener('load',function(){var h=location.hash.replace('#','');
-if(['main','ai','web3'].indexOf(h)>=0){var btns=document.querySelectorAll('nav button');
-show(h,btns[['main','ai','web3'].indexOf(h)]);}});
+if(['main','ai','web3'].indexOf(h)>=0)show(h);});
 """
 
 
+LANG_COLORS = {
+    "Python": "#3572A5", "TypeScript": "#3178C6", "JavaScript": "#F1E05A",
+    "Rust": "#DEA584", "Go": "#00ADD8", "C++": "#F34B7D", "C": "#555555",
+    "Java": "#B07219", "Dart": "#00B4AB", "Solidity": "#AA6746",
+    "Shell": "#89E051", "HTML": "#E34C26", "CSS": "#663399", "Vue": "#41B883",
+    "Swift": "#F05138", "Kotlin": "#A97BFF", "Ruby": "#701516", "PHP": "#4F5D95",
+    "Jupyter Notebook": "#DA5B0B", "C#": "#178600", "Zig": "#EC915C",
+    "Move": "#4A137A", "Cairo": "#FF4A48", "Anchor": "#000000",
+}
+
+
 def html_cards(rows, section, snap, prev, mode):
+    growths = [r["growth"] for r in rows
+               if mode != "seed" and r["growth"] is not None]
+    max_growth = max(growths) if growths else 0
     out = []
     for i, r in enumerate(rows):
         tag = r["ai_label"] if section == "ai" else ("币圈 & Web3" if section == "web3" else
               (r["ai_label"] or ("币圈 & Web3" if r["is_web3"] else "开源")))
-        tag_cls = "tag web3" if tag == "币圈 & Web3" else "tag"
-        tag = {"币圈 & Web3": "币圈 & Web3 · Crypto & Web3",
-               "开源": "开源 · Open Source"}.get(tag, tag)
-        growth = "—" if mode == "seed" or r["growth"] is None else f"+{fmt(r['growth'])}"
+        tag_cls = {"AI": "tag ai", "Agent": "tag agent",
+                   "币圈 & Web3": "tag web3"}.get(tag, "tag oss")
+        tag_label = {"币圈 & Web3": "币圈 & Web3 · Crypto & Web3",
+                     "开源": "开源 · Open Source"}.get(tag, tag)
+        if mode == "seed" or r["growth"] is None:
+            growth = '<div class="growth seed">—</div>'
+            bar = ""
+        else:
+            pct = max(4, round(r["growth"] / max_growth * 100)) if max_growth else 0
+            growth = f'<div class="growth">+{fmt(r["growth"])}</div>'
+            bar = f'<div class="bar" aria-hidden="true"><i style="width:{pct}%"></i></div>'
         chg = change_label(r["full_name"], section, snap, prev, i)
-        chg_cls = "chg new" if chg == "NEW" else "chg"
-        out.append(f"""<div class="card"><div class="rank r{i + 1}">{i + 1}</div>
+        chg_cls = ("chg new" if chg == "NEW" else
+                   "chg up" if chg.startswith("↑") else
+                   "chg down" if chg.startswith("↓") else "chg")
+        lang = r["language"] or "—"
+        lang_color = LANG_COLORS.get(lang, "#8b949e")
+        top_cls = f" top{i + 1}" if i < 3 else ""
+        out.append(f"""<article class="card{top_cls}"><div class="rank">{i + 1}</div>
 <div class="body"><div class="name"><a href="{r['url']}">{html.escape(r['full_name'])}</a>
 <span class="{chg_cls}">{chg}</span></div>
 <div class="desc" title="{html.escape(r['description'][:300], quote=True)}">{html.escape((r.get('description_zh') or r['description'])[:160])}</div>
-<div class="meta"><span class="{tag_cls}">{tag}</span><span>{html.escape(r['language'] or '—')}</span>
+<div class="meta"><span class="{tag_cls}">{html.escape(tag_label)}</span>
+<span class="lang"><i style="background:{lang_color}"></i>{html.escape(lang)}</span>
 <span>Fork {fmt(r['forks'])}</span></div></div>
-<div class="num"><div class="growth">{growth}</div><div class="stars">★ {fmt(r['stars'])}</div></div></div>""")
+<div class="num">{growth}{bar}<div class="stars"><b>★</b> {fmt(r['stars'])}</div></div></article>""")
     return "\n".join(out)
-
 
 def json_ld(canonical, item_list=None):
     graph = [{
@@ -830,15 +1032,25 @@ def render_site(main, ai, web3, modes, snap, prev, daily_rel):
         boards += (f'<section class="board" id="{sec}" style="display:{display}">'
                    f'<h2>{html.escape(label)}</h2><p class="note">{date} · {note} 描述为机器翻译中文（悬停查看英文原述），英文版见 README.en.md。 Descriptions are machine-translated into Chinese; hover for the original English.</p>'
                    f'{html_cards(rows, sec, snap, prev, modes[sec])}</section>')
-    body = f"""<header><div class="kicker">GITHUB DAILY RANK</div>
+    total_growth = sum(r["growth"] for r in main if r["growth"] is not None)
+    top1 = main[0] if main else None
+    top1_growth = (f"+{fmt(top1['growth'])}"
+                   if top1 and top1["growth"] is not None else "—")
+    body = f"""<header class="hero"><div class="kicker">GITHUB DAILY RANK</div>
 <h1>GitHub 每日飙升榜</h1>
-<p>全品类日榜 Top 20 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区</p>
-<p>Overall Daily Top 20 · AI &amp; Agent · Crypto &amp; Web3</p>
-<p>{date} · 每天北京时间 08:00 自动更新 · Updated daily 08:00 Beijing time</p>
-<nav><button class="active" onclick="show('main',this)">今日榜 Today</button>
-<button onclick="show('ai',this)">AI &amp; Agent 专区</button>
-<button onclick="show('web3',this)">币圈 &amp; Web3 · Crypto &amp; Web3</button>
-<button onclick="location.href='archive.html'">历史归档 Archive</button></nav></header>
+<p class="sub">全品类日榜 Top 20 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区</p>
+<p class="sub en">Overall Daily Top 20 · AI &amp; Agent · Crypto &amp; Web3</p>
+<div class="stats">
+<div class="stat"><b>{date}</b><span>本期日期 Issue Date</span></div>
+<div class="stat"><b class="gold">{top1_growth}</b><span>榜首 24h 涨幅 Top Growth</span></div>
+<div class="stat"><b class="green">+{fmt(total_growth)}</b><span>Top 20 总涨幅 Total Growth</span></div>
+<div class="stat"><b>08:00</b><span>每天更新 Daily (Beijing)</span></div>
+</div></header>
+<nav class="tabs" role="tablist" aria-label="榜单切换 Boards">
+<button type="button" role="tab" data-board="main" aria-selected="true" class="active" onclick="show('main',this)">今日榜 Today</button>
+<button type="button" role="tab" data-board="ai" aria-selected="false" onclick="show('ai',this)">AI &amp; Agent 专区</button>
+<button type="button" role="tab" data-board="web3" aria-selected="false" onclick="show('web3',this)">币圈 &amp; Web3</button>
+<button type="button" onclick="location.href='archive.html'">历史归档 Archive</button></nav>
 <main>{boards}</main><script>{JS}</script>"""
     desc = (f"{date} GitHub 每日飙升榜：全品类 Top 20、AI & Agent 专区、币圈 & Web3 专区，"
             "按 24 小时 Star 涨幅排名，每天 08:00 更新。")
@@ -854,16 +1066,21 @@ def render_site(main, ai, web3, modes, snap, prev, daily_rel):
 def render_archive_index():
     pages = sorted((ROOT / "docs" / "d").glob("*.html"), reverse=True)
     links = "\n".join(
-        f'<a href="d/{p.name}">GitHub 每日飙升榜 Daily Rank · {p.stem}</a>' for p in pages)
-    body = f"""<header><div class="kicker">ARCHIVE</div><h1>历史归档 Archive</h1>
-<p>全品类日榜 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区</p>
-<p>Overall Daily Top 20 · AI &amp; Agent · Crypto &amp; Web3</p>
-<p><a href="index.html">← 返回今日榜单 Back to Today</a></p></header>
-<main><div class="archive">{links or '<p>暂无</p>'}</div></main>"""
+        f'<a href="d/{p.name}"><span>GitHub 每日飙升榜 '
+        f'<span class="d">{p.stem}</span></span><span class="arr">→</span></a>'
+        for p in pages)
+    body = f"""<header class="hero"><div class="kicker">ARCHIVE</div>
+<h1>历史归档 Archive</h1>
+<p class="sub">全品类日榜 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区</p>
+<p class="sub en">Overall Daily Top 20 · AI &amp; Agent · Crypto &amp; Web3</p>
+</header>
+<nav class="tabs" aria-label="导航 Navigation">
+<button type="button" onclick="location.href='index.html'">← 今日榜单 Today</button>
+<button type="button" class="active" aria-current="page">历史归档 Archive</button></nav>
+<main><div class="archive">{links or '<p class="note">暂无</p>'}</div></main>"""
     return html_page("历史归档 | GitHub 每日飙升榜",
                      "GitHub 每日飙升榜历史归档：全品类、AI & Agent、币圈 & Web3 每日榜单。",
                      SITE + "archive.html", body)
-
 
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <rect width="64" height="64" rx="12" fill="#0d1117"/>
@@ -931,17 +1148,20 @@ def render_feed(limit=30):
 
 
 def render_404():
-    body = """<header><div class="kicker">404</div><h1>页面不存在 Page Not Found</h1>
-<p>这个页面可能已移动，或地址有误。This page may have moved, or the address is wrong.</p>
-<nav><button onclick="location.href='index.html'">返回今日榜单 Back to Today</button>
-<button onclick="location.href='archive.html'">历史归档 Archive</button></nav></header>
+    body = """<header class="hero"><div class="kicker">404</div>
+<h1>页面不存在 Page Not Found</h1>
+<p class="sub">这个页面可能已移动，或地址有误。</p>
+<p class="sub en">This page may have moved, or the address is wrong.</p>
+</header>
+<nav class="tabs" aria-label="导航 Navigation">
+<button type="button" class="active" onclick="location.href='index.html'">今日榜单 Today</button>
+<button type="button" onclick="location.href='archive.html'">历史归档 Archive</button></nav>
 <main><p class="note" style="text-align:center">全品类日榜 · AI &amp; Agent 专区 ·
 币圈 &amp; Web3 专区，每天北京时间 08:00 更新。<br>
 Overall Daily Top 20 · AI &amp; Agent · Crypto &amp; Web3, updated daily 08:00 Beijing time.</p></main>"""
     return html_page("404 页面不存在 | GitHub 每日飙升榜",
                      "页面不存在，返回 GitHub 每日飙升榜今日榜单：全品类日榜、AI & Agent 专区、币圈 & Web3 专区。",
                      SITE + "404.html", body)
-
 
 def render_og_image(path):
     """1280x640 分享图。PIL/中文字体不可用时保留已有图，不让每日任务失败。"""
