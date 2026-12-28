@@ -12,6 +12,7 @@
   - 项目描述使用英文原述，不做机器翻译冒充中文点评；中文仅用于分类标签。
 """
 import datetime
+import email.utils
 import html
 import json
 import os
@@ -28,6 +29,9 @@ OWNER = "haoxiangmu"
 REPO = "github-daily-rank"
 SITE = f"https://{OWNER}.github.io/{REPO}/"
 GH = f"https://github.com/{OWNER}/{REPO}"
+SITE_NAME = "GitHub 每日飙升榜"
+KEYWORDS = ("GitHub 每日飙升榜,GitHub 热门项目,开源项目排行榜,Daily Trending,"
+            "AI & Agent,币圈 & Web3,GitHub Trending,开源项目,Star 涨幅")
 TZ = ZoneInfo("Asia/Shanghai")
 TODAY = datetime.datetime.now(TZ).date()
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -301,9 +305,12 @@ def render_readme(main, ai, web3, modes, snap, prev):
 [![Site](https://img.shields.io/badge/站点-GitHub%20Pages-blue)]({SITE})
 [![Stars](https://img.shields.io/github/stars/{OWNER}/{REPO}?style=social)]({GH}/stargazers)
 
-[🌐 在线榜单站点]({SITE}) · [📅 历史归档]({SITE}archive.html) · [📮 投稿推荐项目]({GH}/issues/new?template=recommend.yml)
+[🌐 在线榜单站点]({SITE}) · [📅 历史归档]({SITE}archive.html) · [📡 RSS 订阅]({SITE}feed.xml) · [📮 投稿推荐项目]({GH}/issues/new?template=recommend.yml)
 
 </div>
+
+GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙升项目，按 24 小时 Star 涨幅排名，分全品类日榜、AI & Agent 专区与币圈 & Web3 专区三榜，每天北京时间 08:00 自动更新。
+
 
 ## 📈 今日全品类飙升榜 Top 10（{date}）
 
@@ -487,20 +494,59 @@ def html_cards(rows, section, snap, prev, mode):
     return "\n".join(out)
 
 
-def html_page(title, desc, canonical, body, css_href="style.css"):
+def json_ld(canonical, item_list=None):
+    graph = [{
+        "@type": "WebSite", "name": SITE_NAME, "url": SITE,
+        "inLanguage": "zh-CN",
+        "description": "全品类日榜、AI & Agent 专区、币圈 & Web3 专区，每天 08:00 更新的 GitHub 热门开源项目排行榜。",
+        "publisher": {"@type": "Person", "name": OWNER, "url": f"https://github.com/{OWNER}"},
+    }]
+    if item_list:
+        graph.append({
+            "@type": "ItemList", "name": f"{SITE_NAME}全品类日榜 Top 10",
+            "url": canonical, "numberOfItems": len(item_list),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": name, "url": url}
+                for i, (name, url) in enumerate(item_list)],
+        })
+    data = {"@context": "https://schema.org", "@graph": graph}
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
+def html_page(title, desc, canonical, body, css_href="style.css", prefix="",
+              item_list=None):
+    t, d = html.escape(title), html.escape(desc)
+    og_image = SITE + "og-image.png"
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title>
-<meta name="description" content="{html.escape(desc)}">
-<meta property="og:title" content="{html.escape(title)}">
-<meta property="og:description" content="{html.escape(desc)}">
+<title>{t}</title>
+<meta name="description" content="{d}">
+<meta name="keywords" content="{KEYWORDS}">
+<meta name="author" content="{OWNER}">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:site_name" content="{SITE_NAME}">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{og_image}">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{t}">
+<meta name="twitter:description" content="{d}">
+<meta name="twitter:image" content="{og_image}">
 <link rel="canonical" href="{canonical}">
+<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="{SITE_NAME} RSS" href="{prefix}feed.xml">
 <link rel="stylesheet" href="{css_href}">
+<script type="application/ld+json">{json_ld(canonical, item_list)}</script>
 </head><body>{body}
 <footer>GitHub 每日飙升榜 · 每天北京时间 08:00 更新 · <a href="{GH}">GitHub 仓库</a> ·
+<a href="{prefix}feed.xml">RSS 订阅</a> ·
 <a href="{GH}/issues/new?template=recommend.yml">投稿推荐</a></footer>
 </body></html>
 """
@@ -530,10 +576,12 @@ def render_site(main, ai, web3, modes, snap, prev, daily_rel):
 <main>{boards}</main><script>{JS}</script>"""
     desc = (f"{date} GitHub 每日飙升榜：全品类 Top 20、AI & Agent 专区、币圈 & Web3 专区，"
             "按 24 小时 Star 涨幅排名，每天 08:00 更新。")
+    top10 = [(r["full_name"], r["url"]) for r in main[:10]]
     index = html_page(f"GitHub 每日飙升榜 {date} | Daily Trending Rank · AI & Agent · 币圈 & Web3",
-                      desc, SITE, body)
+                      desc, SITE, body, item_list=top10)
     daily = html_page(f"GitHub 每日飙升榜 {date} | 全品类 Top 20 · AI & Agent · 币圈 & Web3",
-                      desc, SITE + daily_rel, body, css_href="../style.css")
+                      desc, SITE + daily_rel, body, css_href="../style.css",
+                      prefix="../", item_list=top10)
     return index, daily
 
 
@@ -547,6 +595,124 @@ def render_archive_index():
     return html_page("历史归档 | GitHub 每日飙升榜",
                      "GitHub 每日飙升榜历史归档：全品类、AI & Agent、币圈 & Web3 每日榜单。",
                      SITE + "archive.html", body)
+
+
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="12" fill="#0d1117"/>
+<path d="M12 44 L26 30 L36 38 L52 18" fill="none" stroke="#f5b301" stroke-width="6"
+ stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 18 h12 v12" fill="none" stroke="#f5b301" stroke-width="6"
+ stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+"""
+
+
+def daily_pages():
+    """docs/d 下全部每日页日期，降序。"""
+    return sorted((p.stem for p in (ROOT / "docs" / "d").glob("*.html")
+                   if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.stem)), reverse=True)
+
+
+def render_sitemap():
+    dates = daily_pages()
+    latest = dates[0] if dates else TODAY.isoformat()
+    entries = [(SITE, latest, "daily", "1.0"),
+               (SITE + "archive.html", latest, "daily", "0.8")]
+    for i, d in enumerate(dates):
+        entries.append((f"{SITE}d/{d}.html", d,
+                        "daily" if i == 0 else "monthly",
+                        "0.9" if i == 0 else "0.6"))
+    urls = "\n".join(
+        f"<url><loc>{loc}</loc><lastmod>{mod}</lastmod>"
+        f"<changefreq>{freq}</changefreq><priority>{pri}</priority></url>"
+        for loc, mod, freq, pri in entries)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{urls}\n</urlset>\n")
+
+
+def render_robots():
+    return f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n"
+
+
+def render_feed(limit=30):
+    items = ""
+    for d in daily_pages()[:limit]:
+        dt = datetime.datetime.combine(datetime.date.fromisoformat(d),
+                                       datetime.time(8, 0), tzinfo=TZ)
+        title = (f"GitHub 每日飙升榜 {d} | 全品类日榜 · AI & Agent 专区 · "
+                 "币圈 & Web3 专区")
+        desc = (f"{d} GitHub 热门开源项目排行榜：全品类日榜 Top 20、"
+                "AI & Agent 专区 Top 10、币圈 & Web3 专区 Top 10，"
+                "按 24 小时 Star 涨幅排名。")
+        link = f"{SITE}d/{d}.html"
+        items += (f"<item><title>{html.escape(title)}</title>"
+                  f"<link>{link}</link><guid isPermaLink=\"true\">{link}</guid>"
+                  f"<pubDate>{email.utils.format_datetime(dt)}</pubDate>"
+                  f"<description>{html.escape(desc)}</description></item>\n")
+    now = email.utils.format_datetime(datetime.datetime.now(TZ))
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>{SITE_NAME} · Daily Trending Rank</title>
+<link>{SITE}</link>
+<description>全品类日榜、AI &amp; Agent 专区、币圈 &amp; Web3 专区，每天北京时间 08:00 更新的 GitHub 热门开源项目排行榜。</description>
+<language>zh-CN</language>
+<lastBuildDate>{now}</lastBuildDate>
+{items}</channel></rss>
+"""
+
+
+def render_404():
+    body = """<header><div class="kicker">404</div><h1>页面不存在</h1>
+<p>这个页面可能已移动，或地址有误。</p>
+<nav><button onclick="location.href='index.html'">返回今日榜单</button>
+<button onclick="location.href='archive.html'">历史归档</button></nav></header>
+<main><p class="note" style="text-align:center">全品类日榜 · AI &amp; Agent 专区 ·
+币圈 &amp; Web3 专区，每天北京时间 08:00 更新。</p></main>"""
+    return html_page("404 页面不存在 | GitHub 每日飙升榜",
+                     "页面不存在，返回 GitHub 每日飙升榜今日榜单：全品类日榜、AI & Agent 专区、币圈 & Web3 专区。",
+                     SITE + "404.html", body)
+
+
+def render_og_image(path):
+    """1280x640 分享图。PIL/中文字体不可用时保留已有图，不让每日任务失败。"""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        print("WARN PIL unavailable, keep existing og-image.png", file=sys.stderr)
+        return False
+    font_candidates = [
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+        "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
+        "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+        "/System/Library/Fonts/PingFang.ttc",
+        "C:/Windows/Fonts/msyhbd.ttc",
+    ]
+    font_path = next((p for p in font_candidates if Path(p).exists()), None)
+    if not font_path:
+        print("WARN no CJK font, keep existing og-image.png", file=sys.stderr)
+        return False
+    img = Image.new("RGB", (1280, 640), (13, 17, 23))
+    dr = ImageDraw.Draw(img)
+    for x in range(1280):  # 横向渐变：深蓝 -> 紫
+        t = x / 1279
+        dr.line([(x, 0), (x, 640)],
+                fill=(int(13 + 97 * t), int(17 + 47 * t), int(23 + 178 * t)))
+    dr.rectangle([0, 470, 1280, 640], fill=(13, 17, 23))
+    f = lambda s: ImageFont.truetype(font_path, s)
+    dr.text((80, 80), "GITHUB DAILY RANK", font=f(34), fill=(139, 148, 158))
+    dr.text((80, 140), "GitHub 每日飙升榜", font=f(96), fill=(255, 255, 255))
+    dr.text((80, 280), "全品类日榜 Top 20", font=f(52), fill=(245, 179, 1))
+    dr.text((80, 355), "AI & Agent 专区 · 币圈 & Web3 专区", font=f(44),
+            fill=(201, 209, 217))
+    dr.text((80, 515), f"{TODAY.isoformat()} · 每天北京时间 08:00 更新",
+            font=f(40), fill=(230, 237, 243))
+    dr.text((80, 575), f"{OWNER}.github.io/{REPO}", font=f(32),
+            fill=(88, 166, 255))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path, "PNG")
+    print("wrote", path)
+    return True
 
 
 def render_weekly(pool, snap):
@@ -607,6 +773,12 @@ def main():
     write(ROOT / "docs" / "d" / f"{date}.html", daily)
     write(ROOT / "docs" / "style.css", CSS)
     write(ROOT / "docs" / "archive.html", render_archive_index())
+    write(ROOT / "docs" / "sitemap.xml", render_sitemap())
+    write(ROOT / "docs" / "robots.txt", render_robots())
+    write(ROOT / "docs" / "feed.xml", render_feed())
+    write(ROOT / "docs" / "favicon.svg", FAVICON_SVG)
+    write(ROOT / "docs" / "404.html", render_404())
+    render_og_image(ROOT / "docs" / "og-image.png")
     write(ROOT / "assets" / "banner.svg", render_banner(main[0] if main else None))
     write(ROOT / "assets" / "share-card.svg", render_share_card(main))
     write(ROOT / "assets" / "badge.svg", BADGE_SVG)
