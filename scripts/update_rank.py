@@ -258,13 +258,22 @@ def esc_md(text, limit=90):
 MEDALS = {0: "🥇", 1: "🥈", 2: "🥉"}
 
 
-def md_table(rows, section, snap, prev, mode):
-    head = "| # | 项目 | 变化 | 标签 | Star | 24h 涨幅 | 语言 | 描述（英文原述） |\n|---|---|---|---|---|---|---|---|"
+TAG_EN = {"开源": "Open Source", "币圈 & Web3": "Crypto & Web3"}
+
+
+def md_table(rows, section, snap, prev, mode, lang="zh"):
+    if lang == "en":
+        head = ("| # | Project | Change | Tag | Stars | 24h Growth | Language | "
+                "Description (original) |\n|---|---|---|---|---|---|---|---|")
+    else:
+        head = "| # | 项目 | 变化 | 标签 | Star | 24h 涨幅 | 语言 | 描述（英文原述） |\n|---|---|---|---|---|---|---|---|"
     lines = [head]
     for i, r in enumerate(rows):
         medal = MEDALS.get(i, str(i + 1))
         tag = r["ai_label"] if section == "ai" else ("币圈 & Web3" if section == "web3" else
               (r["ai_label"] or ("币圈 & Web3" if r["is_web3"] else "开源")))
+        if lang == "en":
+            tag = TAG_EN.get(tag, tag)
         growth = "—" if mode == "seed" or r["growth"] is None else f"+{fmt(r['growth'])}"
         if r["growth_src"] and "†" in r["growth_src"]:
             growth += "†"
@@ -275,24 +284,137 @@ def md_table(rows, section, snap, prev, mode):
     return "\n".join(lines)
 
 
-def mode_note(mode, section_name):
+def mode_note(mode, section_name, lang="zh"):
+    if lang == "en":
+        if mode == "seed":
+            return (f"> Methodology: {section_name} has no previous-day snapshot "
+                    "on day one, so it is seeded by total stars; from tomorrow "
+                    "it ranks by 24-hour star growth.\n")
+        return ("> Methodology: ranked by 24-hour star growth († = daily average "
+                "derived from the Trending weekly/monthly chart; others are "
+                "measured or Trending daily gains).\n")
     if mode == "seed":
         return (f"> 口径：{section_name}首期无昨日快照，按总 Star 播种排序；"
                 "明日起切换为 24 小时涨幅排名。\n")
     return "> 口径：按 24 小时 Star 涨幅排名（† 为 Trending 周/月榜折算日均，其余为实测或 Trending 今日涨星）。\n"
 
 
-def archive_links(limit=30):
+def archive_links(limit=30, lang="zh"):
     files = sorted((ROOT / "archive").rglob("*.md"), reverse=True)
     out = []
     for f in files[:limit]:
         rel = f.relative_to(ROOT).as_posix()
         out.append(f"- [{f.stem}]({rel})")
-    return "\n".join(out) if out else "- 暂无"
+    return "\n".join(out) if out else ("- None yet" if lang == "en" else "- 暂无")
 
 
-def render_readme(main, ai, web3, modes, snap, prev):
+def render_readme(main, ai, web3, modes, snap, prev, lang="zh"):
     date = TODAY.isoformat()
+    daily_rel = f"archive/{TODAY:%Y/%m}/{date}.md"
+    badges = (
+        f"[![Daily Update](https://github.com/{OWNER}/{REPO}/actions/workflows/daily.yml/badge.svg)]"
+        f"({GH}/actions/workflows/daily.yml)\n"
+        f"[![Site](https://img.shields.io/badge/Site-GitHub%20Pages-blue)]({SITE})\n"
+        f"[![Stars](https://img.shields.io/github/stars/{OWNER}/{REPO}?style=social)]"
+        f"({GH}/stargazers)\n"
+        f"[![License](https://img.shields.io/github/license/{OWNER}/{REPO})](LICENSE)")
+    if lang == "en":
+        return f"""<div align="center">
+
+![GitHub Daily Trending Rank](assets/banner.svg)
+
+# GitHub Daily Trending Rank · GitHub 每日飙升榜
+
+**Overall Daily Top 20 + AI & Agent + Crypto & Web3, auto-updated daily at 08:00 Beijing time**
+
+{badges}
+
+[🌐 简体中文](README.md) · **English**
+
+[🌐 Live Rankings]({SITE}) · [📅 Archive]({SITE}archive.html) · [📡 RSS]({SITE}feed.xml) · [📮 Recommend a Project]({GH}/issues/new?template=recommend.yml)
+
+</div>
+
+---
+
+A daily leaderboard of trending GitHub projects and open-source repositories: we track surging projects on GitHub Trending and rank them by 24-hour star growth across three boards — Overall Daily Top 20, AI & Agent, and Crypto & Web3 — updated automatically every day at 08:00 Beijing time.
+
+**📍 Quick links:** [📈 Overall Daily Top 10](#-overall-daily-top-10) · [🤖 AI & Agent Top 5](#-ai--agent-top-5) · [⛓️ Crypto & Web3 Top 5](#-crypto--web3-top-5) · [🏅 Featured Badge](#-featured-badge) · [📚 Archive](#-archive) · [🔍 Methodology](#-methodology)
+
+---
+
+## 📈 Overall Daily Top 10
+
+**{date} · Top 10 of today's Overall Daily Top 20**
+
+{mode_note(modes['main'], 'The overall board', 'en')}
+{md_table(main[:10], 'main', snap, prev, modes['main'], 'en')}
+
+👉 [See today's full Top 20 and all three boards]({daily_rel})
+
+---
+
+## 🤖 AI & Agent Top 5
+
+{mode_note(modes['ai'], 'AI & Agent', 'en')}
+{md_table(ai[:5], 'ai', snap, prev, modes['ai'], 'en')}
+
+---
+
+## ⛓️ Crypto & Web3 Top 5
+
+{mode_note(modes['web3'], 'Crypto & Web3', 'en')}
+{md_table(web3[:5], 'web3', snap, prev, modes['web3'], 'en')}
+
+---
+
+## 🏅 Featured Badge
+
+Ranked projects can embed this badge in their README to link back to the leaderboard:
+
+[![GitHub Daily Rank featured project](assets/badge.svg)]({GH})
+
+```markdown
+[![GitHub Daily Rank featured project](https://raw.githubusercontent.com/{OWNER}/{REPO}/main/assets/badge.svg)]({GH})
+```
+
+---
+
+## 📚 Archive
+
+{archive_links(lang='en')}
+
+---
+
+## 🔍 Methodology
+
+- **Sources:** GitHub Trending daily/weekly/monthly charts + GitHub Search API topic pools (AI & Agent / Crypto & Web3). Daily star snapshots compute real 24h / 7d growth and rank changes (NEW / ↑ / ↓).
+- **No snapshot yet:** first-day or newly pooled projects use Trending period gains converted to a daily average, marked †; a board's first issue is seeded by total stars and switches to growth ranking the next day.
+- **Descriptions** are the projects\' original text; category tags are editorial labels only — no machine-translated commentary.
+- **Weekly board:** an extra weekly ranking is generated every Monday. The generator is open source: [scripts/update_rank.py](scripts/update_rank.py), run daily by GitHub Actions.
+
+---
+
+## 📮 Recommend a Project
+
+Found a great project? [Open an issue to recommend it]({GH}/issues/new?template=recommend.yml); accepted projects join the candidate pool and get tracked for growth.
+
+---
+
+## 📄 License
+
+[MIT](LICENSE)
+
+---
+
+<div align="center">
+
+Updated daily at 08:00 Beijing time · If this is useful, please leave a ⭐ Star
+
+**[🌐 Live Site]({SITE}) · [📅 Archive]({SITE}archive.html) · [📡 RSS]({SITE}feed.xml) · [🌐 简体中文](README.md)**
+
+</div>
+"""
     return f"""<div align="center">
 
 ![GitHub 每日飙升榜](assets/banner.svg)
@@ -301,33 +423,46 @@ def render_readme(main, ai, web3, modes, snap, prev):
 
 **全品类日榜 Top 20 + AI & Agent 专区 + 币圈 & Web3 专区，每天北京时间 08:00 自动更新**
 
-[![Daily Update](https://github.com/{OWNER}/{REPO}/actions/workflows/daily.yml/badge.svg)]({GH}/actions/workflows/daily.yml)
-[![Site](https://img.shields.io/badge/站点-GitHub%20Pages-blue)]({SITE})
-[![Stars](https://img.shields.io/github/stars/{OWNER}/{REPO}?style=social)]({GH}/stargazers)
+{badges}
+
+**简体中文** · [🌐 English](README.en.md)
 
 [🌐 在线榜单站点]({SITE}) · [📅 历史归档]({SITE}archive.html) · [📡 RSS 订阅]({SITE}feed.xml) · [📮 投稿推荐项目]({GH}/issues/new?template=recommend.yml)
 
 </div>
 
+---
+
 GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙升项目，按 24 小时 Star 涨幅排名，分全品类日榜、AI & Agent 专区与币圈 & Web3 专区三榜，每天北京时间 08:00 自动更新。
 
+**📍 快速入口：** [📈 全品类日榜 Top 10](#-全品类日榜-top-10) · [🤖 AI & Agent 专区 Top 5](#-ai--agent-专区-top-5) · [⛓️ 币圈 & Web3 专区 Top 5](#-币圈--web3-专区-top-5) · [🏅 上榜徽章](#-上榜徽章) · [📚 历史归档](#-历史归档) · [🔍 数据口径与方法](#-数据口径与方法)
 
-## 📈 今日全品类飙升榜 Top 10（{date}）
+---
+
+## 📈 全品类日榜 Top 10
+
+**{date} · 今日全品类日榜 Top 20 前 10 名**
 
 {mode_note(modes['main'], '主榜')}
 {md_table(main[:10], 'main', snap, prev, modes['main'])}
 
-👉 [查看今日完整 Top 20 与三榜详情](archive/{TODAY:%Y/%m}/{date}.md)
+👉 [查看今日完整 Top 20 与三榜详情]({daily_rel})
+
+---
 
 ## 🤖 AI & Agent 专区 Top 5
 
 {mode_note(modes['ai'], 'AI & Agent 专区')}
 {md_table(ai[:5], 'ai', snap, prev, modes['ai'])}
 
+---
+
 ## ⛓️ 币圈 & Web3 专区 Top 5
 
 {mode_note(modes['web3'], '币圈 & Web3 专区')}
 {md_table(web3[:5], 'web3', snap, prev, modes['web3'])}
+
+---
 
 ## 🏅 上榜徽章
 
@@ -339,16 +474,22 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 [![GitHub Daily Rank 上榜项目](https://raw.githubusercontent.com/{OWNER}/{REPO}/main/assets/badge.svg)]({GH})
 ```
 
+---
+
 ## 📚 历史归档
 
 {archive_links()}
 
+---
+
 ## 🔍 数据口径与方法
 
-- 数据源：GitHub Trending 日/周/月榜 + GitHub Search API 主题候选池（AI & Agent / 币圈 & Web3），每日存 Star 快照算真实 24h / 7d 涨幅与排名变化（NEW / ↑ / ↓）。
-- 首期或新入池项目无昨日快照时，用 Trending 周期涨星折算并以 † 标注；专区首期按总 Star 播种排序，次日起按涨幅。
-- 项目描述为英文原述，中文仅用于分类标签，不做机器翻译冒充点评。
-- 每周一额外生成周榜。脚本开源：[scripts/update_rank.py](scripts/update_rank.py)，GitHub Actions 每日自动运行。
+- **数据源：** GitHub Trending 日/周/月榜 + GitHub Search API 主题候选池（AI & Agent / 币圈 & Web3），每日存 Star 快照算真实 24h / 7d 涨幅与排名变化（NEW / ↑ / ↓）。
+- **无快照时：** 首期或新入池项目用 Trending 周期涨星折算日均并以 † 标注；专区首期按总 Star 播种排序，次日起按涨幅排名。
+- **项目描述** 为英文原述，中文仅用于分类标签，不做机器翻译冒充点评。
+- **每周一** 额外生成周榜。脚本开源：[scripts/update_rank.py](scripts/update_rank.py)，GitHub Actions 每日自动运行。
+
+---
 
 ## 📮 投稿
 
@@ -356,9 +497,20 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 
 ---
 
-<div align="center">每天 08:00 更新 · 觉得有用请点个 ⭐ Star 支持</div>
-"""
+## 📄 License
 
+[MIT](LICENSE)
+
+---
+
+<div align="center">
+
+每天北京时间 08:00 更新 · 觉得有用请点个 ⭐ Star 支持
+
+**[🌐 在线站点]({SITE}) · [📅 历史归档]({SITE}archive.html) · [📡 RSS 订阅]({SITE}feed.xml) · [🌐 English](README.en.md)**
+
+</div>
+"""
 
 def render_archive(main, ai, web3, modes, snap, prev):
     date = TODAY.isoformat()
@@ -400,7 +552,7 @@ def render_banner(top1):
 <rect width="1200" height="300" fill="url(#g)"/>
 <text x="60" y="90" font-family="sans-serif" font-size="30" fill="#8b949e" letter-spacing="6">GITHUB DAILY RANK</text>
 <text x="60" y="165" font-family="sans-serif" font-size="64" font-weight="bold" fill="#ffffff">GitHub 每日飙升榜</text>
-<text x="60" y="220" font-family="sans-serif" font-size="28" fill="#c9d1d9">全品类 Top 20 · AI &amp; Agent · 币圈 &amp; Web3 · 每日 08:00 更新</text>
+<text x="60" y="220" font-family="sans-serif" font-size="28" fill="#c9d1d9">全品类日榜 Top 20 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区 · 每日 08:00 更新</text>
 <text x="60" y="265" font-family="sans-serif" font-size="24" fill="#f5b301">{date} · {svg_escape(sub)}</text>
 </svg>
 """
@@ -421,7 +573,7 @@ def render_share_card(main):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="#0d1117"/>
 <text x="60" y="90" font-family="sans-serif" font-size="52" font-weight="bold" fill="#ffffff">GitHub 每日飙升榜</text>
-<text x="60" y="140" font-family="sans-serif" font-size="28" fill="#8b949e">{date} · 全品类 Top 5 · {OWNER}.github.io/{REPO}</text>
+<text x="60" y="140" font-family="sans-serif" font-size="28" fill="#8b949e">{date} · 全品类日榜 Top 5 · {OWNER}.github.io/{REPO}</text>
 {rows}
 <text x="60" y="600" font-family="sans-serif" font-size="24" fill="#8b949e">AI &amp; Agent / 币圈 &amp; Web3 专区见站点 · 每日 08:00 更新</text>
 </svg>
@@ -481,6 +633,8 @@ def html_cards(rows, section, snap, prev, mode):
         tag = r["ai_label"] if section == "ai" else ("币圈 & Web3" if section == "web3" else
               (r["ai_label"] or ("币圈 & Web3" if r["is_web3"] else "开源")))
         tag_cls = "tag web3" if tag == "币圈 & Web3" else "tag"
+        tag = {"币圈 & Web3": "币圈 & Web3 · Crypto & Web3",
+               "开源": "开源 · Open Source"}.get(tag, tag)
         growth = "—" if mode == "seed" or r["growth"] is None else f"+{fmt(r['growth'])}"
         chg = change_label(r["full_name"], section, snap, prev, i)
         chg_cls = "chg new" if chg == "NEW" else "chg"
@@ -545,9 +699,10 @@ def html_page(title, desc, canonical, body, css_href="style.css", prefix="",
 <link rel="stylesheet" href="{css_href}">
 <script type="application/ld+json">{json_ld(canonical, item_list)}</script>
 </head><body>{body}
-<footer>GitHub 每日飙升榜 · 每天北京时间 08:00 更新 · <a href="{GH}">GitHub 仓库</a> ·
-<a href="{prefix}feed.xml">RSS 订阅</a> ·
-<a href="{GH}/issues/new?template=recommend.yml">投稿推荐</a></footer>
+<footer>GitHub 每日飙升榜 · Daily Trending Rank · 每天北京时间 08:00 更新 Updated daily 08:00 Beijing time<br>
+<a href="{GH}">GitHub 仓库 Repository</a> ·
+<a href="{prefix}feed.xml">RSS 订阅 RSS Feed</a> ·
+<a href="{GH}/issues/new?template=recommend.yml">投稿推荐 Recommend</a></footer>
 </body></html>
 """
 
@@ -555,24 +710,27 @@ def html_page(title, desc, canonical, body, css_href="style.css", prefix="",
 def render_site(main, ai, web3, modes, snap, prev, daily_rel):
     date = TODAY.isoformat()
     boards = ""
-    for sec, rows, label in (("main", main, "全品类日榜 Top 20"),
-                             ("ai", ai, "AI & Agent 专区 Top 10"),
-                             ("web3", web3, "币圈 & Web3 专区 Top 10")):
+    for sec, rows, label in (("main", main, "全品类日榜 Top 20 · Overall Daily Top 20"),
+                             ("ai", ai, "AI & Agent 专区 Top 10 · AI & Agent Top 10"),
+                             ("web3", web3, "币圈 & Web3 专区 Top 10 · Crypto & Web3 Top 10")):
         display = "block" if sec == "main" else "none"
         note = ("首期无昨日快照，按总 Star 播种排序，明日起按 24h 涨幅。"
+                " Seeded by total stars on day one; growth ranking from tomorrow."
                 if modes[sec] == "seed" else
-                "按 24 小时 Star 涨幅排名，† 为 Trending 周/月榜折算日均。")
+                "按 24 小时 Star 涨幅排名，† 为 Trending 周/月榜折算日均。"
+                " Ranked by 24h star growth († = derived daily average).")
         boards += (f'<section class="board" id="{sec}" style="display:{display}">'
-                   f'<h2>{label}</h2><p class="note">{date} · {note} 描述为项目英文原述。</p>'
+                   f'<h2>{html.escape(label)}</h2><p class="note">{date} · {note} 描述为项目英文原述。 Descriptions are the projects\' original English text.</p>'
                    f'{html_cards(rows, sec, snap, prev, modes[sec])}</section>')
     body = f"""<header><div class="kicker">GITHUB DAILY RANK</div>
 <h1>GitHub 每日飙升榜</h1>
-<p>全品类 Top 20 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区</p>
-<p>{date} · 每天北京时间 08:00 自动更新</p>
-<nav><button class="active" onclick="show('main',this)">今日榜</button>
-<button onclick="show('ai',this)">AI &amp; Agent</button>
-<button onclick="show('web3',this)">币圈 &amp; Web3</button>
-<button onclick="location.href='archive.html'">历史归档</button></nav></header>
+<p>全品类日榜 Top 20 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区</p>
+<p>Overall Daily Top 20 · AI &amp; Agent · Crypto &amp; Web3</p>
+<p>{date} · 每天北京时间 08:00 自动更新 · Updated daily 08:00 Beijing time</p>
+<nav><button class="active" onclick="show('main',this)">今日榜 Today</button>
+<button onclick="show('ai',this)">AI &amp; Agent 专区</button>
+<button onclick="show('web3',this)">币圈 &amp; Web3 · Crypto &amp; Web3</button>
+<button onclick="location.href='archive.html'">历史归档 Archive</button></nav></header>
 <main>{boards}</main><script>{JS}</script>"""
     desc = (f"{date} GitHub 每日飙升榜：全品类 Top 20、AI & Agent 专区、币圈 & Web3 专区，"
             "按 24 小时 Star 涨幅排名，每天 08:00 更新。")
@@ -588,9 +746,11 @@ def render_site(main, ai, web3, modes, snap, prev, daily_rel):
 def render_archive_index():
     pages = sorted((ROOT / "docs" / "d").glob("*.html"), reverse=True)
     links = "\n".join(
-        f'<a href="d/{p.name}">GitHub 每日飙升榜 · {p.stem}</a>' for p in pages)
-    body = f"""<header><div class="kicker">ARCHIVE</div><h1>历史归档</h1>
-<p><a href="index.html">← 返回今日榜单</a></p></header>
+        f'<a href="d/{p.name}">GitHub 每日飙升榜 Daily Rank · {p.stem}</a>' for p in pages)
+    body = f"""<header><div class="kicker">ARCHIVE</div><h1>历史归档 Archive</h1>
+<p>全品类日榜 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区</p>
+<p>Overall Daily Top 20 · AI &amp; Agent · Crypto &amp; Web3</p>
+<p><a href="index.html">← 返回今日榜单 Back to Today</a></p></header>
 <main><div class="archive">{links or '<p>暂无</p>'}</div></main>"""
     return html_page("历史归档 | GitHub 每日飙升榜",
                      "GitHub 每日飙升榜历史归档：全品类、AI & Agent、币圈 & Web3 每日榜单。",
@@ -663,12 +823,13 @@ def render_feed(limit=30):
 
 
 def render_404():
-    body = """<header><div class="kicker">404</div><h1>页面不存在</h1>
-<p>这个页面可能已移动，或地址有误。</p>
-<nav><button onclick="location.href='index.html'">返回今日榜单</button>
-<button onclick="location.href='archive.html'">历史归档</button></nav></header>
+    body = """<header><div class="kicker">404</div><h1>页面不存在 Page Not Found</h1>
+<p>这个页面可能已移动，或地址有误。This page may have moved, or the address is wrong.</p>
+<nav><button onclick="location.href='index.html'">返回今日榜单 Back to Today</button>
+<button onclick="location.href='archive.html'">历史归档 Archive</button></nav></header>
 <main><p class="note" style="text-align:center">全品类日榜 · AI &amp; Agent 专区 ·
-币圈 &amp; Web3 专区，每天北京时间 08:00 更新。</p></main>"""
+币圈 &amp; Web3 专区，每天北京时间 08:00 更新。<br>
+Overall Daily Top 20 · AI &amp; Agent · Crypto &amp; Web3, updated daily 08:00 Beijing time.</p></main>"""
     return html_page("404 页面不存在 | GitHub 每日飙升榜",
                      "页面不存在，返回 GitHub 每日飙升榜今日榜单：全品类日榜、AI & Agent 专区、币圈 & Web3 专区。",
                      SITE + "404.html", body)
@@ -782,7 +943,8 @@ def main():
     write(ROOT / "assets" / "banner.svg", render_banner(main[0] if main else None))
     write(ROOT / "assets" / "share-card.svg", render_share_card(main))
     write(ROOT / "assets" / "badge.svg", BADGE_SVG)
-    write(ROOT / "README.md", render_readme(main, ai, web3, modes, snap, prev))
+    write(ROOT / "README.md", render_readme(main, ai, web3, modes, snap, prev, "zh"))
+    write(ROOT / "README.en.md", render_readme(main, ai, web3, modes, snap, prev, "en"))
 
     # 更新快照（同日重复运行覆盖当日，不重复累积）
     snap["stars"][date] = {r["full_name"]: r["stars"] for r in all_repos}
