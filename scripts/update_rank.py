@@ -38,6 +38,13 @@ TZ = ZoneInfo("Asia/Shanghai")
 TODAY = datetime.datetime.now(TZ).date()
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
+# 榜单规模：全品类日榜 Top 50，专区各 Top 20，周榜 Top 50
+MAIN_LIMIT = 50
+SECTION_LIMIT = 20
+WEEKLY_LIMIT = 50
+MAIN_CARD_LIMIT = 20     # 站点主榜 1–20 精美卡片，21–50 紧凑行
+SECTION_CARD_LIMIT = 10  # 站点专区 1–10 卡片，11–20 紧凑行
+
 AI_TOPICS = ["ai-agent", "llm", "mcp", "rag", "artificial-intelligence", "generative-ai"]
 WEB3_TOPICS = ["web3", "blockchain", "defi", "ethereum", "solana", "cryptocurrency"]
 AGENT_WORDS = ["agent", "agents", "autonomous", "mcp", "multi-agent", "agentic"]
@@ -278,7 +285,12 @@ def ensure_translations(rows, cache):
             r["description_zh"] = ""
             continue
         hit = cache.get(name) or {}
-        if hit.get("en") == desc and hit.get("zh"):
+        if hit.get("zh") and hit.get("en") and (
+                hit["en"] == desc
+                or desc.startswith(hit["en"][:60])
+                or hit["en"].startswith(desc[:60])):
+            # 同一描述的截断/完整变体复用译文，保护人工修正不被重译覆盖
+            cache[name] = {"en": desc, "zh": hit["zh"]}
             r["description_zh"] = hit["zh"]
             continue
         if is_mostly_chinese(desc):
@@ -335,7 +347,17 @@ def rank_section(candidates, limit):
     """返回 (榜单, 口径)。有足够涨幅数据按涨幅，否则按总 Star 播种。"""
     with_growth = [r for r in candidates if r["growth"] is not None]
     if len(with_growth) >= min(limit, 10):
-        return sorted(with_growth, key=lambda r: -r["growth"])[:limit], "growth"
+        rows = sorted(with_growth, key=lambda r: -r["growth"])[:limit]
+        if len(rows) < limit:
+            # 首期有涨幅候选不足时，尾部按总 Star 补齐并标注口径；
+            # 次日起全池有昨日快照，50 名均为实测涨幅。
+            chosen = {r["full_name"] for r in rows}
+            rest = sorted((r for r in candidates
+                           if r["full_name"] not in chosen),
+                          key=lambda r: -r["stars"])
+            rows += rest[:limit - len(rows)]
+            return rows, "growth_seed"
+        return rows, "growth"
     return sorted(candidates, key=lambda r: -r["stars"])[:limit], "seed"
 
 
@@ -398,12 +420,21 @@ def mode_note(mode, section_name, lang="zh"):
             return (f"> Methodology: {section_name} has no previous-day snapshot "
                     "on day one, so it is seeded by total stars; from tomorrow "
                     "it ranks by 24-hour star growth.\n")
+        if mode == "growth_seed":
+            return ("> Methodology: ranked by 24-hour star growth († = daily "
+                    "average derived from the Trending weekly/monthly chart); "
+                    "on day one the tail is filled by total stars (growth "
+                    "shown as —) until snapshots cover the full pool.\n")
         return ("> Methodology: ranked by 24-hour star growth († = daily average "
                 "derived from the Trending weekly/monthly chart; others are "
                 "measured or Trending daily gains).\n")
     if mode == "seed":
         return (f"> 口径：{section_name}首期无昨日快照，按总 Star 播种排序；"
                 "明日起切换为 24 小时涨幅排名。\n")
+    if mode == "growth_seed":
+        return ("> 口径：按 24 小时 Star 涨幅排名（† 为 Trending 周/月榜折算日均）；"
+                "首期有涨幅候选不足，尾部按总 Star 补齐（涨幅显示 —），"
+                "明日起全池有昨日快照、整榜均为实测涨幅。\n")
     return "> 口径：按 24 小时 Star 涨幅排名（† 为 Trending 周/月榜折算日均，其余为实测或 Trending 今日涨星）。\n"
 
 
@@ -436,7 +467,7 @@ def render_readme(main, ai, web3, modes, snap, prev, lang="zh"):
 
 # GitHub Daily Trending Rank · GitHub 每日飙升榜
 
-**Overall Daily Top 20 + AI & Agent + Crypto & Web3, auto-updated daily at 08:00 Beijing time**
+**Overall Daily Top 50 + AI & Agent Top 20 + Crypto & Web3 Top 20, auto-updated daily at 08:00 Beijing time**
 
 {badges}
 
@@ -448,7 +479,7 @@ def render_readme(main, ai, web3, modes, snap, prev, lang="zh"):
 
 ---
 
-A daily leaderboard of trending GitHub projects and open-source repositories: we track surging projects on GitHub Trending and rank them by 24-hour star growth across three boards — Overall Daily Top 20, AI & Agent, and Crypto & Web3 — updated automatically every day at 08:00 Beijing time.
+A daily leaderboard of trending GitHub projects and open-source repositories: we track surging projects on GitHub Trending and rank them by 24-hour star growth across three boards — Overall Daily Top 50, AI & Agent Top 20, and Crypto & Web3 Top 20 — updated automatically every day at 08:00 Beijing time.
 
 <div align="center">
 
@@ -464,12 +495,12 @@ A daily leaderboard of trending GitHub projects and open-source repositories: we
 
 ## 📈 Overall Daily Top 10
 
-**{date} · Top 10 of today's Overall Daily Top 20**
+**{date} · Top 10 of today's Overall Daily Top 50**
 
 {mode_note(modes['main'], 'The overall board', 'en')}
 {md_table(main[:10], 'main', snap, prev, modes['main'], 'en')}
 
-👉 [See today's full Top 20 and all three boards]({daily_rel})
+👉 [See today's full Top 50 and all three boards]({daily_rel})
 
 ---
 
@@ -556,7 +587,7 @@ Updated daily at 08:00 Beijing time · If this is useful, please leave a ⭐ Sta
 
 # GitHub 每日飙升榜 · Daily Trending Rank
 
-**全品类日榜 Top 20 + AI & Agent 专区 + 币圈 & Web3 专区，每天北京时间 08:00 自动更新**
+**全品类日榜 Top 50 + AI & Agent 专区 Top 20 + 币圈 & Web3 专区 Top 20，每天北京时间 08:00 自动更新**
 
 {badges}
 
@@ -568,7 +599,7 @@ Updated daily at 08:00 Beijing time · If this is useful, please leave a ⭐ Sta
 
 ---
 
-GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙升项目，按 24 小时 Star 涨幅排名，分全品类日榜、AI & Agent 专区与币圈 & Web3 专区三榜，每天北京时间 08:00 自动更新。
+GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙升项目，按 24 小时 Star 涨幅排名，分全品类日榜 Top 50、AI & Agent 专区 Top 20 与币圈 & Web3 专区 Top 20 三榜，每天北京时间 08:00 自动更新。
 
 <div align="center">
 
@@ -584,12 +615,12 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 
 ## 📈 全品类日榜 Top 10
 
-**{date} · 今日全品类日榜 Top 20 前 10 名**
+**{date} · 今日全品类日榜 Top 50 前 10 名**
 
 {mode_note(modes['main'], '主榜')}
 {md_table(main[:10], 'main', snap, prev, modes['main'])}
 
-👉 [查看今日完整 Top 20 与三榜详情]({daily_rel})
+👉 [查看今日完整 Top 50 与三榜详情]({daily_rel})
 
 ---
 
@@ -677,17 +708,17 @@ def render_archive(main, ai, web3, modes, snap, prev):
 
 [← 返回仓库首页]({GH}) · [🌐 在线站点]({SITE})
 
-## 📈 全品类日榜 Top 20
+## 📈 全品类日榜 Top 50
 
 {mode_note(modes['main'], '主榜')}
 {md_table(main, 'main', snap, prev, modes['main'])}
 
-## 🤖 AI & Agent 专区 Top 10
+## 🤖 AI & Agent 专区 Top 20
 
 {mode_note(modes['ai'], 'AI & Agent 专区')}
 {md_table(ai, 'ai', snap, prev, modes['ai'])}
 
-## ⛓️ 币圈 & Web3 专区 Top 10
+## ⛓️ 币圈 & Web3 专区 Top 20
 
 {mode_note(modes['web3'], '币圈 & Web3 专区')}
 {md_table(web3, 'web3', snap, prev, modes['web3'])}
@@ -712,7 +743,7 @@ def render_banner(top1):
 <rect width="1200" height="3" fill="#f5b301"/>
 <text x="60" y="62" font-family="sans-serif" font-size="24" fill="#f5b301" letter-spacing="8">GITHUB DAILY RANK</text>
 <text x="60" y="130" font-family="sans-serif" font-size="56" font-weight="bold" fill="#ffffff">GitHub 每日飙升榜</text>
-<text x="60" y="176" font-family="sans-serif" font-size="26" fill="#c9d1d9">全品类日榜 Top 20 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区 · 每日 08:00 更新</text>
+<text x="60" y="176" font-family="sans-serif" font-size="23" fill="#c9d1d9">全品类日榜 Top 50 · AI &amp; Agent 专区 Top 20 · 币圈 &amp; Web3 专区 Top 20 · 每日 08:00 更新</text>
 <text x="60" y="214" font-family="sans-serif" font-size="22" fill="#94a3b8">{date} · {svg_escape(sub)}</text>
 </svg>
 """
@@ -867,6 +898,29 @@ box-shadow:inset 0 0 0 1px rgba(127,140,160,.35)}
 background:linear-gradient(90deg,var(--green),color-mix(in srgb,var(--green) 55%,var(--accent)))}
 .stars{color:var(--muted);font-size:12.5px;font-family:var(--mono)}
 .stars b{color:var(--star);font-weight:700}
+/* ---------- Compact rows (21–50 / 11–20) ---------- */
+.more-head{display:flex;align-items:center;gap:14px;margin:28px 0 14px;
+color:var(--muted);font-size:14px;font-weight:700;letter-spacing:.02em}
+.more-head::before,.more-head::after{content:"";flex:1;height:1px;background:var(--border)}
+.compact{display:flex;flex-direction:column;background:var(--surface);
+border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.crow{display:flex;align-items:center;gap:14px;padding:11px 18px;
+border-bottom:1px solid var(--border);transition:background .15s ease}
+.crow:last-child{border-bottom:0}
+.crow:hover{background:var(--surface-2)}
+.crank{width:34px;flex:none;text-align:center;font-family:var(--mono);
+font-weight:800;font-size:14px;color:var(--muted)}
+.cbody{flex:1;min-width:0}
+.cname{font-weight:700;font-size:15px;line-height:1.35;word-break:break-all;
+display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cname a{color:var(--text)}.cname a:hover{color:var(--link)}
+.cdesc{color:var(--muted);font-size:13px;margin-top:2px;white-space:nowrap;
+overflow:hidden;text-overflow:ellipsis}
+.cmeta{margin-top:5px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+color:var(--faint);font-size:12px}
+.cnum{text-align:right;flex:none;min-width:92px}
+.cgrowth{font-family:var(--mono);color:var(--green);font-weight:800;font-size:15.5px;line-height:1.3}
+.cgrowth.seed{color:var(--faint)}
 /* ---------- Archive / footer ---------- */
 .archive{display:flex;flex-direction:column;gap:8px}
 .archive a{display:flex;justify-content:space-between;align-items:center;gap:12px;
@@ -891,7 +945,9 @@ padding:34px 16px 44px;border-top:1px solid var(--border)}
  .top1 .rank,.top2 .rank,.top3 .rank{width:40px;height:40px;font-size:17px}
  .name{font-size:15px}.top1 .name,.top2 .name,.top3 .name{font-size:16px}
  .num{min-width:82px}.growth{font-size:16px}.top1 .growth{font-size:18px}
- .bar{width:76px}}
+ .bar{width:76px}
+ .crow{gap:10px;padding:10px 12px}.crank{width:28px;font-size:13px}
+ .cname{font-size:14px}.cnum{min-width:76px}.cgrowth{font-size:14.5px}}
 @media(max-width:380px){
  .desc{-webkit-line-clamp:3}
  .num{min-width:72px}.stars{font-size:11.5px}
@@ -926,6 +982,8 @@ LANG_COLORS = {
 
 
 def html_cards(rows, section, snap, prev, mode):
+    """分层展示：前 card_limit 名精美卡片，其余紧凑列表行。"""
+    card_limit = MAIN_CARD_LIMIT if section == "main" else SECTION_CARD_LIMIT
     growths = [r["growth"] for r in rows
                if mode != "seed" and r["growth"] is not None]
     max_growth = max(growths) if growths else 0
@@ -939,10 +997,12 @@ def html_cards(rows, section, snap, prev, mode):
                      "开源": "开源 · Open Source"}.get(tag, tag)
         if mode == "seed" or r["growth"] is None:
             growth = '<div class="growth seed">—</div>'
+            cgrowth = '<div class="cgrowth seed">—</div>'
             bar = ""
         else:
             pct = max(4, round(r["growth"] / max_growth * 100)) if max_growth else 0
             growth = f'<div class="growth">+{fmt(r["growth"])}</div>'
+            cgrowth = f'<div class="cgrowth">+{fmt(r["growth"])}</div>'
             bar = f'<div class="bar" aria-hidden="true"><i style="width:{pct}%"></i></div>'
         chg = change_label(r["full_name"], section, snap, prev, i)
         chg_cls = ("chg new" if chg == "NEW" else
@@ -951,6 +1011,19 @@ def html_cards(rows, section, snap, prev, mode):
         lang = r["language"] or "—"
         lang_color = LANG_COLORS.get(lang, "#8b949e")
         top_cls = f" top{i + 1}" if i < 3 else ""
+        if i == card_limit and len(rows) > card_limit:
+            out.append(f'<h3 class="more-head">{card_limit + 1}–{len(rows)} 名'
+                       f' · Ranks {card_limit + 1}–{len(rows)}</h3>'
+                       '<div class="compact">')
+        if i >= card_limit:
+            out.append(f"""<article class="crow"><div class="crank">{i + 1}</div>
+<div class="cbody"><div class="cname"><a href="{r['url']}">{html.escape(r['full_name'])}</a>
+<span class="{chg_cls}">{chg}</span></div>
+<div class="cdesc" title="{html.escape(r['description'][:300], quote=True)}">{html.escape((r.get('description_zh') or r['description'])[:160])}</div>
+<div class="cmeta"><span class="{tag_cls}">{html.escape(tag_label)}</span>
+<span class="lang"><i style="background:{lang_color}"></i>{html.escape(lang)}</span></div></div>
+<div class="cnum">{cgrowth}<div class="stars"><b>★</b> {fmt(r['stars'])}</div></div></article>""")
+            continue
         out.append(f"""<article class="card{top_cls}"><div class="rank">{i + 1}</div>
 <div class="body"><div class="name"><a href="{r['url']}">{html.escape(r['full_name'])}</a>
 <span class="{chg_cls}">{chg}</span></div>
@@ -959,6 +1032,8 @@ def html_cards(rows, section, snap, prev, mode):
 <span class="lang"><i style="background:{lang_color}"></i>{html.escape(lang)}</span>
 <span>Fork {fmt(r['forks'])}</span></div></div>
 <div class="num">{growth}{bar}<div class="stars"><b>★</b> {fmt(r['stars'])}</div></div></article>""")
+    if len(rows) > card_limit:
+        out.append("</div>")
     return "\n".join(out)
 
 def json_ld(canonical, item_list=None):
@@ -970,7 +1045,7 @@ def json_ld(canonical, item_list=None):
     }]
     if item_list:
         graph.append({
-            "@type": "ItemList", "name": f"{SITE_NAME}全品类日榜 Top 10",
+            "@type": "ItemList", "name": f"{SITE_NAME}全品类日榜 Top {MAIN_LIMIT}",
             "url": canonical, "numberOfItems": len(item_list),
             "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "name": name, "url": url}
@@ -1023,13 +1098,16 @@ def html_page(title, desc, canonical, body, css_href="style.css", prefix="",
 def render_site(main, ai, web3, modes, snap, prev, daily_rel):
     date = TODAY.isoformat()
     boards = ""
-    for sec, rows, label in (("main", main, "全品类日榜 Top 20 · Overall Daily Top 20"),
-                             ("ai", ai, "AI & Agent 专区 Top 10 · AI & Agent Top 10"),
-                             ("web3", web3, "币圈 & Web3 专区 Top 10 · Crypto & Web3 Top 10")):
+    for sec, rows, label in (("main", main, f"全品类日榜 Top {MAIN_LIMIT} · Overall Daily Top {MAIN_LIMIT}"),
+                             ("ai", ai, f"AI & Agent 专区 Top {SECTION_LIMIT} · AI & Agent Top {SECTION_LIMIT}"),
+                             ("web3", web3, f"币圈 & Web3 专区 Top {SECTION_LIMIT} · Crypto & Web3 Top {SECTION_LIMIT}")):
         display = "block" if sec == "main" else "none"
         note = ("首期无昨日快照，按总 Star 播种排序，明日起按 24h 涨幅。"
                 " Seeded by total stars on day one; growth ranking from tomorrow."
                 if modes[sec] == "seed" else
+                "按 24 小时 Star 涨幅排名（† 为折算日均）；首期尾部按总 Star 补齐，明日起整榜实测。"
+                " Ranked by 24h growth; day-one tail filled by total stars."
+                if modes[sec] == "growth_seed" else
                 "按 24 小时 Star 涨幅排名，† 为 Trending 周/月榜折算日均。"
                 " Ranked by 24h star growth († = derived daily average).")
         boards += (f'<section class="board" id="{sec}" style="display:{display}">'
@@ -1041,12 +1119,12 @@ def render_site(main, ai, web3, modes, snap, prev, daily_rel):
                    if top1 and top1["growth"] is not None else "—")
     body = f"""<header class="hero"><div class="kicker">GITHUB DAILY RANK</div>
 <h1>GitHub 每日飙升榜</h1>
-<p class="sub">全品类日榜 Top 20 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区</p>
-<p class="sub en">Overall Daily Top 20 · AI &amp; Agent · Crypto &amp; Web3</p>
+<p class="sub">全品类日榜 Top 50 · AI &amp; Agent 专区 Top 20 · 币圈 &amp; Web3 专区 Top 20</p>
+<p class="sub en">Overall Daily Top 50 · AI &amp; Agent Top 20 · Crypto &amp; Web3 Top 20</p>
 <div class="stats">
 <div class="stat"><b>{date}</b><span>本期日期 Issue Date</span></div>
 <div class="stat"><b class="gold">{top1_growth}</b><span>榜首 24h 涨幅 Top Growth</span></div>
-<div class="stat"><b class="green">+{fmt(total_growth)}</b><span>Top 20 总涨幅 Total Growth</span></div>
+<div class="stat"><b class="green">+{fmt(total_growth)}</b><span>Top 50 总涨幅 Total Growth</span></div>
 <div class="stat"><b>08:00</b><span>每天更新 Daily (Beijing)</span></div>
 </div></header>
 <nav class="tabs" role="tablist" aria-label="榜单切换 Boards">
@@ -1055,12 +1133,12 @@ def render_site(main, ai, web3, modes, snap, prev, daily_rel):
 <button type="button" role="tab" data-board="web3" aria-selected="false" onclick="show('web3',this)">币圈 &amp; Web3</button>
 <button type="button" onclick="location.href='archive.html'">历史归档 Archive</button></nav>
 <main>{boards}</main><script>{JS}</script>"""
-    desc = (f"{date} GitHub 每日飙升榜：全品类 Top 20、AI & Agent 专区、币圈 & Web3 专区，"
+    desc = (f"{date} GitHub 每日飙升榜：全品类 Top 50、AI & Agent 专区 Top 20、币圈 & Web3 专区 Top 20，"
             "按 24 小时 Star 涨幅排名，每天 08:00 更新。")
-    top10 = [(r["full_name"], r["url"]) for r in main[:10]]
+    top10 = [(r["full_name"], r["url"]) for r in main]
     index = html_page(f"GitHub 每日飙升榜 {date} | Daily Trending Rank · AI & Agent · 币圈 & Web3",
                       desc, SITE, body, item_list=top10)
-    daily = html_page(f"GitHub 每日飙升榜 {date} | 全品类 Top 20 · AI & Agent · 币圈 & Web3",
+    daily = html_page(f"GitHub 每日飙升榜 {date} | 全品类 Top 50 · AI & Agent · 币圈 & Web3",
                       desc, SITE + daily_rel, body, css_href="../style.css",
                       prefix="../", item_list=top10)
     return index, daily
@@ -1075,7 +1153,7 @@ def render_archive_index():
     body = f"""<header class="hero"><div class="kicker">ARCHIVE</div>
 <h1>历史归档 Archive</h1>
 <p class="sub">全品类日榜 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区</p>
-<p class="sub en">Overall Daily Top 20 · AI &amp; Agent · Crypto &amp; Web3</p>
+<p class="sub en">Overall Daily Top 50 · AI &amp; Agent Top 20 · Crypto &amp; Web3 Top 20</p>
 </header>
 <nav class="tabs" aria-label="导航 Navigation">
 <button type="button" onclick="location.href='index.html'">← 今日榜单 Today</button>
@@ -1130,8 +1208,8 @@ def render_feed(limit=30):
                                        datetime.time(8, 0), tzinfo=TZ)
         title = (f"GitHub 每日飙升榜 {d} | 全品类日榜 · AI & Agent 专区 · "
                  "币圈 & Web3 专区")
-        desc = (f"{d} GitHub 热门开源项目排行榜：全品类日榜 Top 20、"
-                "AI & Agent 专区 Top 10、币圈 & Web3 专区 Top 10，"
+        desc = (f"{d} GitHub 热门开源项目排行榜：全品类日榜 Top 50、"
+                "AI & Agent 专区 Top 20、币圈 & Web3 专区 Top 20，"
                 "按 24 小时 Star 涨幅排名。")
         link = f"{SITE}d/{d}.html"
         items += (f"<item><title>{html.escape(title)}</title>"
@@ -1161,7 +1239,7 @@ def render_404():
 <button type="button" onclick="location.href='archive.html'">历史归档 Archive</button></nav>
 <main><p class="note" style="text-align:center">全品类日榜 · AI &amp; Agent 专区 ·
 币圈 &amp; Web3 专区，每天北京时间 08:00 更新。<br>
-Overall Daily Top 20 · AI &amp; Agent · Crypto &amp; Web3, updated daily 08:00 Beijing time.</p></main>"""
+Overall Daily Top 50 · AI &amp; Agent Top 20 · Crypto &amp; Web3 Top 20, updated daily 08:00 Beijing time.</p></main>"""
     return html_page("404 页面不存在 | GitHub 每日飙升榜",
                      "页面不存在，返回 GitHub 每日飙升榜今日榜单：全品类日榜、AI & Agent 专区、币圈 & Web3 专区。",
                      SITE + "404.html", body)
@@ -1194,8 +1272,8 @@ def render_og_image(path):
     f = lambda s: ImageFont.truetype(font_path, s)
     dr.text((80, 80), "GITHUB DAILY RANK", font=f(34), fill=(139, 148, 158))
     dr.text((80, 140), "GitHub 每日飙升榜", font=f(96), fill=(255, 255, 255))
-    dr.text((80, 280), "全品类日榜 Top 20", font=f(52), fill=(245, 179, 1))
-    dr.text((80, 355), "AI & Agent 专区 · 币圈 & Web3 专区", font=f(44),
+    dr.text((80, 280), "全品类日榜 Top 50", font=f(52), fill=(245, 179, 1))
+    dr.text((80, 355), "AI & Agent 专区 Top 20 · 币圈 & Web3 专区 Top 20", font=f(38),
             fill=(201, 209, 217))
     dr.text((80, 515), f"{TODAY.isoformat()} · 每天北京时间 08:00 更新",
             font=f(40), fill=(230, 237, 243))
@@ -1213,27 +1291,41 @@ def weekly_rows(pool, snap):
     base = snap["stars"].get(week_ago, {})
     rows = []
     for r in pool.values():
-        g = None
+        g, derived = None, False
         if r["full_name"] in base:
             g = r["stars"] - base[r["full_name"]]
         elif r["g_weekly"] is not None:
             g = r["g_weekly"]
+        elif r["g_monthly"] is not None:
+            g, derived = round(r["g_monthly"] * 7 / 30), True
+        elif r["g_daily"] is not None:
+            g, derived = r["g_daily"] * 7, True
         if g is not None:
-            rows.append((g, r))
+            rows.append((g, r, derived))
     rows.sort(key=lambda x: -x[0])
-    return rows[:20]
+    rows = rows[:WEEKLY_LIMIT]
+    if len(rows) < WEEKLY_LIMIT:
+        chosen = {r["full_name"] for _, r, _ in rows}
+        rest = sorted((r for r in pool.values()
+                       if r["full_name"] not in chosen),
+                      key=lambda r: -r["stars"])
+        rows += [(None, r, False) for r in rest[:WEEKLY_LIMIT - len(rows)]]
+    return rows
 
 
 def render_weekly(pool, snap):
     """周一生成周榜。"""
     rows = weekly_rows(pool, snap)
-    lines = [f"# GitHub 每周飙升榜 · {TODAY.isoformat()}", "",
+    lines = [f"# GitHub 每周飙升榜 Top {WEEKLY_LIMIT} · {TODAY.isoformat()}", "",
              f"[← 返回仓库首页]({GH}) · [🌐 在线站点]({SITE})", "",
+             "> 口径：优先 7 天快照差值，其次 Trending 周榜涨星；† 为月榜/日榜折算周涨幅，首期尾部按总 Star 补齐（涨幅显示 —）。",
+             "",
              "| # | 项目 | Star | 本周涨幅 | 语言 | 描述（中文） |",
              "|---|---|---|---|---|---|"]
-    for i, (g, r) in enumerate(rows):
+    for i, (g, r, derived) in enumerate(rows):
+        growth = "—" if g is None else f"+{fmt(g)}" + ("†" if derived else "")
         lines.append(f"| {MEDALS.get(i, i + 1)} | [{r['full_name']}]({r['url']}) | "
-                     f"{fmt(r['stars'])} | +{fmt(g)} | {r['language'] or '—'} | "
+                     f"{fmt(r['stars'])} | {growth} | {r['language'] or '—'} | "
                      f"{esc_md(r.get('description_zh') or r['description'])} |")
     return "\n".join(lines) + "\n"
 
@@ -1252,16 +1344,16 @@ def main():
     snap = load_snapshots()
     prev = compute_growth(pool, snap)
     all_repos = list(pool.values())
-    main, main_mode = rank_section(all_repos, 20)
-    ai, ai_mode = rank_section([r for r in all_repos if r["is_ai"]], 10)
-    web3, web3_mode = rank_section([r for r in all_repos if r["is_web3"]], 10)
+    main, main_mode = rank_section(all_repos, MAIN_LIMIT)
+    ai, ai_mode = rank_section([r for r in all_repos if r["is_ai"]], SECTION_LIMIT)
+    web3, web3_mode = rank_section([r for r in all_repos if r["is_web3"]], SECTION_LIMIT)
     modes = {"main": main_mode, "ai": ai_mode, "web3": web3_mode}
     print("modes", modes)
     # 中文翻译层：只译三榜（+周一的周榜）去重后的上榜项目，失败回落英文
     translations = load_translations()
     ranked = main + ai + web3
     if TODAY.weekday() == 0:
-        ranked = ranked + [r for _, r in weekly_rows(pool, snap)]
+        ranked = ranked + [r for _, r, _ in weekly_rows(pool, snap)]
     ensure_translations(ranked, translations)
     for name, rows in (("main", main), ("ai", ai), ("web3", web3)):
         print(name, [(r["full_name"], r["growth"], r["stars"]) for r in rows[:3]])
