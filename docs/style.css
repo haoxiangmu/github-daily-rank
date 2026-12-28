@@ -116,6 +116,29 @@ box-shadow:inset 0 0 0 1px rgba(127,140,160,.35)}
 background:linear-gradient(90deg,var(--green),color-mix(in srgb,var(--green) 55%,var(--accent)))}
 .stars{color:var(--muted);font-size:12.5px;font-family:var(--mono)}
 .stars b{color:var(--star);font-weight:700}
+/* ---------- Compact rows (21–50 / 11–20) ---------- */
+.more-head{display:flex;align-items:center;gap:14px;margin:28px 0 14px;
+color:var(--muted);font-size:14px;font-weight:700;letter-spacing:.02em}
+.more-head::before,.more-head::after{content:"";flex:1;height:1px;background:var(--border)}
+.compact{display:flex;flex-direction:column;background:var(--surface);
+border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.crow{display:flex;align-items:center;gap:14px;padding:11px 18px;
+border-bottom:1px solid var(--border);transition:background .15s ease}
+.crow:last-child{border-bottom:0}
+.crow:hover{background:var(--surface-2)}
+.crank{width:34px;flex:none;text-align:center;font-family:var(--mono);
+font-weight:800;font-size:14px;color:var(--muted)}
+.cbody{flex:1;min-width:0}
+.cname{font-weight:700;font-size:15px;line-height:1.35;word-break:break-all;
+display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cname a{color:var(--text)}.cname a:hover{color:var(--link)}
+.cdesc{color:var(--muted);font-size:13px;margin-top:2px;white-space:nowrap;
+overflow:hidden;text-overflow:ellipsis}
+.cmeta{margin-top:5px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+color:var(--faint);font-size:12px}
+.cnum{text-align:right;flex:none;min-width:92px}
+.cgrowth{font-family:var(--mono);color:var(--green);font-weight:800;font-size:15.5px;line-height:1.3}
+.cgrowth.seed{color:var(--faint)}
 /* ---------- Archive / footer ---------- */
 .archive{display:flex;flex-direction:column;gap:8px}
 .archive a{display:flex;justify-content:space-between;align-items:center;gap:12px;
@@ -140,7 +163,9 @@ padding:34px 16px 44px;border-top:1px solid var(--border)}
  .top1 .rank,.top2 .rank,.top3 .rank{width:40px;height:40px;font-size:17px}
  .name{font-size:15px}.top1 .name,.top2 .name,.top3 .name{font-size:16px}
  .num{min-width:82px}.growth{font-size:16px}.top1 .growth{font-size:18px}
- .bar{width:76px}}
+ .bar{width:76px}
+ .crow{gap:10px;padding:10px 12px}.crank{width:28px;font-size:13px}
+ .cname{font-size:14px}.cnum{min-width:76px}.cgrowth{font-size:14.5px}}
 @media(max-width:380px){
  .desc{-webkit-line-clamp:3}
  .num{min-width:72px}.stars{font-size:11.5px}
