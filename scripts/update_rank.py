@@ -9,7 +9,9 @@
 口径：
   - 有昨日快照时涨幅为实测差值；否则用 Trending 周期涨星（周/月折算日均并标注 †）。
   - 专区首期无快照时按总 Star 播种排序并明确标注，次日起切换为 24h 涨幅。
-  - 项目描述使用英文原述，不做机器翻译冒充中文点评；中文仅用于分类标签。
+  - 中文版项目描述为机器翻译中文（Google Translate 免费端点，备选 MyMemory，
+    结果缓存于 data/translations.json，原文不变不重译；翻译失败回落英文原述，
+    绝不拖垮整轮更新）；英文版保持英文原述。已含中文的描述直接用原文。
 """
 import datetime
 import email.utils
@@ -199,6 +201,111 @@ def load_snapshots():
     return {"stars": {}, "ranks": {}}
 
 
+# ---------- 中文翻译层（免费端点 + 缓存，失败回落英文原述） ----------
+
+TRANSLATE_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
+
+
+def load_translations():
+    p = ROOT / "data" / "translations.json"
+    if p.exists():
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            return d if isinstance(d, dict) else {}
+        except Exception as e:
+            print(f"WARN translations unreadable: {e}", file=sys.stderr)
+    return {}
+
+
+def is_mostly_chinese(text):
+    cjk = len(re.findall(r"[一-鿿]", text or ""))
+    latin = len(re.findall(r"[A-Za-z]", text or ""))
+    return cjk > 0 and cjk / (cjk + latin) >= 0.25
+
+
+def _translate_google(text):
+    url = ("https://translate.googleapis.com/translate_a/single?client=gtx"
+           "&sl=en&tl=zh-CN&dt=t&q=" + urllib.parse.quote(text))
+    req = urllib.request.Request(url, headers={"User-Agent": TRANSLATE_UA})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        data = json.loads(r.read().decode("utf-8", "ignore"))
+    return "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
+
+
+def _translate_mymemory(text):
+    url = ("https://api.mymemory.translated.net/get?q="
+           + urllib.parse.quote(text) + "&langpair=en|zh-CN")
+    req = urllib.request.Request(url, headers={"User-Agent": TRANSLATE_UA})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        data = json.loads(r.read().decode("utf-8", "ignore"))
+    zh = ((data.get("responseData") or {}).get("translatedText") or "").strip()
+    if "MYMEMORY WARNING" in zh.upper() or "QUERY LENGTH LIMIT" in zh.upper():
+        return ""
+    return zh
+
+
+def translate_text(text):
+    """Google 优先（失败重试 1 次），备选 MyMemory；全失败返回空串。"""
+    for fn, attempts in ((_translate_google, 2), (_translate_mymemory, 1)):
+        for i in range(attempts):
+            try:
+                zh = fn(text)
+                if zh and (re.search(r"[一-鿿]", zh) or zh != text):
+                    return zh
+            except Exception as e:
+                print(f"WARN translate via {fn.__name__} failed: {e}",
+                      file=sys.stderr)
+            if i + 1 < attempts:
+                time.sleep(1.5)
+    return ""
+
+
+def ensure_translations(rows, cache):
+    """给上榜项目补 description_zh；只译去重后的上榜项目，失败回落原文。
+
+    成功译文写入 cache（key=full_name, value={en, zh}）；失败不入缓存，
+    次日自动重试。已含中文的描述直接用原文。返回新增翻译条数。
+    """
+    seen, added = set(), 0
+    for r in rows:
+        name = r["full_name"]
+        if name in seen:
+            continue
+        seen.add(name)
+        desc = (r.get("description") or "").strip()
+        if not desc:
+            r["description_zh"] = ""
+            continue
+        hit = cache.get(name) or {}
+        if hit.get("en") == desc and hit.get("zh"):
+            r["description_zh"] = hit["zh"]
+            continue
+        if is_mostly_chinese(desc):
+            cache[name] = {"en": desc, "zh": desc}
+            r["description_zh"] = desc
+            continue
+        zh = translate_text(desc)
+        time.sleep(0.35)  # 小延迟防限流
+        if zh:
+            cache[name] = {"en": desc, "zh": zh}
+            r["description_zh"] = zh
+            added += 1
+        else:
+            r["description_zh"] = desc  # 回落英文原述，不入缓存
+    # 同名项目在多榜出现时共享译文
+    by_name = {}
+    for r in rows:
+        if r.get("description_zh"):
+            by_name[r["full_name"]] = r["description_zh"]
+    for r in rows:
+        if not r.get("description_zh"):
+            r["description_zh"] = by_name.get(r["full_name"], "")
+    print(f"translations: {len(seen)} ranked projects, {added} newly translated, "
+          f"cache size {len(cache)}")
+    return added
+
+
 def prior_date(snap, days_back_max=3):
     for i in range(1, days_back_max + 1):
         d = (TODAY - datetime.timedelta(days=i)).isoformat()
@@ -266,7 +373,7 @@ def md_table(rows, section, snap, prev, mode, lang="zh"):
         head = ("| # | Project | Change | Tag | Stars | 24h Growth | Language | "
                 "Description (original) |\n|---|---|---|---|---|---|---|---|")
     else:
-        head = "| # | 项目 | 变化 | 标签 | Star | 24h 涨幅 | 语言 | 描述（英文原述） |\n|---|---|---|---|---|---|---|---|"
+        head = "| # | 项目 | 变化 | 标签 | Star | 24h 涨幅 | 语言 | 描述（中文） |\n|---|---|---|---|---|---|---|---|"
     lines = [head]
     for i, r in enumerate(rows):
         medal = MEDALS.get(i, str(i + 1))
@@ -280,7 +387,8 @@ def md_table(rows, section, snap, prev, mode, lang="zh"):
         lines.append(
             f"| {medal} | [{r['full_name']}]({r['url']}) | "
             f"{change_label(r['full_name'], section, snap, prev, i)} | {tag} | "
-            f"{fmt(r['stars'])} | {growth} | {r['language'] or '—'} | {esc_md(r['description'])} |")
+            f"{fmt(r['stars'])} | {growth} | {r['language'] or '—'} | "
+            f"{esc_md(r['description'] if lang == 'en' else (r.get('description_zh') or r['description']))} |")
     return "\n".join(lines)
 
 
@@ -390,7 +498,7 @@ Ranked projects can embed this badge in their README to link back to the leaderb
 
 - **Sources:** GitHub Trending daily/weekly/monthly charts + GitHub Search API topic pools (AI & Agent / Crypto & Web3). Daily star snapshots compute real 24h / 7d growth and rank changes (NEW / ↑ / ↓).
 - **No snapshot yet:** first-day or newly pooled projects use Trending period gains converted to a daily average, marked †; a board's first issue is seeded by total stars and switches to growth ranking the next day.
-- **Descriptions** are the projects\' original text; category tags are editorial labels only — no machine-translated commentary.
+- **Descriptions** are the projects\' original text; the Chinese edition shows machine translations of them (see README.md).
 - **Weekly board:** an extra weekly ranking is generated every Monday. The generator is open source: [scripts/update_rank.py](scripts/update_rank.py), run daily by GitHub Actions.
 
 ---
@@ -486,7 +594,7 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 
 - **数据源：** GitHub Trending 日/周/月榜 + GitHub Search API 主题候选池（AI & Agent / 币圈 & Web3），每日存 Star 快照算真实 24h / 7d 涨幅与排名变化（NEW / ↑ / ↓）。
 - **无快照时：** 首期或新入池项目用 Trending 周期涨星折算日均并以 † 标注；专区首期按总 Star 播种排序，次日起按涨幅排名。
-- **项目描述** 为英文原述，中文仅用于分类标签，不做机器翻译冒充点评。
+- **项目描述** 中文版为机器翻译中文（英文原述见 [README.en.md](README.en.md)，译文缓存于 data/translations.json，翻译失败时回落英文原述）。
 - **每周一** 额外生成周榜。脚本开源：[scripts/update_rank.py](scripts/update_rank.py)，GitHub Actions 每日自动运行。
 
 ---
@@ -534,7 +642,7 @@ def render_archive(main, ai, web3, modes, snap, prev):
 {md_table(web3, 'web3', snap, prev, modes['web3'])}
 
 ---
-数据口径见 [README]({GH}#-数据口径与方法)。描述为项目英文原述。
+数据口径见 [README]({GH}#-数据口径与方法)。描述为机器翻译中文，英文原述见 [README.en.md]({GH}/blob/main/README.en.md)。
 """
 
 
@@ -641,7 +749,7 @@ def html_cards(rows, section, snap, prev, mode):
         out.append(f"""<div class="card"><div class="rank r{i + 1}">{i + 1}</div>
 <div class="body"><div class="name"><a href="{r['url']}">{html.escape(r['full_name'])}</a>
 <span class="{chg_cls}">{chg}</span></div>
-<div class="desc">{html.escape(r['description'][:160])}</div>
+<div class="desc" title="{html.escape(r['description'][:300], quote=True)}">{html.escape((r.get('description_zh') or r['description'])[:160])}</div>
 <div class="meta"><span class="{tag_cls}">{tag}</span><span>{html.escape(r['language'] or '—')}</span>
 <span>Fork {fmt(r['forks'])}</span></div></div>
 <div class="num"><div class="growth">{growth}</div><div class="stars">★ {fmt(r['stars'])}</div></div></div>""")
@@ -720,7 +828,7 @@ def render_site(main, ai, web3, modes, snap, prev, daily_rel):
                 "按 24 小时 Star 涨幅排名，† 为 Trending 周/月榜折算日均。"
                 " Ranked by 24h star growth († = derived daily average).")
         boards += (f'<section class="board" id="{sec}" style="display:{display}">'
-                   f'<h2>{html.escape(label)}</h2><p class="note">{date} · {note} 描述为项目英文原述。 Descriptions are the projects\' original English text.</p>'
+                   f'<h2>{html.escape(label)}</h2><p class="note">{date} · {note} 描述为机器翻译中文（悬停查看英文原述），英文版见 README.en.md。 Descriptions are machine-translated into Chinese; hover for the original English.</p>'
                    f'{html_cards(rows, sec, snap, prev, modes[sec])}</section>')
     body = f"""<header><div class="kicker">GITHUB DAILY RANK</div>
 <h1>GitHub 每日飙升榜</h1>
@@ -876,8 +984,8 @@ def render_og_image(path):
     return True
 
 
-def render_weekly(pool, snap):
-    """周一生成周榜：优先 7d 快照差值，否则 Trending 周榜涨星。"""
+def weekly_rows(pool, snap):
+    """周榜行：优先 7d 快照差值，否则 Trending 周榜涨星。"""
     week_ago = (TODAY - datetime.timedelta(days=7)).isoformat()
     base = snap["stars"].get(week_ago, {})
     rows = []
@@ -890,14 +998,20 @@ def render_weekly(pool, snap):
         if g is not None:
             rows.append((g, r))
     rows.sort(key=lambda x: -x[0])
+    return rows[:20]
+
+
+def render_weekly(pool, snap):
+    """周一生成周榜。"""
+    rows = weekly_rows(pool, snap)
     lines = [f"# GitHub 每周飙升榜 · {TODAY.isoformat()}", "",
              f"[← 返回仓库首页]({GH}) · [🌐 在线站点]({SITE})", "",
-             "| # | 项目 | Star | 本周涨幅 | 语言 | 描述（英文原述） |",
+             "| # | 项目 | Star | 本周涨幅 | 语言 | 描述（中文） |",
              "|---|---|---|---|---|---|"]
-    for i, (g, r) in enumerate(rows[:20]):
+    for i, (g, r) in enumerate(rows):
         lines.append(f"| {MEDALS.get(i, i + 1)} | [{r['full_name']}]({r['url']}) | "
                      f"{fmt(r['stars'])} | +{fmt(g)} | {r['language'] or '—'} | "
-                     f"{esc_md(r['description'])} |")
+                     f"{esc_md(r.get('description_zh') or r['description'])} |")
     return "\n".join(lines) + "\n"
 
 
@@ -920,6 +1034,12 @@ def main():
     web3, web3_mode = rank_section([r for r in all_repos if r["is_web3"]], 10)
     modes = {"main": main_mode, "ai": ai_mode, "web3": web3_mode}
     print("modes", modes)
+    # 中文翻译层：只译三榜（+周一的周榜）去重后的上榜项目，失败回落英文
+    translations = load_translations()
+    ranked = main + ai + web3
+    if TODAY.weekday() == 0:
+        ranked = ranked + [r for _, r in weekly_rows(pool, snap)]
+    ensure_translations(ranked, translations)
     for name, rows in (("main", main), ("ai", ai), ("web3", web3)):
         print(name, [(r["full_name"], r["growth"], r["stars"]) for r in rows[:3]])
 
@@ -954,6 +1074,8 @@ def main():
     cutoff = (TODAY - datetime.timedelta(days=45)).isoformat()
     snap["stars"] = {d: v for d, v in snap["stars"].items() if d >= cutoff}
     snap["ranks"] = {d: v for d, v in snap["ranks"].items() if d >= cutoff}
+    write(ROOT / "data" / "translations.json",
+          json.dumps(translations, ensure_ascii=False, indent=1, sort_keys=True))
     write(ROOT / "data" / "snapshots.json",
           json.dumps(snap, ensure_ascii=False, indent=1, sort_keys=True))
     print("done", date)
