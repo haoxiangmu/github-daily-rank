@@ -98,8 +98,8 @@ Ranked projects can embed this badge in their README to link back to the leaderb
 
 ## 📚 Archive
 
-- [2026-12-28](archive/weekly/2026-12-28.md)
-- [2026-12-28](archive/2026/12/2026-12-28.md)
+- [2026-12-28 · Weekly](archive/weekly/2026-12-28.md)
+- [2026-12-28 · Daily](archive/2026/12/2026-12-28.md)
 
 ---
 
