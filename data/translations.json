@@ -1,0 +1,158 @@
+{
+ "0x0funky/agent-sprite-forge": {
+  "en": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+  "zh": "代理技能可将请求转化为 2D 游戏艺术：角色、动作、地图，现在您可以在浏览器中玩整个游戏。"
+ },
+ "BaaRai/ARTEX": {
+  "en": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+  "zh": "ARTEX：人工智能自主渗透测试系统。自托管、模型不可知、有证据支持的发现。 Autumn-27/ARTEX、AGPL-3.0 的社区延续。"
+ },
+ "BitterSecurity/Decepticon": {
+  "en": "Autonomous Hacking Agent for Red Team",
+  "zh": "红队自主黑客代理"
+ },
+ "FuelLabs/fuel-core": {
+  "en": "Rust full node implementation of the Fuel v2 protocol.",
+  "zh": "Fuel v2 协议的 Rust 全节点实现。"
+ },
+ "Gamer92000/echo-dot-assist": {
+  "en": "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satelli",
+  "zh": "将 Amazon Echos（Echo Dot 3、Echo Dot 2、Echo 2）变成本地家庭助理语音卫星"
+ },
+ "HKUDS/Vibe-Trading": {
+  "en": "\"Vibe-Trading: Your Personal Trading Agent\"",
+  "zh": "“Vibe-Trading：您的个人交易代理”"
+ },
+ "Jakubantalik/transitions.dev": {
+  "en": "UI motion agent, a library of 66 crafted transitions, and skills that fit your workflow.",
+  "zh": "UI 动作代理、包含 66 个精心设计的过渡的库以及适合您的工作流程的技能。"
+ },
+ "NVIDIA/garak": {
+  "en": "the LLM vulnerability scanner",
+  "zh": "LLM漏洞扫描器"
+ },
+ "NVIDIA/warp": {
+  "en": "A Python framework for GPU-accelerated simulation, robotics, and machine learning.",
+  "zh": "用于 GPU 加速模拟、机器人和机器学习的 Python 框架。"
+ },
+ "OpenZeppelin/openzeppelin-contracts": {
+  "en": "OpenZeppelin Contracts is a library for secure smart contract development.",
+  "zh": "OpenZeppelin Contracts 是一个用于安全智能合约开发的库。"
+ },
+ "Panniantong/Agent-Reach": {
+  "en": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+  "zh": "让您的人工智能代理有一双能够看到整个互联网的眼睛。阅读和搜索 Twitter、Reddit、YouTube、GitHub、Bilibili、小红书 — 一个 CLI，零 API 费用。"
+ },
+ "Ray-lea/Argus": {
+  "en": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+  "zh": "现代 Windows 任务管理器 · 适用于 Windows 的现代任务管理器，使用 Rust 和 GPUI 套件构建。"
+ },
+ "Thysrael/Horizon": {
+  "en": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",
+  "zh": "📡 您的个人人工智能新闻雷达。噪音更少，信号更多。 | 使用人工智能构建你专属的新闻雷达"
+ },
+ "argotorg/solidity": {
+  "en": "Solidity, the Smart Contract Programming Language",
+  "zh": "Solidity，智能合约编程语言"
+ },
+ "bitcoin/bitcoin": {
+  "en": "Bitcoin Core integration/staging tree",
+  "zh": "比特币核心集成/暂存树"
+ },
+ "ccch1mneyyy/dsh-Go": {
+  "en": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+  "zh": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。"
+ },
+ "ccxt/ccxt": {
+  "en": "A unified trading API with more than 100 crypto exchanges and prediction markets in JavaScript / TypeScript / Python / C# / PHP / Go / Java / Rust",
+  "zh": "统一的交易 API，包含 JavaScript / TypeScript / Python / C# / PHP / Go / Java / Rust 中的 100 多个加密货币交易所和预测市场"
+ },
+ "deepseek-ai/3FS": {
+  "en": "A high-performance distributed file system designed to address the challenges of AI traini",
+  "zh": "旨在解决人工智能训练挑战的高性能分布式文件系统"
+ },
+ "ethereum/go-ethereum": {
+  "en": "Go implementation of the Ethereum protocol",
+  "zh": "Go 实现以太坊协议"
+ },
+ "ethereumbook/ethereumbook": {
+  "en": "Mastering Ethereum: 2nd Edition, by Andreas M. Antonopoulos, Gavin Wood, Carlo Parisi, Alessandro Mazza, Niccolò Pozzolini",
+  "zh": "掌握以太坊：第二版，作者：Andreas M. Antonopoulos、Gavin Wood、Carlo Parisi、Alessandro Mazza、Niccolò Pozzolini"
+ },
+ "freqtrade/freqtrade": {
+  "en": "Free, open source crypto trading bot",
+  "zh": "免费、开源的加密货币交易机器人"
+ },
+ "google/GNM": {
+  "en": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+  "zh": "从 GNM Head 开始，参数化人体模型和感知堆栈的开放生态系统。"
+ },
+ "google/or-tools": {
+  "en": "Google's Operations Research tools:",
+  "zh": "谷歌的运筹学工具："
+ },
+ "hummingbot/hummingbot": {
+  "en": "Open source software that helps you create and deploy high-frequency crypto trading bots",
+  "zh": "开源软件可帮助您创建和部署高频加密货币交易机器人"
+ },
+ "kalil0321/reverse-api-engineer": {
+  "en": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+  "zh": "将任何网站逆向工程转换为类型化 API 客户端。适用于 Claude Code、Codex、Cursor 和 OpenCode。"
+ },
+ "lusor-ai/lusor": {
+  "en": "Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale.",
+  "zh": "把 Agent 带到移动端。在云端大规模部署真实的 iPhone 与 Android 设备。"
+ },
+ "mlflow/mlflow": {
+  "en": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables te",
+  "zh": "面向 Agent、LLM 与机器学习模型的开源 AI 工程平台。"
+ },
+ "nautechsystems/nautilus_trader": {
+  "en": "Production-grade Rust-native trading engine with deterministic event-driven architecture",
+  "zh": "具有确定性事件驱动架构的生产级 Rust 原生交易引擎"
+ },
+ "nextlevelbuilder/ui-ux-pro-max-skill": {
+  "en": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+  "zh": "一种人工智能技能，为跨多个平台构建专业的 UI/UX 提供设计智能。"
+ },
+ "opendatalab/MinerU": {
+  "en": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+  "zh": "将 PDF 和 Office 文档等复杂文档转换为适合您的 Agentic 工作流程的 LLM 就绪 Markdown/JSON。"
+ },
+ "openhackai/OpenHack": {
+  "en": "The #1 Open Source Pentest Harness",
+  "zh": "#1 开源渗透测试工具"
+ },
+ "sergebulaev/linkedin-skills": {
+  "en": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and bu",
+  "zh": "面向 LinkedIn 的 Claude 技能：12 个 Claude Code 与 Codex 技能，可撰写自然拟人的 LinkedIn 帖子、引人注目的评论，并分析你的动态流。"
+ },
+ "sponsors/Leonxlnx": {
+  "en": "Cinematic launch films and motion design from code, directed by your coding agent.",
+  "zh": "用代码制作电影级产品发布影片，由你的编码 Agent 执导。"
+ },
+ "sponsors/VoltAgent": {
+  "en": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+  "zh": "流行品牌设计系统的 DESIGN.md 文件分析集合。将一个放入您的项目中，让编码代理生成匹配的 UI。"
+ },
+ "sponsors/fastrepl": {
+  "en": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & n",
+  "zh": "用于私人会议的开源、本地优先 AI 记事本。无机器人参会、本地 SQLite、自带 API Key（BYOK）。"
+ },
+ "sponsors/hacksider": {
+  "en": "real time face swap and one-click video deepfake with only a single image",
+  "zh": "仅使用单个图像进行实时换脸和一键视频深度换脸"
+ },
+ "sponsors/sickn33": {
+  "en": "4,009+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core ad",
+  "zh": "4,009+ 个可复用的 AI Agent 技能，适用于 Claude Code、Codex、Cursor 与 Gemini CLI。"
+ },
+ "stablyai/orca": {
+  "en": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+  "zh": "Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。"
+ },
+ "thisnick/agent-wechat": {
+  "en": "Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端",
+  "zh": "用于桌面、CLI、API 和 AI 代理的开源微信客户端替代方案 (OpenClaw) · 开源微信客户端"
+ }
+}
