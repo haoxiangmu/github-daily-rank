@@ -408,11 +408,14 @@ def mode_note(mode, section_name, lang="zh"):
 
 
 def archive_links(limit=30, lang="zh"):
-    files = sorted((ROOT / "archive").rglob("*.md"), reverse=True)
+    files = sorted((ROOT / "archive").rglob("*.md"),
+                   key=lambda f: (f.stem, "weekly" in f.parts), reverse=True)
     out = []
     for f in files[:limit]:
         rel = f.relative_to(ROOT).as_posix()
-        out.append(f"- [{f.stem}]({rel})")
+        weekly = "weekly" in f.parts
+        kind = ("Weekly" if weekly else "Daily") if lang == "en" else ("周榜" if weekly else "日榜")
+        out.append(f"- [{f.stem} · {kind}]({rel})")
     return "\n".join(out) if out else ("- None yet" if lang == "en" else "- 暂无")
 
 
