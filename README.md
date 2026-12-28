@@ -1,17 +1,17 @@
 <div align="center">
 
-![GitHub 每日飙升榜](assets/banner.svg)
+<img src="assets/banner.svg" alt="GitHub 每日飙升榜横幅" width="100%">
 
 # GitHub 每日飙升榜 · Daily Trending Rank
 
 **全品类日榜 Top 20 + AI & Agent 专区 + 币圈 & Web3 专区，每天北京时间 08:00 自动更新**
 
 [![Daily Update](https://github.com/haoxiangmu/github-daily-rank/actions/workflows/daily.yml/badge.svg)](https://github.com/haoxiangmu/github-daily-rank/actions/workflows/daily.yml)
-[![Site](https://img.shields.io/badge/Site-GitHub%20Pages-blue)](https://haoxiangmu.github.io/github-daily-rank/)
-[![Stars](https://img.shields.io/github/stars/haoxiangmu/github-daily-rank?style=social)](https://github.com/haoxiangmu/github-daily-rank/stargazers)
-[![License](https://img.shields.io/github/license/haoxiangmu/github-daily-rank)](LICENSE)
+[![Site](https://img.shields.io/badge/Site-GitHub%20Pages-11151d?style=flat-square)](https://haoxiangmu.github.io/github-daily-rank/)
+[![Stars](https://img.shields.io/github/stars/haoxiangmu/github-daily-rank?style=flat-square&color=f5b301)](https://github.com/haoxiangmu/github-daily-rank/stargazers)
+[![License](https://img.shields.io/github/license/haoxiangmu/github-daily-rank?style=flat-square)](LICENSE)
 
-**简体中文** · [🌐 English](README.en.md)
+<sub><b>简体中文</b> · [English](README.en.md)</sub>
 
 [🌐 在线榜单站点](https://haoxiangmu.github.io/github-daily-rank/) · [📅 历史归档](https://haoxiangmu.github.io/github-daily-rank/archive.html) · [📡 RSS 订阅](https://haoxiangmu.github.io/github-daily-rank/feed.xml) · [📮 投稿推荐项目](https://github.com/haoxiangmu/github-daily-rank/issues/new?template=recommend.yml)
 
@@ -20,6 +20,14 @@
 ---
 
 GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙升项目，按 24 小时 Star 涨幅排名，分全品类日榜、AI & Agent 专区与币圈 & Web3 专区三榜，每天北京时间 08:00 自动更新。
+
+<div align="center">
+
+<img src="assets/share-card.svg" alt="今日全品类日榜 Top 5 分享卡" width="720">
+
+<sub>今日全品类日榜 Top 5 · 完整三榜见[在线站点](https://haoxiangmu.github.io/github-daily-rank/)</sub>
+
+</div>
 
 **📍 快速入口：** [📈 全品类日榜 Top 10](#-全品类日榜-top-10) · [🤖 AI & Agent 专区 Top 5](#-ai--agent-专区-top-5) · [⛓️ 币圈 & Web3 专区 Top 5](#-币圈--web3-专区-top-5) · [🏅 上榜徽章](#-上榜徽章) · [📚 历史归档](#-历史归档) · [🔍 数据口径与方法](#-数据口径与方法)
 
@@ -97,10 +105,26 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 
 ## 🔍 数据口径与方法
 
+```mermaid
+flowchart LR
+    A[GitHub Trending + Search API] --> B[每日 Star 快照]
+    B --> C[24h / 7d 涨幅与排名变化]
+    C --> D[中文翻译层]
+    D --> E[三榜生成]
+    E --> F[中英 README]
+    E --> G[Pages 站点]
+    E --> H[RSS / sitemap]
+```
+
+<details>
+<summary>口径详情（数据源、涨幅算法、描述翻译）</summary>
+
 - **数据源：** GitHub Trending 日/周/月榜 + GitHub Search API 主题候选池（AI & Agent / 币圈 & Web3），每日存 Star 快照算真实 24h / 7d 涨幅与排名变化（NEW / ↑ / ↓）。
 - **无快照时：** 首期或新入池项目用 Trending 周期涨星折算日均并以 † 标注；专区首期按总 Star 播种排序，次日起按涨幅排名。
 - **项目描述** 中文版为机器翻译中文（英文原述见 [README.en.md](README.en.md)，译文缓存于 data/translations.json，翻译失败时回落英文原述）。
 - **每周一** 额外生成周榜。脚本开源：[scripts/update_rank.py](scripts/update_rank.py)，GitHub Actions 每日自动运行。
+
+</details>
 
 ---
 
