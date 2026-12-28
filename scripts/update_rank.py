@@ -1,0 +1,630 @@
+#!/usr/bin/env python3
+"""GitHub 每日飙升榜生成器（仅标准库）。
+
+数据源：
+  1. GitHub Trending 日/周/月榜页面（候选 + 周期涨星）
+  2. GitHub Search API 按主题补 AI & Agent / 币圈 & Web3 候选池
+  3. data/snapshots.json 每日 Star 快照，算真实 24h / 7d 涨幅与排名变化
+
+口径：
+  - 有昨日快照时涨幅为实测差值；否则用 Trending 周期涨星（周/月折算日均并标注 †）。
+  - 专区首期无快照时按总 Star 播种排序并明确标注，次日起切换为 24h 涨幅。
+  - 项目描述使用英文原述，不做机器翻译冒充中文点评；中文仅用于分类标签。
+"""
+import datetime
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+OWNER = "haoxiangmu"
+REPO = "github-daily-rank"
+SITE = f"https://{OWNER}.github.io/{REPO}/"
+GH = f"https://github.com/{OWNER}/{REPO}"
+TZ = ZoneInfo("Asia/Shanghai")
+TODAY = datetime.datetime.now(TZ).date()
+TOKEN = os.environ.get("GITHUB_TOKEN", "")
+
+AI_TOPICS = ["ai-agent", "llm", "mcp", "rag", "artificial-intelligence", "generative-ai"]
+WEB3_TOPICS = ["web3", "blockchain", "defi", "ethereum", "solana", "cryptocurrency"]
+AGENT_WORDS = ["agent", "agents", "autonomous", "mcp", "multi-agent", "agentic"]
+AI_WORDS = ["llm", "gpt", "ai", "rag", "machine learning", "deep learning",
+            "transformer", "diffusion", "neural", "chatbot", "embedding", "inference"]
+WEB3_WORDS = ["blockchain", "web3", "crypto", "ethereum", "solana", "defi",
+              "bitcoin", "nft", "smart contract", "wallet", "onchain", "on-chain"]
+
+
+def http_get(url, accept="text/html"):
+    headers = {"User-Agent": "github-daily-rank/1.0", "Accept": accept}
+    if TOKEN and "api.github.com" in url:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "ignore")
+
+
+def clean(text):
+    return html.unescape(re.sub(r"<[^>]+>", " ", text or "")).strip()
+
+
+def num(text):
+    return int(text.replace(",", "")) if text else 0
+
+
+def fetch_trending(since):
+    """解析 Trending 页面，返回候选列表。"""
+    try:
+        page = http_get(f"https://github.com/trending?since={since}")
+    except Exception as e:
+        print(f"WARN trending {since}: {e}", file=sys.stderr)
+        return []
+    out = []
+    for art in re.findall(r'<article class="Box-row">(.*?)</article>', page, re.S):
+        m = None
+        for href in re.findall(r'href="/([\w.-]+/[\w.-]+)"', art):
+            if href.split("/")[1] not in ("stargazers", "forks"):
+                m = href
+                break
+        if not m:
+            continue
+        desc_m = re.search(r'<p class="col-9[^"]*">(.*?)</p>', art, re.S)
+        lang_m = re.search(r'itemprop="programmingLanguage">([^<]+)<', art)
+        star_m = re.search(r'/stargazers"[^>]*>.*?</svg>\s*([\d,]+)', art, re.S)
+        fork_m = re.search(r'/forks"[^>]*>.*?</svg>\s*([\d,]+)', art, re.S)
+        grow_m = re.search(r'([\d,]+)\s+stars?\s+(today|this week|this month)', art)
+        out.append({
+            "full_name": m,
+            "description": clean(desc_m.group(1)) if desc_m else "",
+            "language": lang_m.group(1).strip() if lang_m else "",
+            "stars": num(star_m.group(1)) if star_m else 0,
+            "forks": num(fork_m.group(1)) if fork_m else 0,
+            "topics": [],
+            "growth_trending": num(grow_m.group(1)) if grow_m else None,
+            "period": since,
+        })
+    print(f"trending {since}: {len(out)}")
+    return out
+
+
+def search_topic(topic):
+    since = (TODAY - datetime.timedelta(days=30)).isoformat()
+    q = f"topic:{topic} pushed:>{since}"
+    url = "https://api.github.com/search/repositories?" + urllib.parse.urlencode(
+        {"q": q, "sort": "stars", "order": "desc", "per_page": 30})
+    for attempt in range(3):
+        try:
+            data = json.loads(http_get(url, "application/vnd.github+json"))
+            break
+        except Exception as e:
+            print(f"WARN search {topic} try{attempt}: {e}", file=sys.stderr)
+            time.sleep(15 * (attempt + 1))
+    else:
+        return []
+    out = []
+    for it in data.get("items", []):
+        out.append({
+            "full_name": it["full_name"],
+            "description": it.get("description") or "",
+            "language": it.get("language") or "",
+            "stars": it.get("stargazers_count", 0),
+            "forks": it.get("forks_count", 0),
+            "topics": it.get("topics") or [],
+            "growth_trending": None,
+            "period": None,
+        })
+    print(f"search {topic}: {len(out)}")
+    time.sleep(1)
+    return out
+
+
+def has_word(text, words):
+    text = text.lower()
+    return any(re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", text) for w in words)
+
+
+def classify(repo):
+    """返回 (is_ai_agent, ai_label, is_web3)。"""
+    topics = " ".join(repo["topics"]).lower()
+    text = f"{repo['full_name']} {repo['description']} {topics}"
+    is_agent = has_word(text, AGENT_WORDS) or "ai-agent" in topics or "agents" in topics
+    is_ai = is_agent or has_word(text, AI_WORDS) or any(
+        t in topics for t in ("llm", "rag", "mcp", "artificial-intelligence",
+                              "machine-learning", "generative-ai", "deep-learning"))
+    is_web3 = has_word(text, WEB3_WORDS) or any(
+        t in topics for t in ("web3", "blockchain", "defi", "ethereum",
+                              "solana", "cryptocurrency", "bitcoin"))
+    label = "Agent" if is_agent else ("AI" if is_ai else "")
+    return is_ai, label, is_web3
+
+
+def build_pool():
+    pool = {}
+    def merge(item, source):
+        r = pool.setdefault(item["full_name"], {
+            "full_name": item["full_name"], "description": "", "language": "",
+            "stars": 0, "forks": 0, "topics": [], "sources": set(),
+            "g_daily": None, "g_weekly": None, "g_monthly": None})
+        r["sources"].add(source)
+        if item["description"] and not r["description"]:
+            r["description"] = item["description"]
+        if item["language"] and not r["language"]:
+            r["language"] = item["language"]
+        r["stars"] = max(r["stars"], item["stars"])
+        r["forks"] = max(r["forks"], item["forks"])
+        for t in item["topics"]:
+            if t not in r["topics"]:
+                r["topics"].append(t)
+        if item["period"]:
+            r["g_" + item["period"]] = item["growth_trending"]
+    for since in ("daily", "weekly", "monthly"):
+        for item in fetch_trending(since):
+            merge(item, "trending")
+    for topic in AI_TOPICS:
+        for item in search_topic(topic):
+            merge(item, "ai")
+    for topic in WEB3_TOPICS:
+        for item in search_topic(topic):
+            merge(item, "web3")
+    for r in pool.values():
+        is_ai, label, is_web3 = classify(r)
+        r["is_ai"] = is_ai or "ai" in r["sources"]
+        r["ai_label"] = label or ("AI" if r["is_ai"] else "")
+        r["is_web3"] = is_web3 or "web3" in r["sources"]
+        r["url"] = f"https://github.com/{r['full_name']}"
+    print(f"pool total: {len(pool)}")
+    return pool
+
+
+def load_snapshots():
+    p = ROOT / "data" / "snapshots.json"
+    if p.exists():
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            d.setdefault("stars", {})
+            d.setdefault("ranks", {})
+            return d
+        except Exception as e:
+            print(f"WARN snapshots unreadable: {e}", file=sys.stderr)
+    return {"stars": {}, "ranks": {}}
+
+
+def prior_date(snap, days_back_max=3):
+    for i in range(1, days_back_max + 1):
+        d = (TODAY - datetime.timedelta(days=i)).isoformat()
+        if d in snap["stars"]:
+            return d, i
+    return None, None
+
+
+def compute_growth(pool, snap):
+    prev, gap = prior_date(snap)
+    prev_stars = snap["stars"].get(prev, {}) if prev else {}
+    for r in pool.values():
+        r["growth"], r["growth_src"] = None, ""
+        if r["full_name"] in prev_stars and r["stars"] >= prev_stars[r["full_name"]]:
+            r["growth"] = round((r["stars"] - prev_stars[r["full_name"]]) / gap)
+            r["growth_src"] = "实测"
+        elif r["g_daily"] is not None:
+            r["growth"], r["growth_src"] = r["g_daily"], "Trending今日"
+        elif r["g_weekly"] is not None:
+            r["growth"], r["growth_src"] = round(r["g_weekly"] / 7), "周榜折算†"
+        elif r["g_monthly"] is not None:
+            r["growth"], r["growth_src"] = round(r["g_monthly"] / 30), "月榜折算†"
+    return prev
+
+
+def rank_section(candidates, limit):
+    """返回 (榜单, 口径)。有足够涨幅数据按涨幅，否则按总 Star 播种。"""
+    with_growth = [r for r in candidates if r["growth"] is not None]
+    if len(with_growth) >= min(limit, 10):
+        return sorted(with_growth, key=lambda r: -r["growth"])[:limit], "growth"
+    return sorted(candidates, key=lambda r: -r["stars"])[:limit], "seed"
+
+
+def change_label(name, section, snap, prev, idx):
+    if not prev:
+        return "—"
+    prev_list = snap["ranks"].get(prev, {}).get(section, [])
+    if name not in prev_list:
+        return "NEW"
+    delta = prev_list.index(name) - idx
+    if delta > 0:
+        return f"↑{delta}"
+    if delta < 0:
+        return f"↓{-delta}"
+    return "—"
+
+
+def fmt(n):
+    return f"{n:,}"
+
+
+def esc_md(text, limit=90):
+    text = (text or "").replace("|", "\\|").replace("\n", " ").strip()
+    return text[:limit] + ("…" if len(text) > limit else "")
+
+
+MEDALS = {0: "🥇", 1: "🥈", 2: "🥉"}
+
+
+def md_table(rows, section, snap, prev, mode):
+    head = "| # | 项目 | 变化 | 标签 | Star | 24h 涨幅 | 语言 | 描述（英文原述） |\n|---|---|---|---|---|---|---|---|"
+    lines = [head]
+    for i, r in enumerate(rows):
+        medal = MEDALS.get(i, str(i + 1))
+        tag = r["ai_label"] if section == "ai" else ("币圈 & Web3" if section == "web3" else
+              (r["ai_label"] or ("币圈 & Web3" if r["is_web3"] else "开源")))
+        growth = "—" if mode == "seed" or r["growth"] is None else f"+{fmt(r['growth'])}"
+        if r["growth_src"] and "†" in r["growth_src"]:
+            growth += "†"
+        lines.append(
+            f"| {medal} | [{r['full_name']}]({r['url']}) | "
+            f"{change_label(r['full_name'], section, snap, prev, i)} | {tag} | "
+            f"{fmt(r['stars'])} | {growth} | {r['language'] or '—'} | {esc_md(r['description'])} |")
+    return "\n".join(lines)
+
+
+def mode_note(mode, section_name):
+    if mode == "seed":
+        return (f"> 口径：{section_name}首期无昨日快照，按总 Star 播种排序；"
+                "明日起切换为 24 小时涨幅排名。\n")
+    return "> 口径：按 24 小时 Star 涨幅排名（† 为 Trending 周/月榜折算日均，其余为实测或 Trending 今日涨星）。\n"
+
+
+def archive_links(limit=30):
+    files = sorted((ROOT / "archive").rglob("*.md"), reverse=True)
+    out = []
+    for f in files[:limit]:
+        rel = f.relative_to(ROOT).as_posix()
+        out.append(f"- [{f.stem}]({rel})")
+    return "\n".join(out) if out else "- 暂无"
+
+
+def render_readme(main, ai, web3, modes, snap, prev):
+    date = TODAY.isoformat()
+    return f"""<div align="center">
+
+![GitHub 每日飙升榜](assets/banner.svg)
+
+# GitHub 每日飙升榜 · Daily Trending Rank
+
+**全品类日榜 Top 20 + AI & Agent 专区 + 币圈 & Web3 专区，每天北京时间 08:00 自动更新**
+
+[![Daily Update](https://github.com/{OWNER}/{REPO}/actions/workflows/daily.yml/badge.svg)]({GH}/actions/workflows/daily.yml)
+[![Site](https://img.shields.io/badge/站点-GitHub%20Pages-blue)]({SITE})
+[![Stars](https://img.shields.io/github/stars/{OWNER}/{REPO}?style=social)]({GH}/stargazers)
+
+[🌐 在线榜单站点]({SITE}) · [📅 历史归档]({SITE}archive.html) · [📮 投稿推荐项目]({GH}/issues/new?template=recommend.yml)
+
+</div>
+
+## 📈 今日全品类飙升榜 Top 10（{date}）
+
+{mode_note(modes['main'], '主榜')}
+{md_table(main[:10], 'main', snap, prev, modes['main'])}
+
+👉 [查看今日完整 Top 20 与三榜详情](archive/{TODAY:%Y/%m}/{date}.md)
+
+## 🤖 AI & Agent 专区 Top 5
+
+{mode_note(modes['ai'], 'AI & Agent 专区')}
+{md_table(ai[:5], 'ai', snap, prev, modes['ai'])}
+
+## ⛓️ 币圈 & Web3 专区 Top 5
+
+{mode_note(modes['web3'], '币圈 & Web3 专区')}
+{md_table(web3[:5], 'web3', snap, prev, modes['web3'])}
+
+## 🏅 上榜徽章
+
+项目上榜后，可把徽章贴到你的 README，链接回本榜单：
+
+[![GitHub Daily Rank 上榜项目](assets/badge.svg)]({GH})
+
+```markdown
+[![GitHub Daily Rank 上榜项目](https://raw.githubusercontent.com/{OWNER}/{REPO}/main/assets/badge.svg)]({GH})
+```
+
+## 📚 历史归档
+
+{archive_links()}
+
+## 🔍 数据口径与方法
+
+- 数据源：GitHub Trending 日/周/月榜 + GitHub Search API 主题候选池（AI & Agent / 币圈 & Web3），每日存 Star 快照算真实 24h / 7d 涨幅与排名变化（NEW / ↑ / ↓）。
+- 首期或新入池项目无昨日快照时，用 Trending 周期涨星折算并以 † 标注；专区首期按总 Star 播种排序，次日起按涨幅。
+- 项目描述为英文原述，中文仅用于分类标签，不做机器翻译冒充点评。
+- 每周一额外生成周榜。脚本开源：[scripts/update_rank.py](scripts/update_rank.py)，GitHub Actions 每日自动运行。
+
+## 📮 投稿
+
+发现好项目？[提交 issue 推荐]({GH}/issues/new?template=recommend.yml)，入选后会进入候选池跟踪涨幅。
+
+---
+
+<div align="center">每天 08:00 更新 · 觉得有用请点个 ⭐ Star 支持</div>
+"""
+
+
+def render_archive(main, ai, web3, modes, snap, prev):
+    date = TODAY.isoformat()
+    return f"""# GitHub 每日飙升榜 · {date}
+
+[← 返回仓库首页]({GH}) · [🌐 在线站点]({SITE})
+
+## 📈 全品类日榜 Top 20
+
+{mode_note(modes['main'], '主榜')}
+{md_table(main, 'main', snap, prev, modes['main'])}
+
+## 🤖 AI & Agent 专区 Top 10
+
+{mode_note(modes['ai'], 'AI & Agent 专区')}
+{md_table(ai, 'ai', snap, prev, modes['ai'])}
+
+## ⛓️ 币圈 & Web3 专区 Top 10
+
+{mode_note(modes['web3'], '币圈 & Web3 专区')}
+{md_table(web3, 'web3', snap, prev, modes['web3'])}
+
+---
+数据口径见 [README]({GH}#-数据口径与方法)。描述为项目英文原述。
+"""
+
+
+def svg_escape(t):
+    return html.escape(t or "", quote=True)
+
+
+def render_banner(top1):
+    date = TODAY.isoformat()
+    sub = f"今日第 1 名：{top1['full_name']}" if top1 else ""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0d1117"/><stop offset="0.55" stop-color="#1f3a5f"/><stop offset="1" stop-color="#6e40c9"/>
+</linearGradient></defs>
+<rect width="1200" height="300" fill="url(#g)"/>
+<text x="60" y="90" font-family="sans-serif" font-size="30" fill="#8b949e" letter-spacing="6">GITHUB DAILY RANK</text>
+<text x="60" y="165" font-family="sans-serif" font-size="64" font-weight="bold" fill="#ffffff">GitHub 每日飙升榜</text>
+<text x="60" y="220" font-family="sans-serif" font-size="28" fill="#c9d1d9">全品类 Top 20 · AI &amp; Agent · 币圈 &amp; Web3 · 每日 08:00 更新</text>
+<text x="60" y="265" font-family="sans-serif" font-size="24" fill="#f5b301">{date} · {svg_escape(sub)}</text>
+</svg>
+"""
+
+
+def render_share_card(main):
+    date = TODAY.isoformat()
+    rows = ""
+    for i, r in enumerate(main[:5]):
+        y = 210 + i * 78
+        growth = f"+{fmt(r['growth'])}" if r["growth"] is not None else ""
+        rows += (f'<text x="60" y="{y}" font-family="sans-serif" font-size="34" font-weight="bold" '
+                 f'fill="#f5b301">{i + 1}</text>'
+                 f'<text x="120" y="{y}" font-family="sans-serif" font-size="34" fill="#ffffff">'
+                 f'{svg_escape(r["full_name"][:38])}</text>'
+                 f'<text x="1140" y="{y}" text-anchor="end" font-family="sans-serif" font-size="32" '
+                 f'fill="#3fb950">{growth}</text>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#0d1117"/>
+<text x="60" y="90" font-family="sans-serif" font-size="52" font-weight="bold" fill="#ffffff">GitHub 每日飙升榜</text>
+<text x="60" y="140" font-family="sans-serif" font-size="28" fill="#8b949e">{date} · 全品类 Top 5 · {OWNER}.github.io/{REPO}</text>
+{rows}
+<text x="60" y="600" font-family="sans-serif" font-size="24" fill="#8b949e">AI &amp; Agent / 币圈 &amp; Web3 专区见站点 · 每日 08:00 更新</text>
+</svg>
+"""
+
+
+BADGE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="260" height="40" viewBox="0 0 260 40">
+<rect width="260" height="40" rx="6" fill="#0d1117"/>
+<rect width="150" height="40" rx="6" fill="#1f3a5f"/>
+<text x="75" y="26" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#ffffff">GitHub Daily Rank</text>
+<text x="205" y="26" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#f5b301">上榜项目 ★</text>
+</svg>
+"""
+
+
+CSS = """
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#0d1117;color:#e6edf3}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+header{background:linear-gradient(135deg,#0d1117,#1f3a5f 55%,#6e40c9);padding:48px 20px 36px;text-align:center}
+header .kicker{letter-spacing:6px;color:#8b949e;font-size:13px}
+header h1{margin:10px 0 6px;font-size:40px}
+header p{color:#c9d1d9;margin:4px 0}
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+nav button{background:rgba(255,255,255,.08);color:#e6edf3;border:1px solid rgba(255,255,255,.25);padding:8px 20px;border-radius:999px;cursor:pointer;font-size:15px}
+nav button.active{background:#f5b301;color:#111;border-color:#f5b301;font-weight:700}
+main{max-width:920px;margin:0 auto;padding:24px 16px 60px}
+.note{color:#8b949e;font-size:13px;margin:0 0 14px}
+.card{display:flex;gap:14px;align-items:center;background:#161b22;border:1px solid #30363d;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.rank{width:38px;height:38px;border-radius:50%;background:#21262d;color:#8b949e;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.rank.r1{background:#f5b301;color:#111}.rank.r2{background:#c0c6ce;color:#111}.rank.r3{background:#d97706;color:#fff}
+.body{flex:1;min-width:0}.name{font-weight:700;font-size:17px;word-break:break-all}
+.desc{color:#8b949e;font-size:13px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{color:#8b949e;font-size:12px;margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{border:1px solid #6e40c9;color:#bc8cff;border-radius:4px;padding:0 5px}
+.tag.web3{border-color:#1f6feb;color:#58a6ff}
+.num{text-align:right;flex:none}.growth{color:#3fb950;font-weight:800;font-size:17px}
+.stars{color:#8b949e;font-size:12px}.chg{font-size:12px;color:#8b949e}
+.chg.new{color:#f5b301;font-weight:700}
+footer{text-align:center;color:#8b949e;font-size:13px;padding:30px 16px;border-top:1px solid #21262d}
+.archive a{display:block;padding:10px 4px;border-bottom:1px solid #21262d}
+@media(max-width:560px){header h1{font-size:30px}.growth{font-size:15px}}
+"""
+
+JS = """
+function show(id,btn){document.querySelectorAll('section.board').forEach(s=>s.style.display='none');
+document.getElementById(id).style.display='block';
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+window.addEventListener('load',function(){var h=location.hash.replace('#','');
+if(['main','ai','web3'].indexOf(h)>=0){var btns=document.querySelectorAll('nav button');
+show(h,btns[['main','ai','web3'].indexOf(h)]);}});
+"""
+
+
+def html_cards(rows, section, snap, prev, mode):
+    out = []
+    for i, r in enumerate(rows):
+        tag = r["ai_label"] if section == "ai" else ("币圈 & Web3" if section == "web3" else
+              (r["ai_label"] or ("币圈 & Web3" if r["is_web3"] else "开源")))
+        tag_cls = "tag web3" if tag == "币圈 & Web3" else "tag"
+        growth = "—" if mode == "seed" or r["growth"] is None else f"+{fmt(r['growth'])}"
+        chg = change_label(r["full_name"], section, snap, prev, i)
+        chg_cls = "chg new" if chg == "NEW" else "chg"
+        out.append(f"""<div class="card"><div class="rank r{i + 1}">{i + 1}</div>
+<div class="body"><div class="name"><a href="{r['url']}">{html.escape(r['full_name'])}</a>
+<span class="{chg_cls}">{chg}</span></div>
+<div class="desc">{html.escape(r['description'][:160])}</div>
+<div class="meta"><span class="{tag_cls}">{tag}</span><span>{html.escape(r['language'] or '—')}</span>
+<span>Fork {fmt(r['forks'])}</span></div></div>
+<div class="num"><div class="growth">{growth}</div><div class="stars">★ {fmt(r['stars'])}</div></div></div>""")
+    return "\n".join(out)
+
+
+def html_page(title, desc, canonical, body, css_href="style.css"):
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{canonical}">
+<link rel="canonical" href="{canonical}">
+<link rel="stylesheet" href="{css_href}">
+</head><body>{body}
+<footer>GitHub 每日飙升榜 · 每天北京时间 08:00 更新 · <a href="{GH}">GitHub 仓库</a> ·
+<a href="{GH}/issues/new?template=recommend.yml">投稿推荐</a></footer>
+</body></html>
+"""
+
+
+def render_site(main, ai, web3, modes, snap, prev, daily_rel):
+    date = TODAY.isoformat()
+    boards = ""
+    for sec, rows, label in (("main", main, "全品类日榜 Top 20"),
+                             ("ai", ai, "AI & Agent 专区 Top 10"),
+                             ("web3", web3, "币圈 & Web3 专区 Top 10")):
+        display = "block" if sec == "main" else "none"
+        note = ("首期无昨日快照，按总 Star 播种排序，明日起按 24h 涨幅。"
+                if modes[sec] == "seed" else
+                "按 24 小时 Star 涨幅排名，† 为 Trending 周/月榜折算日均。")
+        boards += (f'<section class="board" id="{sec}" style="display:{display}">'
+                   f'<h2>{label}</h2><p class="note">{date} · {note} 描述为项目英文原述。</p>'
+                   f'{html_cards(rows, sec, snap, prev, modes[sec])}</section>')
+    body = f"""<header><div class="kicker">GITHUB DAILY RANK</div>
+<h1>GitHub 每日飙升榜</h1>
+<p>全品类 Top 20 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区</p>
+<p>{date} · 每天北京时间 08:00 自动更新</p>
+<nav><button class="active" onclick="show('main',this)">今日榜</button>
+<button onclick="show('ai',this)">AI &amp; Agent</button>
+<button onclick="show('web3',this)">币圈 &amp; Web3</button>
+<button onclick="location.href='archive.html'">历史归档</button></nav></header>
+<main>{boards}</main><script>{JS}</script>"""
+    desc = (f"{date} GitHub 每日飙升榜：全品类 Top 20、AI & Agent 专区、币圈 & Web3 专区，"
+            "按 24 小时 Star 涨幅排名，每天 08:00 更新。")
+    index = html_page(f"GitHub 每日飙升榜 {date} | Daily Trending Rank · AI & Agent · 币圈 & Web3",
+                      desc, SITE, body)
+    daily = html_page(f"GitHub 每日飙升榜 {date} | 全品类 Top 20 · AI & Agent · 币圈 & Web3",
+                      desc, SITE + daily_rel, body, css_href="../style.css")
+    return index, daily
+
+
+def render_archive_index():
+    pages = sorted((ROOT / "docs" / "d").glob("*.html"), reverse=True)
+    links = "\n".join(
+        f'<a href="d/{p.name}">GitHub 每日飙升榜 · {p.stem}</a>' for p in pages)
+    body = f"""<header><div class="kicker">ARCHIVE</div><h1>历史归档</h1>
+<p><a href="index.html">← 返回今日榜单</a></p></header>
+<main><div class="archive">{links or '<p>暂无</p>'}</div></main>"""
+    return html_page("历史归档 | GitHub 每日飙升榜",
+                     "GitHub 每日飙升榜历史归档：全品类、AI & Agent、币圈 & Web3 每日榜单。",
+                     SITE + "archive.html", body)
+
+
+def render_weekly(pool, snap):
+    """周一生成周榜：优先 7d 快照差值，否则 Trending 周榜涨星。"""
+    week_ago = (TODAY - datetime.timedelta(days=7)).isoformat()
+    base = snap["stars"].get(week_ago, {})
+    rows = []
+    for r in pool.values():
+        g = None
+        if r["full_name"] in base:
+            g = r["stars"] - base[r["full_name"]]
+        elif r["g_weekly"] is not None:
+            g = r["g_weekly"]
+        if g is not None:
+            rows.append((g, r))
+    rows.sort(key=lambda x: -x[0])
+    lines = [f"# GitHub 每周飙升榜 · {TODAY.isoformat()}", "",
+             f"[← 返回仓库首页]({GH}) · [🌐 在线站点]({SITE})", "",
+             "| # | 项目 | Star | 本周涨幅 | 语言 | 描述（英文原述） |",
+             "|---|---|---|---|---|---|"]
+    for i, (g, r) in enumerate(rows[:20]):
+        lines.append(f"| {MEDALS.get(i, i + 1)} | [{r['full_name']}]({r['url']}) | "
+                     f"{fmt(r['stars'])} | +{fmt(g)} | {r['language'] or '—'} | "
+                     f"{esc_md(r['description'])} |")
+    return "\n".join(lines) + "\n"
+
+
+def write(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+    print("wrote", path.relative_to(ROOT))
+
+
+def main():
+    pool = build_pool()
+    if len(pool) < 20:
+        print("ERROR pool too small, abort to avoid overwriting good data", file=sys.stderr)
+        return 1
+    snap = load_snapshots()
+    prev = compute_growth(pool, snap)
+    all_repos = list(pool.values())
+    main, main_mode = rank_section(all_repos, 20)
+    ai, ai_mode = rank_section([r for r in all_repos if r["is_ai"]], 10)
+    web3, web3_mode = rank_section([r for r in all_repos if r["is_web3"]], 10)
+    modes = {"main": main_mode, "ai": ai_mode, "web3": web3_mode}
+    print("modes", modes)
+    for name, rows in (("main", main), ("ai", ai), ("web3", web3)):
+        print(name, [(r["full_name"], r["growth"], r["stars"]) for r in rows[:3]])
+
+    date = TODAY.isoformat()
+    # 先写当期归档与站点，再写 README（归档索引需要包含今天）
+    write(ROOT / "archive" / f"{TODAY:%Y}" / f"{TODAY:%m}" / f"{date}.md",
+          render_archive(main, ai, web3, modes, snap, prev))
+    if TODAY.weekday() == 0:
+        write(ROOT / "archive" / "weekly" / f"{date}.md", render_weekly(pool, snap))
+    index, daily = render_site(main, ai, web3, modes, snap, prev, f"d/{date}.html")
+    write(ROOT / "docs" / "index.html", index)
+    write(ROOT / "docs" / "d" / f"{date}.html", daily)
+    write(ROOT / "docs" / "style.css", CSS)
+    write(ROOT / "docs" / "archive.html", render_archive_index())
+    write(ROOT / "assets" / "banner.svg", render_banner(main[0] if main else None))
+    write(ROOT / "assets" / "share-card.svg", render_share_card(main))
+    write(ROOT / "assets" / "badge.svg", BADGE_SVG)
+    write(ROOT / "README.md", render_readme(main, ai, web3, modes, snap, prev))
+
+    # 更新快照（同日重复运行覆盖当日，不重复累积）
+    snap["stars"][date] = {r["full_name"]: r["stars"] for r in all_repos}
+    snap["ranks"][date] = {"main": [r["full_name"] for r in main],
+                           "ai": [r["full_name"] for r in ai],
+                           "web3": [r["full_name"] for r in web3]}
+    cutoff = (TODAY - datetime.timedelta(days=45)).isoformat()
+    snap["stars"] = {d: v for d, v in snap["stars"].items() if d >= cutoff}
+    snap["ranks"] = {d: v for d, v in snap["ranks"].items() if d >= cutoff}
+    write(ROOT / "data" / "snapshots.json",
+          json.dumps(snap, ensure_ascii=False, indent=1, sort_keys=True))
+    print("done", date)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
