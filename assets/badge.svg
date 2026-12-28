@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="40" viewBox="0 0 260 40">
+<rect width="260" height="40" rx="6" fill="#0d1117"/>
+<rect width="150" height="40" rx="6" fill="#1f3a5f"/>
+<text x="75" y="26" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#ffffff">GitHub Daily Rank</text>
+<text x="205" y="26" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#f5b301">上榜项目 ★</text>
+</svg>
