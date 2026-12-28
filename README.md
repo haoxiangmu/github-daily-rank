@@ -7,17 +7,27 @@
 **全品类日榜 Top 20 + AI & Agent 专区 + 币圈 & Web3 专区，每天北京时间 08:00 自动更新**
 
 [![Daily Update](https://github.com/haoxiangmu/github-daily-rank/actions/workflows/daily.yml/badge.svg)](https://github.com/haoxiangmu/github-daily-rank/actions/workflows/daily.yml)
-[![Site](https://img.shields.io/badge/站点-GitHub%20Pages-blue)](https://haoxiangmu.github.io/github-daily-rank/)
+[![Site](https://img.shields.io/badge/Site-GitHub%20Pages-blue)](https://haoxiangmu.github.io/github-daily-rank/)
 [![Stars](https://img.shields.io/github/stars/haoxiangmu/github-daily-rank?style=social)](https://github.com/haoxiangmu/github-daily-rank/stargazers)
+[![License](https://img.shields.io/github/license/haoxiangmu/github-daily-rank)](LICENSE)
+
+**简体中文** · [🌐 English](README.en.md)
 
 [🌐 在线榜单站点](https://haoxiangmu.github.io/github-daily-rank/) · [📅 历史归档](https://haoxiangmu.github.io/github-daily-rank/archive.html) · [📡 RSS 订阅](https://haoxiangmu.github.io/github-daily-rank/feed.xml) · [📮 投稿推荐项目](https://github.com/haoxiangmu/github-daily-rank/issues/new?template=recommend.yml)
 
 </div>
 
+---
+
 GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙升项目，按 24 小时 Star 涨幅排名，分全品类日榜、AI & Agent 专区与币圈 & Web3 专区三榜，每天北京时间 08:00 自动更新。
 
+**📍 快速入口：** [📈 全品类日榜 Top 10](#-全品类日榜-top-10) · [🤖 AI & Agent 专区 Top 5](#-ai--agent-专区-top-5) · [⛓️ 币圈 & Web3 专区 Top 5](#-币圈--web3-专区-top-5) · [🏅 上榜徽章](#-上榜徽章) · [📚 历史归档](#-历史归档) · [🔍 数据口径与方法](#-数据口径与方法)
 
-## 📈 今日全品类飙升榜 Top 10（2026-12-28）
+---
+
+## 📈 全品类日榜 Top 10
+
+**2026-12-28 · 今日全品类日榜 Top 20 前 10 名**
 
 > 口径：按 24 小时 Star 涨幅排名（† 为 Trending 周/月榜折算日均，其余为实测或 Trending 今日涨星）。
 
@@ -36,6 +46,8 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 
 👉 [查看今日完整 Top 20 与三榜详情](archive/2026/12/2026-12-28.md)
 
+---
+
 ## 🤖 AI & Agent 专区 Top 5
 
 > 口径：按 24 小时 Star 涨幅排名（† 为 Trending 周/月榜折算日均，其余为实测或 Trending 今日涨星）。
@@ -47,6 +59,8 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 | 🥉 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | — | Agent | 82,934 | +1,675† | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
 | 4 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | — | Agent | 27,085 | +1,547 | Python | Autonomous Hacking Agent for Red Team |
 | 5 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | — | Agent | 10,155 | +1,490 | Python | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole … |
+
+---
 
 ## ⛓️ 币圈 & Web3 专区 Top 5
 
@@ -60,6 +74,8 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 | 4 | [ethereum/go-ethereum](https://github.com/ethereum/go-ethereum) | — | 币圈 & Web3 | 51,522 | — | Go | Go implementation of the Ethereum protocol |
 | 5 | [ccxt/ccxt](https://github.com/ccxt/ccxt) | — | 币圈 & Web3 | 45,401 | — | Python | A unified trading API with more than 100 crypto exchanges and prediction markets in JavaSc… |
 
+---
+
 ## 🏅 上榜徽章
 
 项目上榜后，可把徽章贴到你的 README，链接回本榜单：
@@ -70,17 +86,23 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 [![GitHub Daily Rank 上榜项目](https://raw.githubusercontent.com/haoxiangmu/github-daily-rank/main/assets/badge.svg)](https://github.com/haoxiangmu/github-daily-rank)
 ```
 
+---
+
 ## 📚 历史归档
 
 - [2026-12-28](archive/weekly/2026-12-28.md)
 - [2026-12-28](archive/2026/12/2026-12-28.md)
 
+---
+
 ## 🔍 数据口径与方法
 
-- 数据源：GitHub Trending 日/周/月榜 + GitHub Search API 主题候选池（AI & Agent / 币圈 & Web3），每日存 Star 快照算真实 24h / 7d 涨幅与排名变化（NEW / ↑ / ↓）。
-- 首期或新入池项目无昨日快照时，用 Trending 周期涨星折算并以 † 标注；专区首期按总 Star 播种排序，次日起按涨幅。
-- 项目描述为英文原述，中文仅用于分类标签，不做机器翻译冒充点评。
-- 每周一额外生成周榜。脚本开源：[scripts/update_rank.py](scripts/update_rank.py)，GitHub Actions 每日自动运行。
+- **数据源：** GitHub Trending 日/周/月榜 + GitHub Search API 主题候选池（AI & Agent / 币圈 & Web3），每日存 Star 快照算真实 24h / 7d 涨幅与排名变化（NEW / ↑ / ↓）。
+- **无快照时：** 首期或新入池项目用 Trending 周期涨星折算日均并以 † 标注；专区首期按总 Star 播种排序，次日起按涨幅排名。
+- **项目描述** 为英文原述，中文仅用于分类标签，不做机器翻译冒充点评。
+- **每周一** 额外生成周榜。脚本开源：[scripts/update_rank.py](scripts/update_rank.py)，GitHub Actions 每日自动运行。
+
+---
 
 ## 📮 投稿
 
@@ -88,4 +110,16 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 
 ---
 
-<div align="center">每天 08:00 更新 · 觉得有用请点个 ⭐ Star 支持</div>
+## 📄 License
+
+[MIT](LICENSE)
+
+---
+
+<div align="center">
+
+每天北京时间 08:00 更新 · 觉得有用请点个 ⭐ Star 支持
+
+**[🌐 在线站点](https://haoxiangmu.github.io/github-daily-rank/) · [📅 历史归档](https://haoxiangmu.github.io/github-daily-rank/archive.html) · [📡 RSS 订阅](https://haoxiangmu.github.io/github-daily-rank/feed.xml) · [🌐 English](README.en.md)**
+
+</div>
