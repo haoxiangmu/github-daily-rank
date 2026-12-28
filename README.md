@@ -10,9 +10,12 @@
 [![Site](https://img.shields.io/badge/站点-GitHub%20Pages-blue)](https://haoxiangmu.github.io/github-daily-rank/)
 [![Stars](https://img.shields.io/github/stars/haoxiangmu/github-daily-rank?style=social)](https://github.com/haoxiangmu/github-daily-rank/stargazers)
 
-[🌐 在线榜单站点](https://haoxiangmu.github.io/github-daily-rank/) · [📅 历史归档](https://haoxiangmu.github.io/github-daily-rank/archive.html) · [📮 投稿推荐项目](https://github.com/haoxiangmu/github-daily-rank/issues/new?template=recommend.yml)
+[🌐 在线榜单站点](https://haoxiangmu.github.io/github-daily-rank/) · [📅 历史归档](https://haoxiangmu.github.io/github-daily-rank/archive.html) · [📡 RSS 订阅](https://haoxiangmu.github.io/github-daily-rank/feed.xml) · [📮 投稿推荐项目](https://github.com/haoxiangmu/github-daily-rank/issues/new?template=recommend.yml)
 
 </div>
+
+GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙升项目，按 24 小时 Star 涨幅排名，分全品类日榜、AI & Agent 专区与币圈 & Web3 专区三榜，每天北京时间 08:00 自动更新。
+
 
 ## 📈 今日全品类飙升榜 Top 10（2026-12-28）
 
