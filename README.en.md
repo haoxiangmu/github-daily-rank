@@ -99,7 +99,7 @@ Ranked projects can embed this badge in their README to link back to the leaderb
 
 - **Sources:** GitHub Trending daily/weekly/monthly charts + GitHub Search API topic pools (AI & Agent / Crypto & Web3). Daily star snapshots compute real 24h / 7d growth and rank changes (NEW / ↑ / ↓).
 - **No snapshot yet:** first-day or newly pooled projects use Trending period gains converted to a daily average, marked †; a board's first issue is seeded by total stars and switches to growth ranking the next day.
-- **Descriptions** are the projects' original text; category tags are editorial labels only — no machine-translated commentary.
+- **Descriptions** are the projects' original text; the Chinese edition shows machine translations of them (see README.md).
 - **Weekly board:** an extra weekly ranking is generated every Monday. The generator is open source: [scripts/update_rank.py](scripts/update_rank.py), run daily by GitHub Actions.
 
 ---
