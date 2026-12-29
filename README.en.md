@@ -35,24 +35,24 @@ A daily leaderboard of trending GitHub projects and open-source repositories: we
 
 ## 📈 Overall Daily Top 10
 
-**2026-12-28 · Top 10 of today's Overall Daily Top 50**
+**2026-12-29 · Top 10 of today's Overall Daily Top 50**
 
-> Methodology: ranked by 24-hour star growth († = daily average derived from the Trending weekly/monthly chart); on day one the tail is filled by total stars (growth shown as —) until snapshots cover the full pool.
+> Methodology: ranked by 24-hour star growth († = daily average derived from the Trending weekly/monthly chart; others are measured or Trending daily gains).
 
 | # | Project | Change | Tag | Stars | 24h Growth | Language | Description (original) |
 |---|---|---|---|---|---|---|---|
-| 🥇 | [stablyai/orca](https://github.com/stablyai/orca) | — | Open Source | 219,359 | +2,524† | TypeScript | Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy,… |
-| 🥈 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | — | Agent | 128,135 | +2,228 | Python | Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube… |
-| 🥉 | [Thysrael/Horizon](https://github.com/Thysrael/Horizon) | — | AI | 22,282 | +1,851 | Python | 📡 Your personal AI news radar. Less noise, more signal. \| 用 AI 构建你专属的新闻雷达 |
-| 4 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | — | Agent | 83,004 | +1,675† | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
-| 5 | [Ray-lea/Argus](https://github.com/Ray-lea/Argus) | — | Open Source | 41,306 | +1,587† | Rust | 现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit. |
-| 6 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | — | Agent | 27,170 | +1,547 | Python | Autonomous Hacking Agent for Red Team |
-| 7 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | — | Agent | 10,230 | +1,490 | Python | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole … |
-| 8 | [sponsors/Leonxlnx](https://github.com/sponsors/Leonxlnx) | — | Agent | 15,007 | +1,146† | TypeScript | Cinematic launch films and motion design from code, directed by your coding agent. |
-| 9 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | — | AI | 174,454 | +1,134† | Python | An AI skill that provides design intelligence for building professional UI/UX across multi… |
-| 10 | [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | — | Agent | 87,951 | +1,076 | Python | Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for yo… |
+| 🥇 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | ↑5 | Agent | 28,289 | +1,119 | Python | Autonomous Hacking Agent for Red Team |
+| 🥈 | [stablyai/orca](https://github.com/stablyai/orca) | ↓1 | Open Source | 220,094 | +735 | TypeScript | Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy,… |
+| 🥉 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | ↑4 | Agent | 10,793 | +563 | Python | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole … |
+| 4 | [Ray-lea/Argus](https://github.com/Ray-lea/Argus) | ↑1 | Open Source | 41,855 | +549 | Rust | 现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit. |
+| 5 | [yushui2022/Moltskin-Browser](https://github.com/yushui2022/Moltskin-Browser) | NEW | Agent | 1,709 | +532 | Python | Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles,… |
+| 6 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | ↓4 | Agent | 128,655 | +520 | Python | Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube… |
+| 7 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↑4 | Agent | 56,459 | +501 | Go | ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-bac… |
+| 8 | [morluto/rea](https://github.com/morluto/rea) | ↑37 | Agent | 514,132 | +478 | TypeScript | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to nat… |
+| 9 | [thisnick/agent-wechat](https://github.com/thisnick/agent-wechat) | ↑7 | Agent | 3,566 | +463 | Rust | Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客… |
+| 10 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | ↓6 | Agent | 83,416 | +412 | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
 
-👉 [See today's full Top 50 and all three boards](archive/2026/12/2026-12-28.md)
+👉 [See today's full Top 50 and all three boards](archive/2026/12/2026-12-29.md)
 
 ---
 
@@ -62,25 +62,25 @@ A daily leaderboard of trending GitHub projects and open-source repositories: we
 
 | # | Project | Change | Tag | Stars | 24h Growth | Language | Description (original) |
 |---|---|---|---|---|---|---|---|
-| 🥇 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | — | Agent | 128,135 | +2,228 | Python | Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube… |
-| 🥈 | [Thysrael/Horizon](https://github.com/Thysrael/Horizon) | — | AI | 22,282 | +1,851 | Python | 📡 Your personal AI news radar. Less noise, more signal. \| 用 AI 构建你专属的新闻雷达 |
-| 🥉 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | — | Agent | 83,004 | +1,675† | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
-| 4 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | — | Agent | 27,170 | +1,547 | Python | Autonomous Hacking Agent for Red Team |
-| 5 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | — | Agent | 10,230 | +1,490 | Python | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole … |
+| 🥇 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | ↑3 | Agent | 28,289 | +1,119 | Python | Autonomous Hacking Agent for Red Team |
+| 🥈 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | ↑3 | Agent | 10,793 | +563 | Python | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole … |
+| 🥉 | [yushui2022/Moltskin-Browser](https://github.com/yushui2022/Moltskin-Browser) | NEW | Agent | 1,709 | +532 | Python | Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles,… |
+| 4 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | ↓3 | Agent | 128,655 | +520 | Python | Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube… |
+| 5 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↑4 | Agent | 56,459 | +501 | Go | ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-bac… |
 
 ---
 
 ## ⛓️ Crypto & Web3 Top 5
 
-> Methodology: Crypto & Web3 has no previous-day snapshot on day one, so it is seeded by total stars; from tomorrow it ranks by 24-hour star growth.
+> Methodology: ranked by 24-hour star growth († = daily average derived from the Trending weekly/monthly chart; others are measured or Trending daily gains).
 
 | # | Project | Change | Tag | Stars | 24h Growth | Language | Description (original) |
 |---|---|---|---|---|---|---|---|
-| 🥇 | [bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) | — | Crypto & Web3 | 92,579 | — | C++ | Bitcoin Core integration/staging tree |
-| 🥈 | [freqtrade/freqtrade](https://github.com/freqtrade/freqtrade) | — | Crypto & Web3 | 58,480 | — | Python | Free, open source crypto trading bot |
-| 🥉 | [FuelLabs/fuel-core](https://github.com/FuelLabs/fuel-core) | — | Crypto & Web3 | 56,694 | — | Rust | Rust full node implementation of the Fuel v2 protocol. |
-| 4 | [ethereum/go-ethereum](https://github.com/ethereum/go-ethereum) | — | Crypto & Web3 | 51,523 | — | Go | Go implementation of the Ethereum protocol |
-| 5 | [ccxt/ccxt](https://github.com/ccxt/ccxt) | — | Crypto & Web3 | 45,401 | — | Python | A unified trading API with more than 100 crypto exchanges and prediction markets in JavaSc… |
+| 🥇 | [Eastredsky/liquid-sonics-lustrous-plates](https://github.com/Eastredsky/liquid-sonics-lustrous-plates) | NEW | Crypto & Web3 | 483 | +25 | Rust | Liquid Sonics Lustrous Plates is a plate reverb plugin for mixing engineers that adds smoo… |
+| 🥈 | [maheshroberts/liquid-sonics-cinematic-rooms](https://github.com/maheshroberts/liquid-sonics-cinematic-rooms) | NEW | Crypto & Web3 | 479 | +18 | Rust | Liquid Sonics Cinematic Rooms brings the company's surround reverb engine to Windows post-… |
+| 🥉 | [freqtrade/freqtrade](https://github.com/freqtrade/freqtrade) | ↓1 | Crypto & Web3 | 58,495 | +15 | Python | Free, open source crypto trading bot |
+| 4 | [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | ↑2 | Crypto & Web3 | 32,942 | +13 | Rust | Production-grade Rust-native trading engine with deterministic event-driven architecture |
+| 5 | [vybenetwork/solana-swap-api](https://github.com/vybenetwork/solana-swap-api) | NEW | Crypto & Web3 | 3,662 | +6 | JavaScript | Solana Swap API & Router |
 
 ---
 
@@ -98,6 +98,7 @@ Ranked projects can embed this badge in their README to link back to the leaderb
 
 ## 📚 Archive
 
+- [2026-12-29 · Daily](archive/2026/12/2026-12-29.md)
 - [2026-12-28 · Weekly](archive/weekly/2026-12-28.md)
 - [2026-12-28 · Daily](archive/2026/12/2026-12-28.md)
 

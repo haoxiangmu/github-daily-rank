@@ -35,24 +35,24 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 
 ## 📈 全品类日榜 Top 10
 
-**2026-12-28 · 今日全品类日榜 Top 50 前 10 名**
+**2026-12-29 · 今日全品类日榜 Top 50 前 10 名**
 
-> 口径：按 24 小时 Star 涨幅排名（† 为 Trending 周/月榜折算日均）；首期有涨幅候选不足，尾部按总 Star 补齐（涨幅显示 —），明日起全池有昨日快照、整榜均为实测涨幅。
+> 口径：按 24 小时 Star 涨幅排名（† 为 Trending 周/月榜折算日均，其余为实测或 Trending 今日涨星）。
 
 | # | 项目 | 变化 | 标签 | Star | 24h 涨幅 | 语言 | 描述（中文） |
 |---|---|---|---|---|---|---|---|
-| 🥇 | [stablyai/orca](https://github.com/stablyai/orca) | — | 开源 | 219,359 | +2,524† | TypeScript | Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。 |
-| 🥈 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | — | Agent | 128,135 | +2,228 | Python | 让您的人工智能代理有一双能够看到整个互联网的眼睛。阅读和搜索 Twitter、Reddit、YouTube、GitHub、Bilibili、小红书 — 一个 CLI，零 API 费… |
-| 🥉 | [Thysrael/Horizon](https://github.com/Thysrael/Horizon) | — | AI | 22,282 | +1,851 | Python | 📡 您的个人人工智能新闻雷达。噪音更少，信号更多。 \| 使用人工智能构建你专属的新闻雷达 |
-| 4 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | — | Agent | 83,004 | +1,675† | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
-| 5 | [Ray-lea/Argus](https://github.com/Ray-lea/Argus) | — | 开源 | 41,306 | +1,587† | Rust | 现代 Windows 任务管理器 · 适用于 Windows 的现代任务管理器，使用 Rust 和 GPUI 套件构建。 |
-| 6 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | — | Agent | 27,170 | +1,547 | Python | 红队自主黑客代理 |
-| 7 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | — | Agent | 10,230 | +1,490 | Python | 代理技能可将请求转化为 2D 游戏艺术：角色、动作、地图，现在您可以在浏览器中玩整个游戏。 |
-| 8 | [sponsors/Leonxlnx](https://github.com/sponsors/Leonxlnx) | — | Agent | 15,007 | +1,146† | TypeScript | 用代码制作电影级产品发布影片，由你的编码 Agent 执导。 |
-| 9 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | — | AI | 174,454 | +1,134† | Python | 一种人工智能技能，为跨多个平台构建专业的 UI/UX 提供设计智能。 |
-| 10 | [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | — | Agent | 87,951 | +1,076 | Python | 将 PDF 和 Office 文档等复杂文档转换为适合您的 Agentic 工作流程的 LLM 就绪 Markdown/JSON。 |
+| 🥇 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | ↑5 | Agent | 28,289 | +1,119 | Python | 红队自主黑客代理 |
+| 🥈 | [stablyai/orca](https://github.com/stablyai/orca) | ↓1 | 开源 | 220,094 | +735 | TypeScript | Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。 |
+| 🥉 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | ↑4 | Agent | 10,793 | +563 | Python | 代理技能可将请求转化为 2D 游戏艺术：角色、动作、地图，现在您可以在浏览器中玩整个游戏。 |
+| 4 | [Ray-lea/Argus](https://github.com/Ray-lea/Argus) | ↑1 | 开源 | 41,855 | +549 | Rust | 现代 Windows 任务管理器 · 适用于 Windows 的现代任务管理器，使用 Rust 和 GPUI 套件构建。 |
+| 5 | [yushui2022/Moltskin-Browser](https://github.com/yushui2022/Moltskin-Browser) | NEW | Agent | 1,709 | +532 | Python | 基于修补的 Chromium 构建的开源反检测指纹浏览器 — 用于 AI 代理的隔离配置文件、代理和本地运行时（Claude、GPT/Codex、Antigravity 和 MCP… |
+| 6 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | ↓4 | Agent | 128,655 | +520 | Python | 让您的人工智能代理有一双能够看到整个互联网的眼睛。阅读和搜索 Twitter、Reddit、YouTube、GitHub、Bilibili、小红书 — 一个 CLI，零 API 费… |
+| 7 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↑4 | Agent | 56,459 | +501 | Go | ARTEX：人工智能自主渗透测试系统。自托管、模型不可知、有证据支持的发现。 Autumn-27/ARTEX、AGPL-3.0 的社区延续。 |
+| 8 | [morluto/rea](https://github.com/morluto/rea) | ↑37 | Agent | 514,132 | +478 | TypeScript | 对任何事物进行逆向工程，重新构想一切。 RE 从应用程序行为到本机二进制文件的任何内容。   不和谐：https://discord.gg/reatools |
+| 9 | [thisnick/agent-wechat](https://github.com/thisnick/agent-wechat) | ↑7 | Agent | 3,566 | +463 | Rust | 用于桌面、CLI、API 和 AI 代理的开源微信客户端替代方案 (OpenClaw) · 开源微信客户端 |
+| 10 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | ↓6 | Agent | 83,416 | +412 | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
 
-👉 [查看今日完整 Top 50 与三榜详情](archive/2026/12/2026-12-28.md)
+👉 [查看今日完整 Top 50 与三榜详情](archive/2026/12/2026-12-29.md)
 
 ---
 
@@ -62,25 +62,25 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 
 | # | 项目 | 变化 | 标签 | Star | 24h 涨幅 | 语言 | 描述（中文） |
 |---|---|---|---|---|---|---|---|
-| 🥇 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | — | Agent | 128,135 | +2,228 | Python | 让您的人工智能代理有一双能够看到整个互联网的眼睛。阅读和搜索 Twitter、Reddit、YouTube、GitHub、Bilibili、小红书 — 一个 CLI，零 API 费… |
-| 🥈 | [Thysrael/Horizon](https://github.com/Thysrael/Horizon) | — | AI | 22,282 | +1,851 | Python | 📡 您的个人人工智能新闻雷达。噪音更少，信号更多。 \| 使用人工智能构建你专属的新闻雷达 |
-| 🥉 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | — | Agent | 83,004 | +1,675† | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
-| 4 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | — | Agent | 27,170 | +1,547 | Python | 红队自主黑客代理 |
-| 5 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | — | Agent | 10,230 | +1,490 | Python | 代理技能可将请求转化为 2D 游戏艺术：角色、动作、地图，现在您可以在浏览器中玩整个游戏。 |
+| 🥇 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | ↑3 | Agent | 28,289 | +1,119 | Python | 红队自主黑客代理 |
+| 🥈 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | ↑3 | Agent | 10,793 | +563 | Python | 代理技能可将请求转化为 2D 游戏艺术：角色、动作、地图，现在您可以在浏览器中玩整个游戏。 |
+| 🥉 | [yushui2022/Moltskin-Browser](https://github.com/yushui2022/Moltskin-Browser) | NEW | Agent | 1,709 | +532 | Python | 基于修补的 Chromium 构建的开源反检测指纹浏览器 — 用于 AI 代理的隔离配置文件、代理和本地运行时（Claude、GPT/Codex、Antigravity 和 MCP… |
+| 4 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | ↓3 | Agent | 128,655 | +520 | Python | 让您的人工智能代理有一双能够看到整个互联网的眼睛。阅读和搜索 Twitter、Reddit、YouTube、GitHub、Bilibili、小红书 — 一个 CLI，零 API 费… |
+| 5 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↑4 | Agent | 56,459 | +501 | Go | ARTEX：人工智能自主渗透测试系统。自托管、模型不可知、有证据支持的发现。 Autumn-27/ARTEX、AGPL-3.0 的社区延续。 |
 
 ---
 
 ## ⛓️ 币圈 & Web3 专区 Top 5
 
-> 口径：币圈 & Web3 专区首期无昨日快照，按总 Star 播种排序；明日起切换为 24 小时涨幅排名。
+> 口径：按 24 小时 Star 涨幅排名（† 为 Trending 周/月榜折算日均，其余为实测或 Trending 今日涨星）。
 
 | # | 项目 | 变化 | 标签 | Star | 24h 涨幅 | 语言 | 描述（中文） |
 |---|---|---|---|---|---|---|---|
-| 🥇 | [bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) | — | 币圈 & Web3 | 92,579 | — | C++ | 比特币核心集成/暂存树 |
-| 🥈 | [freqtrade/freqtrade](https://github.com/freqtrade/freqtrade) | — | 币圈 & Web3 | 58,480 | — | Python | 免费、开源的加密货币交易机器人 |
-| 🥉 | [FuelLabs/fuel-core](https://github.com/FuelLabs/fuel-core) | — | 币圈 & Web3 | 56,694 | — | Rust | Fuel v2 协议的 Rust 全节点实现。 |
-| 4 | [ethereum/go-ethereum](https://github.com/ethereum/go-ethereum) | — | 币圈 & Web3 | 51,523 | — | Go | Go 实现以太坊协议 |
-| 5 | [ccxt/ccxt](https://github.com/ccxt/ccxt) | — | 币圈 & Web3 | 45,401 | — | Python | 统一的交易 API，包含 JavaScript / TypeScript / Python / C# / PHP / Go / Java / Rust 中的 100 多个加密货币交… |
+| 🥇 | [Eastredsky/liquid-sonics-lustrous-plates](https://github.com/Eastredsky/liquid-sonics-lustrous-plates) | NEW | 币圈 & Web3 | 483 | +25 | Rust | Liquid Sonics Lustrous Plates 是一款供混音工程师使用的板式混响插件，可为人声和乐器添加平滑的金属混响。 |
+| 🥈 | [maheshroberts/liquid-sonics-cinematic-rooms](https://github.com/maheshroberts/liquid-sonics-cinematic-rooms) | NEW | 币圈 & Web3 | 479 | +18 | Rust | Liquid Sonics Cinematic Rooms 将公司的环绕混响引擎引入 Windows 后期制作套件，具有高达 7.1.6 通道布局和每个扬声器的房间控制。 |
+| 🥉 | [freqtrade/freqtrade](https://github.com/freqtrade/freqtrade) | ↓1 | 币圈 & Web3 | 58,495 | +15 | Python | 免费、开源的加密货币交易机器人 |
+| 4 | [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | ↑2 | 币圈 & Web3 | 32,942 | +13 | Rust | 具有确定性事件驱动架构的生产级 Rust 原生交易引擎 |
+| 5 | [vybenetwork/solana-swap-api](https://github.com/vybenetwork/solana-swap-api) | NEW | 币圈 & Web3 | 3,662 | +6 | JavaScript | Solana 交换 API 和路由器 |
 
 ---
 
@@ -98,6 +98,7 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 
 ## 📚 历史归档
 
+- [2026-12-29 · 日榜](archive/2026/12/2026-12-29.md)
 - [2026-12-28 · 周榜](archive/weekly/2026-12-28.md)
 - [2026-12-28 · 日榜](archive/2026/12/2026-12-28.md)
 
