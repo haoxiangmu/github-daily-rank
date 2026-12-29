@@ -2,8 +2,10 @@ name: Daily Rank Update
 
 on:
   schedule:
-    # 每天 UTC 00:00 = 北京时间 08:00
+    # UTC 00:00/00:17/00:47 = 北京时间 08:00/08:17/08:47，后两条是备份，整点被丢弃时补跑。
     - cron: "0 0 * * *"
+    - cron: "17 0 * * *"
+    - cron: "47 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,18 +20,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Skip if today's rank already generated (backup schedule guard)
+        id: guard
+        run: |
+          TODAY=$(TZ=Asia/Shanghai date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "archive/$(TZ=Asia/Shanghai date +%Y/%m)/$TODAY.md" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Today's rank already generated, skipping backup run."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install Pillow and CJK font
+        if: steps.guard.outputs.skip != 'true'
         run: |
           pip install pillow
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
       - name: Generate daily rank
+        if: steps.guard.outputs.skip != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update_rank.py
       - name: Commit changes
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
