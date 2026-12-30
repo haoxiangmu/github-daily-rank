@@ -41,16 +41,16 @@ A daily leaderboard of trending GitHub projects and open-source repositories: we
 
 | # | Project | Change | Tag | Stars | 24h Growth | Language | Description (original) |
 |---|---|---|---|---|---|---|---|
-| 🥇 | [stablyai/orca](https://github.com/stablyai/orca) | ↑1 | Open Source | 223,232 | +3,138 | TypeScript | Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy,… |
-| 🥈 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | ↑1 | Agent | 13,169 | +2,376 | Python | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole … |
-| 🥉 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | ↓2 | Agent | 30,498 | +2,209 | Python | Autonomous Hacking Agent for Red Team |
-| 4 | [cursor/plugins](https://github.com/cursor/plugins) | ↑37 | Open Source | 30,571 | +2,153 | TypeScript | Cursor plugin specification and official plugins |
-| 5 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↑2 | Agent | 58,334 | +1,875 | Go | ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-bac… |
-| 6 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | — | Agent | 130,355 | +1,700 | Python | Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube… |
-| 7 | [thisnick/agent-wechat](https://github.com/thisnick/agent-wechat) | ↑2 | Agent | 5,207 | +1,641 | Rust | Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客… |
-| 8 | [morluto/rea](https://github.com/morluto/rea) | — | Agent | 515,740 | +1,608 | TypeScript | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to nat… |
-| 9 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | ↑1 | Agent | 84,832 | +1,416 | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
-| 10 | [Thysrael/Horizon](https://github.com/Thysrael/Horizon) | ↑2 | AI | 23,862 | +1,194 | Python | 📡 Your personal AI news radar. Less noise, more signal. \| 用 AI 构建你专属的新闻雷达 |
+| 🥇 | [stablyai/orca](https://github.com/stablyai/orca) | ↑1 | Open Source | 223,305 | +3,211 | TypeScript | Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy,… |
+| 🥈 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | ↑1 | Agent | 13,230 | +2,437 | Python | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole … |
+| 🥉 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | ↓2 | Agent | 30,525 | +2,236 | Python | Autonomous Hacking Agent for Red Team |
+| 4 | [cursor/plugins](https://github.com/cursor/plugins) | ↑37 | Open Source | 30,614 | +2,196 | TypeScript | Cursor plugin specification and official plugins |
+| 5 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↑2 | Agent | 58,356 | +1,897 | Go | ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-bac… |
+| 6 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | — | Agent | 130,389 | +1,734 | Python | Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube… |
+| 7 | [thisnick/agent-wechat](https://github.com/thisnick/agent-wechat) | ↑2 | Agent | 5,224 | +1,658 | Rust | Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客… |
+| 8 | [morluto/rea](https://github.com/morluto/rea) | — | Agent | 515,761 | +1,629 | TypeScript | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to nat… |
+| 9 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | ↑1 | Agent | 84,851 | +1,435 | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
+| 10 | [Thysrael/Horizon](https://github.com/Thysrael/Horizon) | ↑2 | AI | 23,880 | +1,212 | Python | 📡 Your personal AI news radar. Less noise, more signal. \| 用 AI 构建你专属的新闻雷达 |
 
 👉 [See today's full Top 50 and all three boards](archive/2026/12/2026-12-30.md)
 
@@ -62,11 +62,11 @@ A daily leaderboard of trending GitHub projects and open-source repositories: we
 
 | # | Project | Change | Tag | Stars | 24h Growth | Language | Description (original) |
 |---|---|---|---|---|---|---|---|
-| 🥇 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | ↑1 | Agent | 13,169 | +2,376 | Python | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole … |
-| 🥈 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | ↓1 | Agent | 30,498 | +2,209 | Python | Autonomous Hacking Agent for Red Team |
-| 🥉 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↑2 | Agent | 58,334 | +1,875 | Go | ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-bac… |
-| 4 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | — | Agent | 130,355 | +1,700 | Python | Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube… |
-| 5 | [thisnick/agent-wechat](https://github.com/thisnick/agent-wechat) | ↑2 | Agent | 5,207 | +1,641 | Rust | Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客… |
+| 🥇 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | ↑1 | Agent | 13,230 | +2,437 | Python | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole … |
+| 🥈 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | ↓1 | Agent | 30,525 | +2,236 | Python | Autonomous Hacking Agent for Red Team |
+| 🥉 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↑2 | Agent | 58,356 | +1,897 | Go | ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-bac… |
+| 4 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | — | Agent | 130,389 | +1,734 | Python | Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube… |
+| 5 | [thisnick/agent-wechat](https://github.com/thisnick/agent-wechat) | ↑2 | Agent | 5,224 | +1,658 | Rust | Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客… |
 
 ---
 
@@ -77,9 +77,9 @@ A daily leaderboard of trending GitHub projects and open-source repositories: we
 | # | Project | Change | Tag | Stars | 24h Growth | Language | Description (original) |
 |---|---|---|---|---|---|---|---|
 | 🥇 | [freqtrade/freqtrade](https://github.com/freqtrade/freqtrade) | ↑2 | Crypto & Web3 | 58,546 | +51 | Python | Free, open source crypto trading bot |
-| 🥈 | [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | ↑2 | Crypto & Web3 | 32,976 | +34 | Rust | Production-grade Rust-native trading engine with deterministic event-driven architecture |
-| 🥉 | [alsk1992/CloddsBot](https://github.com/alsk1992/CloddsBot) | NEW | Crypto & Web3 | 3,241 | +32 | TypeScript | Open Source AI trading agent that operates autonomously across 1000+ markets - Polymarket,… |
-| 4 | [maheshroberts/liquid-sonics-cinematic-rooms](https://github.com/maheshroberts/liquid-sonics-cinematic-rooms) | ↓2 | Crypto & Web3 | 506 | +27 | Rust | Liquid Sonics Cinematic Rooms brings the company's surround reverb engine to Windows post-… |
+| 🥈 | [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | ↑2 | Crypto & Web3 | 32,979 | +37 | Rust | Production-grade Rust-native trading engine with deterministic event-driven architecture |
+| 🥉 | [alsk1992/CloddsBot](https://github.com/alsk1992/CloddsBot) | NEW | Crypto & Web3 | 3,242 | +33 | TypeScript | Open Source AI trading agent that operates autonomously across 1000+ markets - Polymarket,… |
+| 4 | [maheshroberts/liquid-sonics-cinematic-rooms](https://github.com/maheshroberts/liquid-sonics-cinematic-rooms) | ↓2 | Crypto & Web3 | 507 | +28 | Rust | Liquid Sonics Cinematic Rooms brings the company's surround reverb engine to Windows post-… |
 | 5 | [ajay-labs-7/liquid-sonics-seventh-heaven](https://github.com/ajay-labs-7/liquid-sonics-seventh-heaven) | NEW | Crypto & Web3 | 492 | +24 | Rust | For mixing and mastering engineers, Liquid Sonics Seventh Heaven is the Windows reverb plu… |
 
 ---
@@ -98,10 +98,17 @@ Ranked projects can embed this badge in their README to link back to the leaderb
 
 ## 📚 Archive
 
-- [2026-12-30 · Daily](archive/2026/12/2026-12-30.md)
-- [2026-12-29 · Daily](archive/2026/12/2026-12-29.md)
-- [2026-12-28 · Weekly](archive/weekly/2026-12-28.md)
-- [2026-12-28 · Daily](archive/2026/12/2026-12-28.md)
+| Latest 7 Daily | Latest 4 Weekly |
+|---|---|
+| [2026-12-30 · Daily](archive/2026/12/2026-12-30.md) | [2026-12-28 · Weekly](archive/weekly/2026-12-28.md) |
+| [2026-12-29 · Daily](archive/2026/12/2026-12-29.md) | — |
+| [2026-12-28 · Daily](archive/2026/12/2026-12-28.md) | — |
+| — | — |
+| — | — |
+| — | — |
+| — | — |
+
+- [Full archive (site)](https://haoxiangmu.github.io/github-daily-rank/archive.html)
 
 ---
 

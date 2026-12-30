@@ -148,6 +148,17 @@ transition:transform .18s ease,border-color .18s ease}
 .archive a:hover{transform:translateY(-1px);border-color:var(--border-strong);text-decoration:none}
 .archive .d{font-family:var(--mono);font-weight:700}
 .archive .arr{color:var(--faint)}
+details.month{background:var(--surface);border:1px solid var(--border);
+border-radius:14px;margin:12px 0;padding:6px 16px 14px;box-shadow:var(--shadow)}
+details.month summary{cursor:pointer;font-weight:700;font-size:16px;
+padding:10px 2px;color:var(--text)}
+details.month summary .cnt{color:var(--muted);font-weight:400;font-size:13px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:8px}
+.days a{display:block;text-align:center;padding:9px 2px;border:1px solid var(--border);
+border-radius:10px;color:var(--text);text-decoration:none;font-size:13px;
+font-family:var(--mono)}
+.days a:hover{border-color:var(--accent);text-decoration:none}
+.days a.weekly{border-color:var(--accent);color:var(--star);font-weight:700}
 footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.9;
 padding:34px 16px 44px;border-top:1px solid var(--border)}
 /* ---------- Responsive ---------- */
