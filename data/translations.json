@@ -19,9 +19,17 @@
   "en": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
   "zh": "让你的人工智能代理像房间里最懒的高级开发人员一样思考。最好的代码是你从未编写过的代码。"
  },
+ "Drakkar-Software/OctoBot": {
+  "en": "Free open source crypto trading bot to automate AI, Grid, DCA and TradingView strategies on Binance, Hyperliquid and 15+ exchanges, with a simple interface.",
+  "zh": "免费的开源加密货币交易机器人，可通过简单的界面在 Binance、Hyperliquid 和超过 15 个交易所上实现 AI、Grid、DCA 和 TradingView 策略的自动化。"
+ },
  "Eastredsky/liquid-sonics-lustrous-plates": {
   "en": "Liquid Sonics Lustrous Plates is a plate reverb plugin for mixing engineers that adds smooth, metallic reverberation to vocals and instruments.",
   "zh": "Liquid Sonics Lustrous Plates 是一款供混音工程师使用的板式混响插件，可为人声和乐器添加平滑的金属混响。"
+ },
+ "Ebony-Vinyl/dsh-our-free-model": {
+  "en": "无需其它操作，安装即可免费使用kimi k3.1pro，deepseek v4.1 flash等前沿模型，完全免费不限量，本地 AI 路由网关 + Agent 客户端接管：复用各家客户端登录态，一键为你设备本地的agent接入 170+ 家模型额度，统一 OpenAI / Anthropic / 接口，多账号路由、签到、余额与请求报表统一管理，长期记忆，智能决策模型选择，支持一键在你的设备上选择并部署开源本地对话/TTS/生图/视频模型，多种主流推理引擎自由选择",
+  "zh": "无需其它操作，安装即可免费使用kimi k3.1pro，deepseek v4.1 flash等前沿模型，完全免费不限量，本地 AI 路由网关 + Agent 客户端接管：复用各家客户端登录态，一键为你设备本地的agent接入 170+ 家模型额度，统一 OpenAI / Anthropic / 接口，多账号路由、签到、余额与请求报表统一管理，长期记忆，智能决策模型选择，支持一键在你的设备上选择并部署开源本地对话/TTS/生图/视频模型，多种主流推理引擎自由选择"
  },
  "FuelLabs/fuel-core": {
   "en": "Rust full node implementation of the Fuel v2 protocol.",
@@ -43,6 +51,10 @@
   "en": "\"Vibe-Trading: Your Personal Trading Agent\"",
   "zh": "“Vibe-Trading：您的个人交易代理”"
  },
+ "HeyPuter/everything": {
+  "en": "We're rebuilding and open-sourcing the world’s software from scratch.",
+  "zh": "我们正在从头开始重建和开源世界软件。"
+ },
  "Jakubantalik/transitions.dev": {
   "en": "UI motion agent, a library of 66 crafted transitions, and skills that fit your workflow.",
   "zh": "UI 动作代理、包含 66 个精心设计的过渡的库以及适合您的工作流程的技能。"
@@ -58,6 +70,10 @@
  "MetaMask/metamask-extension": {
   "en": ":globe_with_meridians: :electric_plug: The MetaMask browser extension enables browsing Ethereum blockchain enabled websites",
   "zh": ":globe_with_meridians: :electric_plug：MetaMask 浏览器扩展允许浏览支持以太坊区块链的网站"
+ },
+ "NVIDIA/NOCA": {
+  "en": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+  "zh": "NVIDIA 开放计算机代理 (NOCA)：计算机使用代理和 CLI，用于隔离目标计算机上的桌面、浏览器和终端工作流程。"
  },
  "NVIDIA/garak": {
   "en": "the LLM vulnerability scanner",
@@ -115,6 +131,14 @@
   "en": "Community plugin to control Blender 3D with any LLM of your choice. Not affiliated with the official Blender Foundation.",
   "zh": "社区插件，可使用您选择的任何法学硕士来控制 Blender 3D。不隶属于官方 Blender 基金会。"
  },
+ "ajay-labs-7/liquid-sonics-seventh-heaven": {
+  "en": "For mixing and mastering engineers, Liquid Sonics Seventh Heaven is the Windows reverb plugin that models classic studio halls and plates.",
+  "zh": "对于混音和母带工程师来说，Liquid Sonics Seventh Heaven 是一款 Windows 混响插件，可以模拟经典的工作室大厅和板。"
+ },
+ "alsk1992/CloddsBot": {
+  "en": "Open Source AI trading agent that operates autonomously across 1000+ markets - Polymarket, Kalshi, Binance, Hyperliquid, Solana DEXs, 5 EVM chains. Scans    for edge, executes instantly, manages risk while you sleep. Agent commerce protocol for machine-to-machine payments. Self-hosted. Built on Claude.",
+  "zh": "开源人工智能交易代理，在 1000 多个市场中自主运营 - Polymarket、Kalshi、Binance、Hyperliquid、Solana DEX、5 个 EVM 链。扫描边缘，立即执行，在您睡觉时管理风险。用于机器对机器支付的代理商务协议。自托管。建立在克劳德."
+ },
  "amark/gun": {
   "en": "An open source cybersecurity protocol for syncing decentralized graph data.",
   "zh": "用于同步去中心化图形数据的开源网络安全协议。"
@@ -159,6 +183,10 @@
   "en": "~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
   "zh": "每月约 11.8B 免费代币。 541 个提供商，其中 78 个可免费访问。 311 个免费模型。一个 OpenAI 兼容端点。智能路由、配额感知回退、缓存、令牌压缩、加密密钥。免费和开源（麻省理工学院）。与 Claude Code、Codex、Cursor、Cline 和 Copilot 配合使用。"
  },
+ "citrolabs/ego-lite": {
+  "en": "The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents, like Codex or Claude Code, without disturbing you. Zero cost, zero config.",
+  "zh": "AI 代理运行浏览器自动化速度最快的浏览器，专为与您的 AI 代理（如 Codex 或 Claude Code）共享您登录的浏览器状态而构建，而不会打扰您。零成本，零配置。"
+ },
  "cursor/plugins": {
   "en": "Cursor plugin specification and official plugins",
   "zh": "光标插件规范和官方插件"
@@ -175,6 +203,10 @@
   "en": "very currency",
   "zh": "非常通货"
  },
+ "edtechre/pybroker": {
+  "en": "Algorithmic Trading in Python with Machine Learning",
+  "zh": "结合机器学习的 Python 算法交易"
+ },
  "ethereum/go-ethereum": {
   "en": "Go implementation of the Ethereum protocol",
   "zh": "Go 实现以太坊协议"
@@ -182,6 +214,10 @@
  "ethereumbook/ethereumbook": {
   "en": "Mastering Ethereum: 2nd Edition, by Andreas M. Antonopoulos, Gavin Wood, Carlo Parisi, Alessandro Mazza, Niccolò Pozzolini",
   "zh": "掌握以太坊：第二版，作者：Andreas M. Antonopoulos、Gavin Wood、Carlo Parisi、Alessandro Mazza、Niccolò Pozzolini"
+ },
+ "farion1231/cc-switch": {
+  "en": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
+  "zh": "一款跨平台桌面一体式助手，适用于 Claude Code、Codex、OpenCode、DeepSeek Harness 等。唯一官方网站：ccswitch.io"
  },
  "firecrawl/firecrawl": {
   "en": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
@@ -194,6 +230,14 @@
  "freqtrade/freqtrade": {
   "en": "Free, open source crypto trading bot",
   "zh": "免费、开源的加密货币交易机器人"
+ },
+ "galleonlabs/hypergrok-trading-desk": {
+  "en": "HyperGrok gives an AI agent seven desk roles and 17 skills for Hyperliquid. Research needs no key. Execution requires a wallet and approval by default.",
+  "zh": "HyperGrok 为 AI 代理提供了 7 个桌面角色和 17 种 Hyperliquid 技能。研究不需要钥匙。默认情况下执行需要钱包和批准。"
+ },
+ "google-gemini/demolab": {
+  "en": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+  "zh": "用于构建和重现 Gemini 模型演示的技能、提示和脚本"
  },
  "google-gemini/gemini-skills": {
   "en": "Skills for the Gemini API, SDK and model/agent interactions",
@@ -271,6 +315,10 @@
   "en": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
   "zh": "一种人工智能技能，为跨多个平台构建专业的 UI/UX 提供设计智能。"
  },
+ "nexu-io/openmotion": {
+  "en": "The open-source Claude Motion & CapCut alternative. Turn a reference video into editable motion graphics with your brand kit. Export MP4s for YouTube, YouTube Shorts, Instagram Reels, and TikTok. A full-stack agentic video studio with 300+ Motion.md guides and support for 22 agents, including Claude Code, Codex, DSH, and WorkBuddy.",
+  "zh": "开源 Claude Motion 和 CapCut 替代方案。使用您的品牌套件将参考视频转换为可编辑的动态图形。导出适用于 YouTube、YouTube Shorts、Instagram Reels 和 TikTok 的 MP4。一个全栈代理视频工作室，拥有 300 多个 Motion.md 指南并支持 22 个代理，包括 Claude Code、Codex、DSH 和 WorkBuddy。"
+ },
  "openai/plugins": {
   "en": "OpenAI Plugins",
   "zh": "OpenAI 插件"
@@ -295,6 +343,14 @@
   "en": "Pashov Audit Group Skills",
   "zh": "帕绍夫审计小组技能"
  },
+ "pbakaus/impeccable": {
+  "en": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+  "zh": "编码代理的设计词汇。更加优雅和大胆地进行引导，通过批评和审计进行审查，在人工智能发布之前抓住它。"
+ },
+ "pk910/PoWFaucet": {
+  "en": "Modularized faucet for EVM chains with different protection methods (Captcha, Mining, IP, Mainnet Balance, Gitcoin Passport and more)",
+  "zh": "用于 EVM 链的模块化龙头，具有不同的保护方法（验证码、挖矿、IP、主网余额、Gitcoin Passport 等）"
+ },
  "polakowo/vectorbt": {
   "en": "The research engine that gives you an unfair advantage. Run thousands of trading ideas before others finish one.",
   "zh": "为您提供不公平优势的研究引擎。在其他人完成一项交易之前就运行数千个交易想法。"
@@ -306,6 +362,10 @@
  "shanraisshan/claude-code-best-practice": {
   "en": "from vibe coding to agentic engineering - practice makes claude perfect",
   "zh": "从氛围编码到代理工程 - 实践使克劳德变得完美"
+ },
+ "shinyobjectz/raea": {
+  "en": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows.",
+  "zh": "渲染任何引擎：告诉你的人工智能要做什么。视频、动态图形、3D 和游戏（如 React 和 TypeScript）在您自己的 GPU 上渲染。 Rust + Bevy、macOS、Linux 和 Windows。"
  },
  "sponsors/Leonxlnx": {
   "en": "Cinematic launch films and motion design from code, directed by your coding agent.",
@@ -330,6 +390,10 @@
  "sponsors/langbot-app": {
   "en": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
   "zh": "在你的聊天中工作的人工智能代理 - 让人工智能参与对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram /WeChat(企业微信、企微智能机器人、公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g.与 ChatGPT(GPT Astra)、DeepSeek、Dify、n8n、Langflow、Coze、Claude、Gemini、GLM、Ollama、SiliconFlow、Kimi、openclaw / hermes agent、Multica 集成"
+ },
+ "sponsors/mattpocock": {
+  "en": "Skills for Real Engineers. Straight from my .agents directory.",
+  "zh": "真正工程师的技能。直接来自我的 .agents 目录。"
  },
  "sponsors/mksglu": {
   "en": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
@@ -374,6 +438,10 @@
  "walidboulanouar/freefall": {
   "en": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
   "zh": "OpenAI Skydive 的排名第一的开源替代方案。说话，咔哒一声。适用于 macOS 的语音 + 屏幕代理，适用于任何型号。"
+ },
+ "wangzhe3224/awesome-systematic-trading": {
+  "en": "A curated list of insanely awesome libraries, packages and resources for systematic trading. Crypto, Stock, Futures, Options, CFDs, FX, and more | 量化交易 | 量化投资",
+  "zh": "用于系统交易的令人惊叹的库、软件包和资源的精选列表。加密货币、股票、期货、期权、差价合约、外汇等 | 量化交易 | 投资确定"
  },
  "wondelai/skills": {
   "en": "Solve business, design and code problems with the methods of well-known books. 67 agent skills, 14 of them guided projects, for Claude, ChatGPT, Codex, Gemini, Grok, Cursor, Copilot and other AI agents.",
