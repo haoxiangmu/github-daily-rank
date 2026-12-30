@@ -438,16 +438,82 @@ def mode_note(mode, section_name, lang="zh"):
     return "> 口径：按 24 小时 Star 涨幅排名（† 为 Trending 周/月榜折算日均，其余为实测或 Trending 今日涨星）。\n"
 
 
-def archive_links(limit=30, lang="zh"):
-    files = sorted((ROOT / "archive").rglob("*.md"),
-                   key=lambda f: (f.stem, "weekly" in f.parts), reverse=True)
-    out = []
-    for f in files[:limit]:
-        rel = f.relative_to(ROOT).as_posix()
-        weekly = "weekly" in f.parts
-        kind = ("Weekly" if weekly else "Daily") if lang == "en" else ("周榜" if weekly else "日榜")
-        out.append(f"- [{f.stem} · {kind}]({rel})")
-    return "\n".join(out) if out else ("- None yet" if lang == "en" else "- 暂无")
+def archive_dates():
+    """日榜归档日期（archive/YYYY/MM/*.md），降序。"""
+    base = ROOT / "archive"
+    dates = []
+    if base.exists():
+        for f in base.rglob("*.md"):
+            if "weekly" in f.parts:
+                continue
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", f.stem):
+                dates.append(f.stem)
+    return sorted(set(dates), reverse=True)
+
+
+def weekly_dates():
+    """周榜归档日期（archive/weekly/*.md），降序。"""
+    base = ROOT / "archive" / "weekly"
+    dates = []
+    if base.exists():
+        for f in base.glob("*.md"):
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", f.stem):
+                dates.append(f.stem)
+    return sorted(set(dates), reverse=True)
+
+
+def group_by_month(daily, weekly):
+    """[(YYYY-MM, [日榜日期升序], [周榜日期升序]), ...]，新月份在前。"""
+    months = {}
+    for d in daily:
+        months.setdefault(d[:7], ([], []))[0].append(d)
+    for d in weekly:
+        months.setdefault(d[:7], ([], []))[1].append(d)
+    return [(ym, sorted(v[0]), sorted(v[1]))
+            for ym, v in sorted(months.items(), reverse=True)]
+
+
+def archive_links(lang="zh"):
+    """固定高度两栏表：最近 7 期日榜 | 最近 4 期周榜，不足用 — 占位。"""
+    daily = archive_dates()[:7]
+    weekly = weekly_dates()[:4]
+    head = ("| 最近 7 期日榜 | 最近 4 期周榜 |" if lang == "zh"
+            else "| Latest 7 Daily | Latest 4 Weekly |")
+    lines = [head, "|---|---|"]
+    for i in range(7):
+        if i < len(daily):
+            ds = daily[i]
+            kind = "日榜" if lang == "zh" else "Daily"
+            left = f"[{ds} · {kind}](archive/{ds[:4]}/{ds[5:7]}/{ds}.md)"
+        else:
+            left = "—"
+        if i < len(weekly):
+            ds = weekly[i]
+            kind = "周榜" if lang == "zh" else "Weekly"
+            right = f"[{ds} · {kind}](archive/weekly/{ds}.md)"
+        else:
+            right = "—"
+        lines.append(f"| {left} | {right} |")
+    return "\n".join(lines)
+
+
+def render_archive_readme():
+    """archive/README.md 索引，按年月分节。"""
+    lines = ["# 历史归档 · GitHub 每日飙升榜", "",
+             "每日榜单按年月归档（全品类日榜 · AI & Agent 专区 · 币圈 & Web3 专区）；"
+             "每周一另有周榜。站点版归档页按月折叠，见仓库 README 的全部归档链接。", ""]
+    groups = group_by_month(archive_dates(), weekly_dates())
+    if not groups:
+        lines.append("暂无归档。")
+    for ym, daily, weekly in groups:
+        y, m = ym.split("-")
+        lines += [f"## {y} 年 {int(m)} 月", ""]
+        for d in reversed(daily):
+            lines.append(f"- [{d} · 日榜]({y}/{m}/{d}.md)")
+        for d in reversed(weekly):
+            lines.append(f"- [{d} · 周榜](weekly/{d}.md)")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def render_readme(main, ai, web3, modes, snap, prev, lang="zh"):
@@ -533,6 +599,8 @@ Ranked projects can embed this badge in their README to link back to the leaderb
 ## 📚 Archive
 
 {archive_links(lang='en')}
+
+- [Full archive (site)]({SITE}archive.html)
 
 ---
 
@@ -653,6 +721,8 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 ## 📚 历史归档
 
 {archive_links()}
+
+- [全部归档（站点）]({SITE}archive.html)
 
 ---
 
@@ -930,6 +1000,17 @@ transition:transform .18s ease,border-color .18s ease}
 .archive a:hover{transform:translateY(-1px);border-color:var(--border-strong);text-decoration:none}
 .archive .d{font-family:var(--mono);font-weight:700}
 .archive .arr{color:var(--faint)}
+details.month{background:var(--surface);border:1px solid var(--border);
+border-radius:14px;margin:12px 0;padding:6px 16px 14px;box-shadow:var(--shadow)}
+details.month summary{cursor:pointer;font-weight:700;font-size:16px;
+padding:10px 2px;color:var(--text)}
+details.month summary .cnt{color:var(--muted);font-weight:400;font-size:13px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:8px}
+.days a{display:block;text-align:center;padding:9px 2px;border:1px solid var(--border);
+border-radius:10px;color:var(--text);text-decoration:none;font-size:13px;
+font-family:var(--mono)}
+.days a:hover{border-color:var(--accent);text-decoration:none}
+.days a.weekly{border-color:var(--accent);color:var(--star);font-weight:700}
 footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.9;
 padding:34px 16px 44px;border-top:1px solid var(--border)}
 /* ---------- Responsive ---------- */
@@ -1145,11 +1226,24 @@ def render_site(main, ai, web3, modes, snap, prev, daily_rel):
 
 
 def render_archive_index():
-    pages = sorted((ROOT / "docs" / "d").glob("*.html"), reverse=True)
-    links = "\n".join(
-        f'<a href="d/{p.name}"><span>GitHub 每日飙升榜 '
-        f'<span class="d">{p.stem}</span></span><span class="arr">→</span></a>'
-        for p in pages)
+    groups = group_by_month(daily_pages(), weekly_dates())
+    blocks = []
+    for i, (ym, daily, weekly) in enumerate(groups):
+        y, m = ym.split("-")
+        chips = []
+        for d in daily:
+            chips.append(f'<a href="d/{d}.html" title="{d} · 日榜">{d[5:]}</a>')
+        for d in weekly:
+            chips.append(f'<a class="weekly" '
+                         f'href="{GH}/blob/main/archive/weekly/{d}.md" '
+                         f'title="{d} · 周榜">周榜 {d[5:]}</a>')
+        open_attr = " open" if i == 0 else ""
+        blocks.append(
+            f'<details class="month"{open_attr}>'
+            f"<summary>{y} 年 {int(m)} 月 "
+            f'<span class="cnt">（日榜 {len(daily)} 期 · 周榜 {len(weekly)} 期）</span>'
+            f'</summary><div class="days">{"".join(chips)}</div></details>')
+    links = "\n".join(blocks)
     body = f"""<header class="hero"><div class="kicker">ARCHIVE</div>
 <h1>历史归档 Archive</h1>
 <p class="sub">全品类日榜 · AI &amp; Agent 专区 · 币圈 &amp; Web3 专区</p>
@@ -1158,7 +1252,7 @@ def render_archive_index():
 <nav class="tabs" aria-label="导航 Navigation">
 <button type="button" onclick="location.href='index.html'">← 今日榜单 Today</button>
 <button type="button" class="active" aria-current="page">历史归档 Archive</button></nav>
-<main><div class="archive">{links or '<p class="note">暂无</p>'}</div></main>"""
+<main>{links or '<p class="note">暂无</p>'}</main>"""
     return html_page("历史归档 | GitHub 每日飙升榜",
                      "GitHub 每日飙升榜历史归档：全品类、AI & Agent、币圈 & Web3 每日榜单。",
                      SITE + "archive.html", body)
@@ -1364,6 +1458,7 @@ def main():
           render_archive(main, ai, web3, modes, snap, prev))
     if TODAY.weekday() == 0:
         write(ROOT / "archive" / "weekly" / f"{date}.md", render_weekly(pool, snap))
+    write(ROOT / "archive" / "README.md", render_archive_readme())
     index, daily = render_site(main, ai, web3, modes, snap, prev, f"d/{date}.html")
     write(ROOT / "docs" / "index.html", index)
     write(ROOT / "docs" / "d" / f"{date}.html", daily)
