@@ -71,6 +71,10 @@
   "en": ":globe_with_meridians: :electric_plug: The MetaMask browser extension enables browsing Ethereum blockchain enabled websites",
   "zh": ":globe_with_meridians: :electric_plug：MetaMask 浏览器扩展允许浏览支持以太坊区块链的网站"
  },
+ "MetaMask/metamask-mobile": {
+  "en": "Mobile web browser providing access to websites that use the Ethereum blockchain",
+  "zh": "移动网络浏览器可访问使用以太坊区块链的网站"
+ },
  "NVIDIA/NOCA": {
   "en": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
   "zh": "NVIDIA 开放计算机代理 (NOCA)：计算机使用代理和 CLI，用于隔离目标计算机上的桌面、浏览器和终端工作流程。"
@@ -86,6 +90,10 @@
  "NousResearch/hermes-agent": {
   "en": "The agent that grows with you",
   "zh": "与您共同成长的代理商"
+ },
+ "OpenBMB/VoxCPM": {
+  "en": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
+  "zh": "VoxCPM2：用于多语言语音生成、创意语音设计和逼真克隆的无分词器 TTS"
  },
  "OpenZeppelin/openzeppelin-contracts": {
   "en": "OpenZeppelin Contracts is a library for secure smart contract development.",
@@ -143,6 +151,10 @@
   "en": "An open source cybersecurity protocol for syncing decentralized graph data.",
   "zh": "用于同步去中心化图形数据的开源网络安全协议。"
  },
+ "anhao/ai-pose-gallery-zh": {
+  "en": "Open-source AI Character Reference Workbench & ComfyUI Plugin — 4-in-1 gallery with 1,000 Original Character Sheets (3-view + outfit breakdown), Pose (Depth), Costume & Portrait + GPT Image, Gemini, Qwen, Doubao, PixAI & ComfyUI Studio (中文 / EN / ไทย)",
+  "zh": "开源AI角色参考工作台和ComfyUI插件 - 4合1画廊，包含1,000个原始角色表（3视图+服装分解），姿势（深度），服装和肖像+ GPT图像，Gemini，Qwen，Doubao，PixAI和ComfyUI Studio（中文/ EN / ไทย）"
+ },
  "argotorg/solidity": {
   "en": "Solidity, the Smart Contract Programming Language",
   "zh": "Solidity，智能合约编程语言"
@@ -158,6 +170,10 @@
  "blockscout/blockscout": {
   "en": "Blockchain explorer for Ethereum based network and a tool for inspecting and analyzing EVM based blockchains.",
   "zh": "基于以太坊网络的区块链浏览器以及用于检查和分析基于 EVM 的区块链的工具。"
+ },
+ "bmoscon/cryptofeed": {
+  "en": "Cryptocurrency Exchange Websocket Data Feed Handler",
+  "zh": "加密货币交换 Websocket 数据馈送处理程序"
  },
  "bytedance/deer-flow": {
   "en": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
@@ -183,6 +199,10 @@
   "en": "~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
   "zh": "每月约 11.8B 免费代币。 541 个提供商，其中 78 个可免费访问。 311 个免费模型。一个 OpenAI 兼容端点。智能路由、配额感知回退、缓存、令牌压缩、加密密钥。免费和开源（麻省理工学院）。与 Claude Code、Codex、Cursor、Cline 和 Copilot 配合使用。"
  },
+ "chrisleekr/binance-trading-bot": {
+  "en": "Automated Binance trading bot with pluggable strategies, historical backtesting, a live dashboard, and connect an AI agent over MCP",
+  "zh": "自动化币安交易机器人，具有可插入策略、历史回溯测试、实时仪表板，并通过 MCP 连接人工智能代理"
+ },
  "citrolabs/ego-lite": {
   "en": "The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents, like Codex or Claude Code, without disturbing you. Zero cost, zero config.",
   "zh": "AI 代理运行浏览器自动化速度最快的浏览器，专为与您的 AI 代理（如 Codex 或 Claude Code）共享您登录的浏览器状态而构建，而不会打扰您。零成本，零配置。"
@@ -198,6 +218,10 @@
  "diem/diem": {
   "en": "Diem’s mission is to build a trusted and innovative financial network that empowers people and businesses around the world.",
   "zh": "Diem 的使命是建立一个值得信赖的创新金融网络，为世界各地的人们和企业提供支持。"
+ },
+ "dmotz/trystero": {
+  "en": "✨🤝✨ Instant peer-to-peer multiplayer for the web — no server required.",
+  "zh": "✨🤝✨ 即时网络点对点多人游戏 — 无需服务器。"
  },
  "dogecoin/dogecoin": {
   "en": "very currency",
@@ -271,6 +295,10 @@
   "en": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
   "zh": "RAGFlow 是一个代理本机数据库：一个已发展为上下文基础设施的检索增强生成 (RAG) 引擎。"
  },
+ "internet-court/internet-court-skill": {
+  "en": "The trust layer for agent-to-agent commerce — natural-language mandates, ERC-7710 delegated permissions, x402 payments, escrow, and dispute resolution as one open, catch-all Agent Skill / Claude Code plugin.",
+  "zh": "代理间商务的信任层 — 自然语言指令、ERC-7710 委托权限、x402 支付、托管和争议解决，作为一个开放的、包罗万象的代理技能/克劳德代码插件。"
+ },
  "jundot/omlx": {
   "en": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar",
   "zh": "LLM 推理服务器，具有适用于 Apple Silicon 的连续批处理和 SSD 缓存 - 从 macOS 菜单栏进行管理"
@@ -339,6 +367,10 @@
   "en": "The open-source app everyone uses to manage agents at work",
   "zh": "每个人都用它来管理工作中的座席的开源应用程序"
  },
+ "paradigmxyz/reth": {
+  "en": "Modular, contributor-friendly and blazing-fast implementation of the Ethereum protocol, in Rust",
+  "zh": "以Rust语言实现的模块化、易于贡献者参与且超快的以太坊协议"
+ },
  "pashov/skills": {
   "en": "Pashov Audit Group Skills",
   "zh": "帕绍夫审计小组技能"
@@ -346,6 +378,10 @@
  "pbakaus/impeccable": {
   "en": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
   "zh": "编码代理的设计词汇。更加优雅和大胆地进行引导，通过批评和审计进行审查，在人工智能发布之前抓住它。"
+ },
+ "physicsdolphin/nv-uefi-unlocker": {
+  "en": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+  "zh": "适用于 Windows Linux Hackintosh 和所有 EFI 可启动系统 (Rust) 的 UEFI 预驱动程序 NVIDIA GPU 解锁器（SS+rebar+GPC/TPC 等）：SEC2 洗涤器 -> FWSEC/WPR2 -> 签名启动器 -> 通用任意 PLM 攻击 falcgen 有效负载。在大多数 RTX 20 30 40 和 GTX 16 系列上经过验证。"
  },
  "pk910/PoWFaucet": {
   "en": "Modularized faucet for EVM chains with different protection methods (Captcha, Mining, IP, Mainnet Balance, Gitcoin Passport and more)",
@@ -375,6 +411,10 @@
   "en": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
   "zh": "流行品牌设计系统的 DESIGN.md 文件分析集合。将一个放入您的项目中，让编码代理生成匹配的 UI。"
  },
+ "sponsors/coreyhaines31": {
+  "en": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
+  "zh": "Claude Code 和 AI 代理的营销技巧。 CRO、文案、SEO、分析和增长工程。"
+ },
  "sponsors/fastrepl": {
   "en": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
   "zh": "用于私人会议的开源、本地优先 AI 记事本。无机器人参会、本地 SQLite、自带 API Key（BYOK）。"
@@ -399,6 +439,10 @@
   "en": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
   "zh": "免费的本地插件，可将工具输出保留在编码代理的上下文窗口之外。沙箱和 SQLite FTS5 搜索，上下文字节数减少 99%。可与 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 和另外 4 个代理配合使用。零遥测。"
  },
+ "sponsors/obra": {
+  "en": "An agentic skills framework & software development methodology that works.",
+  "zh": "有效的代理技能框架和软件开发方法。"
+ },
  "sponsors/sickn33": {
   "en": "4,009+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
   "zh": "4,009+ 个可复用的 AI Agent 技能，适用于 Claude Code、Codex、Cursor 与 Gemini CLI。"
@@ -416,12 +460,20 @@
   "zh": "生成式 UI 的开放标准"
  },
  "thisnick/agent-wechat": {
-  "en": "Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端",
-  "zh": "用于桌面、CLI、API 和 AI 代理的开源微信客户端替代方案 (OpenClaw) · 开源微信客户端"
+  "en": "Paused. Updates: thisnick.me/updates",
+  "zh": "暂停了。更新：thisnick.me/updates"
+ },
+ "togg53192-cmd/jailbreaks": {
+  "en": "LIST OF ALL MY JAILBREAKS",
+  "zh": "我所有越狱的列表"
  },
  "tt-a1i/archify": {
   "en": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
   "zh": "将任何想法、计划或代码库转化为交互式图表或一页答案：10 种图表类型、架构诊断、故事视频和 PR 演练。克劳德代码、法典、光标等的特工技能。"
+ },
+ "unslothai/unsloth": {
+  "en": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+  "zh": "在本地运行和训练法学硕士和扩散模型。支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、Gemma 4、FLUX 等。"
  },
  "usestrix/strix": {
   "en": "Open-source AI penetration testing tool to find and fix your app’s vulnerabilities.",
