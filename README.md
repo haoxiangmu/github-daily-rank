@@ -35,24 +35,24 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 
 ## 📈 全品类日榜 Top 10
 
-**2026-12-31 · 今日全品类日榜 Top 50 前 10 名**
+**2027-01-01 · 今日全品类日榜 Top 50 前 10 名**
 
 > 口径：按 24 小时 Star 涨幅排名（† 为 Trending 周/月榜折算日均，其余为实测或 Trending 今日涨星）。
 
 | # | 项目 | 变化 | 标签 | Star | 24h 涨幅 | 语言 | 描述（中文） |
 |---|---|---|---|---|---|---|---|
-| 🥇 | [stablyai/orca](https://github.com/stablyai/orca) | — | 开源 | 225,834 | +2,529 | TypeScript | Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。 |
-| 🥈 | [cursor/plugins](https://github.com/cursor/plugins) | ↑2 | 开源 | 32,612 | +1,998 | TypeScript | 光标插件规范和官方插件 |
-| 🥉 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | — | Agent | 32,057 | +1,532 | Python | 红队自主黑客代理 |
-| 4 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | ↓2 | Agent | 14,738 | +1,508 | Python | 代理技能可将请求转化为 2D 游戏艺术：角色、动作、地图，现在您可以在浏览器中玩整个游戏。 |
-| 5 | [sponsors/mattpocock](https://github.com/sponsors/mattpocock) | ↑6 | Agent | 362,353 | +1,420 | Shell | 真正工程师的技能。直接来自我的 .agents 目录。 |
-| 6 | [morluto/rea](https://github.com/morluto/rea) | ↑2 | Agent | 517,177 | +1,416 | TypeScript | 对任何事物进行逆向工程，重新构想一切。 RE 从应用程序行为到本机二进制文件的任何内容。   不和谐：https://discord.gg/reatools |
-| 7 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↓2 | Agent | 59,749 | +1,393 | Go | ARTEX：人工智能自主渗透测试系统。自托管、模型不可知、有证据支持的发现。 Autumn-27/ARTEX、AGPL-3.0 的社区延续。 |
-| 8 | [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | NEW | 开源 | 5,819 | +1,170 | Rust | 适用于 Windows Linux Hackintosh 和所有 EFI 可启动系统 (Rust) 的 UEFI 预驱动程序 NVIDIA GPU 解锁器（SS+rebar+GPC… |
-| 9 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | — | Agent | 86,018 | +1,167 | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
-| 10 | [togg53192-cmd/jailbreaks](https://github.com/togg53192-cmd/jailbreaks) | NEW | 开源 | 32,915 | +1,164 | — | 我所有越狱的列表 |
+| 🥇 | [stablyai/orca](https://github.com/stablyai/orca) | — | 开源 | 228,253 | +2,419 | TypeScript | Orca 允许您使用自己的订阅运行一组机器人（例如 Claude Code、Grok、Agy、Codex）。可在桌面、移动和远程运行时使用。 |
+| 🥈 | [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | ↑6 | 开源 | 7,746 | +1,927 | Rust | 适用于 Windows Linux Hackintosh 和所有 EFI 可启动系统 (Rust) 的 UEFI 预驱动程序 NVIDIA GPU 解锁器（SS+rebar+GPC… |
+| 🥉 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | ↑6 | Agent | 87,327 | +1,309 | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
+| 4 | [cursor/plugins](https://github.com/cursor/plugins) | ↓2 | 开源 | 33,906 | +1,294 | TypeScript | 光标插件规范和官方插件 |
+| 5 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↑2 | Agent | 60,993 | +1,244 | Go | ARTEX：人工智能自主渗透测试系统。自托管、模型不可知、有证据支持的发现。 Autumn-27/ARTEX、AGPL-3.0 的社区延续。 |
+| 6 | [sponsors/mattpocock](https://github.com/sponsors/mattpocock) | ↓1 | Agent | 363,584 | +1,231 | Shell | 真正工程师的技能。直接来自我的 .agents 目录。 |
+| 7 | [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | ↑11 | 开源 | 17,283 | +1,197 | Python | 将任何网站逆向工程转换为类型化 API 客户端。适用于 Claude Code、Codex、Cursor 和 OpenCode。 |
+| 8 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | ↓4 | Agent | 15,922 | +1,184 | Python | 代理技能可将请求转化为 2D 游戏艺术：角色、动作、地图，现在您可以在浏览器中玩整个游戏。 |
+| 9 | [morluto/rea](https://github.com/morluto/rea) | ↓3 | Agent | 518,347 | +1,170 | TypeScript | 对任何事物进行逆向工程，重新构想一切。 RE 从应用程序行为到本机二进制文件的任何内容。   不和谐：https://discord.gg/reatools |
+| 10 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | ↓7 | Agent | 33,152 | +1,095 | Python | 红队自主黑客代理 |
 
-👉 [查看今日完整 Top 50 与三榜详情](archive/2026/12/2026-12-31.md)
+👉 [查看今日完整 Top 50 与三榜详情](archive/2027/01/2027-01-01.md)
 
 ---
 
@@ -62,11 +62,11 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 
 | # | 项目 | 变化 | 标签 | Star | 24h 涨幅 | 语言 | 描述（中文） |
 |---|---|---|---|---|---|---|---|
-| 🥇 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | ↑1 | Agent | 32,057 | +1,532 | Python | 红队自主黑客代理 |
-| 🥈 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | ↓1 | Agent | 14,738 | +1,508 | Python | 代理技能可将请求转化为 2D 游戏艺术：角色、动作、地图，现在您可以在浏览器中玩整个游戏。 |
-| 🥉 | [sponsors/mattpocock](https://github.com/sponsors/mattpocock) | ↑6 | Agent | 362,353 | +1,420 | Shell | 真正工程师的技能。直接来自我的 .agents 目录。 |
-| 4 | [morluto/rea](https://github.com/morluto/rea) | ↑2 | Agent | 517,177 | +1,416 | TypeScript | 对任何事物进行逆向工程，重新构想一切。 RE 从应用程序行为到本机二进制文件的任何内容。   不和谐：https://discord.gg/reatools |
-| 5 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↓2 | Agent | 59,749 | +1,393 | Go | ARTEX：人工智能自主渗透测试系统。自托管、模型不可知、有证据支持的发现。 Autumn-27/ARTEX、AGPL-3.0 的社区延续。 |
+| 🥇 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | ↑5 | Agent | 87,327 | +1,309 | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
+| 🥈 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↑3 | Agent | 60,993 | +1,244 | Go | ARTEX：人工智能自主渗透测试系统。自托管、模型不可知、有证据支持的发现。 Autumn-27/ARTEX、AGPL-3.0 的社区延续。 |
+| 🥉 | [sponsors/mattpocock](https://github.com/sponsors/mattpocock) | — | Agent | 363,584 | +1,231 | Shell | 真正工程师的技能。直接来自我的 .agents 目录。 |
+| 4 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | ↓2 | Agent | 15,922 | +1,184 | Python | 代理技能可将请求转化为 2D 游戏艺术：角色、动作、地图，现在您可以在浏览器中玩整个游戏。 |
+| 5 | [morluto/rea](https://github.com/morluto/rea) | ↓1 | Agent | 518,347 | +1,170 | TypeScript | 对任何事物进行逆向工程，重新构想一切。 RE 从应用程序行为到本机二进制文件的任何内容。   不和谐：https://discord.gg/reatools |
 
 ---
 
@@ -76,11 +76,11 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 
 | # | 项目 | 变化 | 标签 | Star | 24h 涨幅 | 语言 | 描述（中文） |
 |---|---|---|---|---|---|---|---|
-| 🥇 | [ajay-labs-7/liquid-sonics-seventh-heaven](https://github.com/ajay-labs-7/liquid-sonics-seventh-heaven) | ↑4 | 币圈 & Web3 | 563 | +71 | Rust | 对于混音和母带工程师来说，Liquid Sonics Seventh Heaven 是一款 Windows 混响插件，可以模拟经典的工作室大厅和板。 |
-| 🥈 | [maheshroberts/liquid-sonics-cinematic-rooms](https://github.com/maheshroberts/liquid-sonics-cinematic-rooms) | ↑2 | 币圈 & Web3 | 577 | +70 | Rust | Liquid Sonics Cinematic Rooms 将公司的环绕混响引擎引入 Windows 后期制作套件，具有高达 7.1.6 通道布局和每个扬声器的房间控制。 |
-| 🥉 | [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | ↓1 | 币圈 & Web3 | 33,008 | +29 | Rust | 具有确定性事件驱动架构的生产级 Rust 原生交易引擎 |
-| 4 | [freqtrade/freqtrade](https://github.com/freqtrade/freqtrade) | ↓3 | 币圈 & Web3 | 58,574 | +28 | Python | 免费、开源的加密货币交易机器人 |
-| 5 | [ccxt/ccxt](https://github.com/ccxt/ccxt) | ↑4 | 币圈 & Web3 | 45,436 | +19 | Python | 统一的交易 API，包含 JavaScript / TypeScript / Python / C# / PHP / Go / Java / Rust 中的 100 多个加密货币交… |
+| 🥇 | [freqtrade/freqtrade](https://github.com/freqtrade/freqtrade) | ↑3 | 币圈 & Web3 | 58,600 | +26 | Python | 免费、开源的加密货币交易机器人 |
+| 🥈 | [dmotz/trystero](https://github.com/dmotz/trystero) | ↑9 | 币圈 & Web3 | 2,954 | +24 | TypeScript | ✨🤝✨ 即时网络点对点多人游戏 — 无需服务器。 |
+| 🥉 | [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | — | 币圈 & Web3 | 33,030 | +22 | Rust | 具有确定性事件驱动架构的生产级 Rust 原生交易引擎 |
+| 4 | [ccxt/ccxt](https://github.com/ccxt/ccxt) | ↑1 | 币圈 & Web3 | 45,452 | +16 | Python | 统一的交易 API，包含 JavaScript / TypeScript / Python / C# / PHP / Go / Java / Rust 中的 100 多个加密货币交… |
+| 5 | [polakowo/vectorbt](https://github.com/polakowo/vectorbt) | ↑4 | 币圈 & Web3 | 10,391 | +16 | Python | 为您提供不公平优势的研究引擎。在其他人完成一项交易之前就运行数千个交易想法。 |
 
 ---
 
@@ -100,11 +100,11 @@ GitHub 热门项目与开源项目排行榜：追踪 GitHub Trending 上的飙�
 
 | 最近 7 期日榜 | 最近 4 期周榜 |
 |---|---|
-| [2026-12-31 · 日榜](archive/2026/12/2026-12-31.md) | [2026-12-28 · 周榜](archive/weekly/2026-12-28.md) |
+| [2027-01-01 · 日榜](archive/2027/01/2027-01-01.md) | [2026-12-28 · 周榜](archive/weekly/2026-12-28.md) |
+| [2026-12-31 · 日榜](archive/2026/12/2026-12-31.md) | — |
 | [2026-12-30 · 日榜](archive/2026/12/2026-12-30.md) | — |
 | [2026-12-29 · 日榜](archive/2026/12/2026-12-29.md) | — |
 | [2026-12-28 · 日榜](archive/2026/12/2026-12-28.md) | — |
-| — | — |
 | — | — |
 | — | — |
 

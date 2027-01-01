@@ -3,6 +3,10 @@
   "en": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
   "zh": "代理技能可将请求转化为 2D 游戏艺术：角色、动作、地图，现在您可以在浏览器中玩整个游戏。"
  },
+ "Anil-matcha/Open-Generative-AI": {
+  "en": "Uncensored AI Image & Video Generator — Free AI image & video generation studio with 1000+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
+  "zh": "无审查 AI 图片和视频生成器 — 免费的 AI 图片和视频生成工作室，提供 1000 多种模型（Flux、Midjourney、Kling、Sora、Veo）。无内容过滤器。自托管，采用 MIT 许可证。"
+ },
  "BaaRai/ARTEX": {
   "en": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
   "zh": "ARTEX：人工智能自主渗透测试系统。自托管、模型不可知、有证据支持的发现。 Autumn-27/ARTEX、AGPL-3.0 的社区延续。"
@@ -63,6 +67,10 @@
   "en": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
   "zh": "当很少的令牌可以欺骗时为什么要使用很多令牌。编码代理的技能+本地代理：更短的答案，更小的工具输出，每个原始可恢复。"
  },
+ "KeygraphHQ/shannon": {
+  "en": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+  "zh": "Shannon 是一款用于 Web 应用程序和 API 的 AI 渗透测试工具。它会分析您的源代码，识别攻击向量，并执行真实的漏洞利用，以便在漏洞进入生产环境之前证明其存在。"
+ },
  "MengTo/Skills": {
   "en": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
   "zh": "使用 Codex、Claude、Cursor 和其他 AI 编码代理的设计师和构建者的代理技能。在 DesignCode，我教授有关使用 AI 工具构建应用程序和游戏的课程。"
@@ -91,6 +99,10 @@
   "en": "The agent that grows with you",
   "zh": "与您共同成长的代理商"
  },
+ "OpenBMB/MiniCPM-o": {
+  "en": "See, listen, and speak while thinking and acting.",
+  "zh": "在思考和行动的同时，看、听和说。"
+ },
  "OpenBMB/VoxCPM": {
   "en": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
   "zh": "VoxCPM2：用于多语言语音生成、创意语音设计和逼真克隆的无分词器 TTS"
@@ -118,6 +130,10 @@
  "SunWeb3Sec/DeFiHackLabs": {
   "en": "Reproduce DeFi hacked incidents using Foundry.",
   "zh": "使用 Foundry 重现 DeFi 黑客攻击事件。"
+ },
+ "Tencent/WeKnora": {
+  "en": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
+  "zh": "开源 LLM 知识平台：将原始文档转换为可查询的 RAG、自主推理代理和自我维护的 Wiki。"
  },
  "Thysrael/Horizon": {
   "en": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",
@@ -226,6 +242,10 @@
  "dogecoin/dogecoin": {
   "en": "very currency",
   "zh": "非常通货"
+ },
+ "doorlessai/stickman-video-director": {
+  "en": "AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT).",
+  "zh": "AI 代理技能（Claude Code、Codex 等）：将任何脚本转换为火柴人动画视频，用于无脸 YouTube、短视频和 TikTok。提供 20 多种风格，包含旁白、字幕和音效。免费且开源（MIT）。"
  },
  "edtechre/pybroker": {
   "en": "Algorithmic Trading in Python with Machine Learning",
@@ -400,7 +420,7 @@
   "zh": "从氛围编码到代理工程 - 实践使克劳德变得完美"
  },
  "shinyobjectz/raea": {
-  "en": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows.",
+  "en": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows.",
   "zh": "渲染任何引擎：告诉你的人工智能要做什么。视频、动态图形、3D 和游戏（如 React 和 TypeScript）在您自己的 GPU 上渲染。 Rust + Bevy、macOS、Linux 和 Windows。"
  },
  "sponsors/Leonxlnx": {
