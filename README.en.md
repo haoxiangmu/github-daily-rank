@@ -35,24 +35,24 @@ A daily leaderboard of trending GitHub projects and open-source repositories: we
 
 ## 📈 Overall Daily Top 10
 
-**2027-01-01 · Top 10 of today's Overall Daily Top 50**
+**2027-01-02 · Top 10 of today's Overall Daily Top 50**
 
 > Methodology: ranked by 24-hour star growth († = daily average derived from the Trending weekly/monthly chart; others are measured or Trending daily gains).
 
 | # | Project | Change | Tag | Stars | 24h Growth | Language | Description (original) |
 |---|---|---|---|---|---|---|---|
-| 🥇 | [stablyai/orca](https://github.com/stablyai/orca) | — | Open Source | 228,253 | +2,419 | TypeScript | Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy,… |
-| 🥈 | [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | ↑6 | Open Source | 7,746 | +1,927 | Rust | UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh … |
-| 🥉 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | ↑6 | Agent | 87,327 | +1,309 | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
-| 4 | [cursor/plugins](https://github.com/cursor/plugins) | ↓2 | Open Source | 33,906 | +1,294 | TypeScript | Cursor plugin specification and official plugins |
-| 5 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↑2 | Agent | 60,993 | +1,244 | Go | ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-bac… |
-| 6 | [sponsors/mattpocock](https://github.com/sponsors/mattpocock) | ↓1 | Agent | 363,584 | +1,231 | Shell | Skills for Real Engineers. Straight from my .agents directory. |
-| 7 | [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | ↑11 | Open Source | 17,283 | +1,197 | Python | Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Curso… |
-| 8 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | ↓4 | Agent | 15,922 | +1,184 | Python | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole … |
-| 9 | [morluto/rea](https://github.com/morluto/rea) | ↓3 | Agent | 518,347 | +1,170 | TypeScript | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to nat… |
-| 10 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | ↓7 | Agent | 33,152 | +1,095 | Python | Autonomous Hacking Agent for Red Team |
+| 🥇 | [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | ↑1 | Open Source | 9,525 | +1,779 | Rust | UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh … |
+| 🥈 | [stablyai/orca](https://github.com/stablyai/orca) | ↓1 | Open Source | 229,858 | +1,605 | TypeScript | Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy,… |
+| 🥉 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | — | Agent | 88,758 | +1,431 | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
+| 4 | [sponsors/mattpocock](https://github.com/sponsors/mattpocock) | ↑2 | Agent | 364,787 | +1,203 | Shell | Skills for Real Engineers. Straight from my .agents directory. |
+| 5 | [morluto/rea](https://github.com/morluto/rea) | ↑4 | Agent | 519,448 | +1,101 | TypeScript | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to nat… |
+| 6 | [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) | ↑1 | Open Source | 18,347 | +1,064 | Python | Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Curso… |
+| 7 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | ↑3 | Agent | 34,203 | +1,051 | Python | Autonomous Hacking Agent for Red Team |
+| 8 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | ↑3 | Agent | 228,321 | +981 | TypeScript | Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your ag… |
+| 9 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↓4 | Agent | 61,841 | +848 | Go | Self-hosted autonomous penetration testing platform with replayable proof bundles, determi… |
+| 10 | [sponsors/soxoj](https://github.com/sponsors/soxoj) | NEW | Open Source | 43,743 | +822 | Python | 🕵️‍♂️ Collect a dossier on a person by username from 30K websites |
 
-👉 [See today's full Top 50 and all three boards](archive/2027/01/2027-01-01.md)
+👉 [See today's full Top 50 and all three boards](archive/2027/01/2027-01-02.md)
 
 ---
 
@@ -62,11 +62,11 @@ A daily leaderboard of trending GitHub projects and open-source repositories: we
 
 | # | Project | Change | Tag | Stars | 24h Growth | Language | Description (original) |
 |---|---|---|---|---|---|---|---|
-| 🥇 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | ↑5 | Agent | 87,327 | +1,309 | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
-| 🥈 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | ↑3 | Agent | 60,993 | +1,244 | Go | ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-bac… |
-| 🥉 | [sponsors/mattpocock](https://github.com/sponsors/mattpocock) | — | Agent | 363,584 | +1,231 | Shell | Skills for Real Engineers. Straight from my .agents directory. |
-| 4 | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) | ↓2 | Agent | 15,922 | +1,184 | Python | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole … |
-| 5 | [morluto/rea](https://github.com/morluto/rea) | ↓1 | Agent | 518,347 | +1,170 | TypeScript | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to nat… |
+| 🥇 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | — | Agent | 88,758 | +1,431 | Dart | dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。 |
+| 🥈 | [sponsors/mattpocock](https://github.com/sponsors/mattpocock) | ↑1 | Agent | 364,787 | +1,203 | Shell | Skills for Real Engineers. Straight from my .agents directory. |
+| 🥉 | [morluto/rea](https://github.com/morluto/rea) | ↑2 | Agent | 519,448 | +1,101 | TypeScript | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to nat… |
+| 4 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | ↑2 | Agent | 34,203 | +1,051 | Python | Autonomous Hacking Agent for Red Team |
+| 5 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | ↑2 | Agent | 228,321 | +981 | TypeScript | Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your ag… |
 
 ---
 
@@ -76,11 +76,11 @@ A daily leaderboard of trending GitHub projects and open-source repositories: we
 
 | # | Project | Change | Tag | Stars | 24h Growth | Language | Description (original) |
 |---|---|---|---|---|---|---|---|
-| 🥇 | [freqtrade/freqtrade](https://github.com/freqtrade/freqtrade) | ↑3 | Crypto & Web3 | 58,600 | +26 | Python | Free, open source crypto trading bot |
-| 🥈 | [dmotz/trystero](https://github.com/dmotz/trystero) | ↑9 | Crypto & Web3 | 2,954 | +24 | TypeScript | ✨🤝✨ Instant peer-to-peer multiplayer for the web — no server required. |
-| 🥉 | [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | — | Crypto & Web3 | 33,030 | +22 | Rust | Production-grade Rust-native trading engine with deterministic event-driven architecture |
-| 4 | [ccxt/ccxt](https://github.com/ccxt/ccxt) | ↑1 | Crypto & Web3 | 45,452 | +16 | Python | A unified trading API with more than 100 crypto exchanges and prediction markets in JavaSc… |
-| 5 | [polakowo/vectorbt](https://github.com/polakowo/vectorbt) | ↑4 | Crypto & Web3 | 10,391 | +16 | Python | The research engine that gives you an unfair advantage. Run thousands of trading ideas bef… |
+| 🥇 | [ajay-labs-7/liquid-sonics-seventh-heaven](https://github.com/ajay-labs-7/liquid-sonics-seventh-heaven) | ↑11 | Crypto & Web3 | 672 | +100 | Rust | For mixing and mastering engineers, Liquid Sonics Seventh Heaven is the Windows reverb plu… |
+| 🥈 | [maheshroberts/liquid-sonics-cinematic-rooms](https://github.com/maheshroberts/liquid-sonics-cinematic-rooms) | ↑9 | Crypto & Web3 | 682 | +96 | Rust | Liquid Sonics Cinematic Rooms brings the company's surround reverb engine to Windows post-… |
+| 🥉 | [freqtrade/freqtrade](https://github.com/freqtrade/freqtrade) | ↓2 | Crypto & Web3 | 58,633 | +33 | Python | Free, open source crypto trading bot |
+| 4 | [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | ↓1 | Crypto & Web3 | 33,060 | +30 | Rust | Production-grade Rust-native trading engine with deterministic event-driven architecture |
+| 5 | [dmotz/trystero](https://github.com/dmotz/trystero) | ↓3 | Crypto & Web3 | 2,973 | +19 | TypeScript | ✨🤝✨ Instant peer-to-peer multiplayer for the web — no server required. |
 
 ---
 
@@ -100,12 +100,12 @@ Ranked projects can embed this badge in their README to link back to the leaderb
 
 | Latest 7 Daily | Latest 4 Weekly |
 |---|---|
-| [2027-01-01 · Daily](archive/2027/01/2027-01-01.md) | [2026-12-28 · Weekly](archive/weekly/2026-12-28.md) |
+| [2027-01-02 · Daily](archive/2027/01/2027-01-02.md) | [2026-12-28 · Weekly](archive/weekly/2026-12-28.md) |
+| [2027-01-01 · Daily](archive/2027/01/2027-01-01.md) | — |
 | [2026-12-31 · Daily](archive/2026/12/2026-12-31.md) | — |
 | [2026-12-30 · Daily](archive/2026/12/2026-12-30.md) | — |
 | [2026-12-29 · Daily](archive/2026/12/2026-12-29.md) | — |
 | [2026-12-28 · Daily](archive/2026/12/2026-12-28.md) | — |
-| — | — |
 | — | — |
 
 - [Full archive (site)](https://haoxiangmu.github.io/github-daily-rank/archive.html)

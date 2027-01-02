@@ -1,15 +1,15 @@
 {
  "0x0funky/agent-sprite-forge": {
-  "en": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
-  "zh": "代理技能可将请求转化为 2D 游戏艺术：角色、动作、地图，现在您可以在浏览器中玩整个游戏。"
+  "en": "Agent skills that make 2D game assets: pixel art characters, spritesheets, character animation, tilemaps, effects and whole games you can play in the browser. An AI sprite generator for Claude Code, Codex, Grok and Antigravity, with export to Godot, Unity and Tiled.",
+  "zh": "制作 2D 游戏资产的代理技能：像素艺术角色、精灵表、角色动画、图块地图、效果以及您可以在浏览器中玩的整个游戏。用于 Claude Code、Codex、Grok 和 Antigravity 的 AI 精灵生成器，可导出到 Godot、Unity 和 Tiled。"
  },
  "Anil-matcha/Open-Generative-AI": {
   "en": "Uncensored AI Image & Video Generator — Free AI image & video generation studio with 1000+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
   "zh": "无审查 AI 图片和视频生成器 — 免费的 AI 图片和视频生成工作室，提供 1000 多种模型（Flux、Midjourney、Kling、Sora、Veo）。无内容过滤器。自托管，采用 MIT 许可证。"
  },
  "BaaRai/ARTEX": {
-  "en": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
-  "zh": "ARTEX：人工智能自主渗透测试系统。自托管、模型不可知、有证据支持的发现。 Autumn-27/ARTEX、AGPL-3.0 的社区延续。"
+  "en": "Self-hosted autonomous penetration testing platform with replayable proof bundles, deterministic Go verifiers, and isolated sandboxes.",
+  "zh": "自托管自主渗透测试平台，具有可重放的证明包、确定性 Go 验证器和隔离沙箱。"
  },
  "BitterSecurity/Decepticon": {
   "en": "Autonomous Hacking Agent for Red Team",
@@ -18,6 +18,10 @@
  "Chia-Network/chia-blockchain": {
   "en": "Chia blockchain python implementation (full node, farmer, harvester, timelord, and wallet)",
   "zh": "Chia区块链python实现（全节点、农夫、收割机、时间领主、钱包）"
+ },
+ "DavidHDev/react-bits": {
+  "en": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.",
+  "zh": "最大的动画、交互式和可定制 React & Next.js 组件开源库，用于构建出色的 Web 产品和体验。专为人类和人工智能代理而构建。"
  },
  "DietrichGebert/ponytail": {
   "en": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
@@ -175,6 +179,10 @@
   "en": "Solidity, the Smart Contract Programming Language",
   "zh": "Solidity，智能合约编程语言"
  },
+ "atilaahmettaner/tradingmcp": {
+  "en": "MCP server for market analysis in AI assistants: quotes, options, smart-money analysis, walk-forward backtests and news sentiment for stocks, crypto, FX and metals. 13 tools. Self-host free, or use the hosted version, TradingMCP.",
+  "zh": "MCP server for market analysis in AI assistants: quotes, options, smart-money analysis, walk-forward backtests and news sentiment for stocks, crypto, FX and metals. 13 个工具。免费自托管，或使用托管版本 TradingMCP。"
+ },
  "bitcoin/bitcoin": {
   "en": "Bitcoin Core integration/staging tree",
   "zh": "比特币核心集成/暂存树"
@@ -251,6 +259,10 @@
   "en": "Algorithmic Trading in Python with Machine Learning",
   "zh": "结合机器学习的 Python 算法交易"
  },
+ "ethereum/ethereum-org-website": {
+  "en": "Ethereum.org is a primary online resource for the Ethereum community.",
+  "zh": "Ethereum.org 是以太坊社区的主要在线资源。"
+ },
  "ethereum/go-ethereum": {
   "en": "Go implementation of the Ethereum protocol",
   "zh": "Go 实现以太坊协议"
@@ -299,9 +311,17 @@
   "en": "real time face swap and one-click video deepfake with only a single image",
   "zh": "仅使用单个图像进行实时换脸和一键视频深度换脸"
  },
+ "hatchet-dev/hatchet": {
+  "en": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+  "zh": "🪓 用于后台任务、AI 代理和持久工作流程的编排引擎"
+ },
  "heygen-com/hyperframes": {
   "en": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
   "zh": "开源 AI 视频编辑器：使用 Claude Code、Codex 或 HyperFrames Studio 应用程序编辑您的素材、创建和重新制作任何视频。编写 HTML，渲染 MP4。作者：HeyGen。"
+ },
+ "huggingface/speech-to-speech": {
+  "en": "Build voice agents with open-source models",
+  "zh": "使用开源模型构建语音代理"
  },
  "hummingbot/hummingbot": {
   "en": "Open source software that helps you create and deploy high-frequency crypto trading bots",
@@ -350,6 +370,10 @@
  "mvanhorn/last30days-skill": {
   "en": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
   "zh": "排名第一的代理社交搜索引擎。 AI 代理技能可研究 Reddit、X、YouTube、TikTok、HN、Polymarket 和 15+ 来源中的任何主题。"
+ },
+ "mywallet-io/mywallet": {
+  "en": "A crypto wallet you'll actually enjoy.",
+  "zh": "您会真正喜欢的加密钱包。"
  },
  "n8n-io/n8n": {
   "en": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
@@ -411,6 +435,10 @@
   "en": "The research engine that gives you an unfair advantage. Run thousands of trading ideas before others finish one.",
   "zh": "为您提供不公平优势的研究引擎。在其他人完成一项交易之前就运行数千个交易想法。"
  },
+ "sansan0/TrendRadar": {
+  "en": "⭐AI-driven public opinion & trend monitor with multi-platform aggregation, RSS, web search, MCP & smart alerts.🎯 告别信息过载，你的 AI     舆情监控助手与热点筛选工具！聚合多平台热点 + RSS 订阅 + 定时联网搜索，支持关键词与 AI 智能筛选。AI 翻译 + AI 分析简报直推手机，支持接入 MCP     架构，赋能 AI 自然语言对话分析、实时检索、情感洞察与趋势预测。支持 Docker，数据本地/云端自持。集成微信/飞书/钉钉/Telegram/邮件/ntfy/Bark/Slack     等渠道智能推送。",
+  "zh": "⭐AI-driven public opinion & trend monitor with multi-platform aggregation, RSS, web search, MCP & smart alerts.🎯 告别信息过载，你的 AI     舆情监控助手与热点筛选工具！聚合多平台热点 + RSS 订阅 + 定时联网搜索，支持关键词与 AI 智能筛选。AI 翻译 + AI 分析简报直推手机，支持接入 MCP     架构，赋能 AI 自然语言对话分析、实时检索、情感洞察与趋势预测。支持 Docker，数据本地/云端自持。集成微信/飞书/钉钉/Telegram/邮件/ntfy/Bark/Slack     等渠道智能推送。"
+ },
  "sergebulaev/linkedin-skills": {
   "en": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
   "zh": "面向 LinkedIn 的 Claude 技能：12 个 Claude Code 与 Codex 技能，可撰写自然拟人的 LinkedIn 帖子、引人注目的评论，并分析你的动态流。"
@@ -466,6 +494,10 @@
  "sponsors/sickn33": {
   "en": "4,009+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
   "zh": "4,009+ 个可复用的 AI Agent 技能，适用于 Claude Code、Codex、Cursor 与 Gemini CLI。"
+ },
+ "sponsors/soxoj": {
+  "en": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+  "zh": "🕵️‍♂️ 从 30K 个网站按用户名收集某人的档案"
  },
  "sponsors/unslothai": {
   "en": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
